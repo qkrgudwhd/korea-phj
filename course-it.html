@@ -10,13 +10,12 @@
     a { text-decoration: none; color: inherit; }
     ul { list-style: none; }
     :root { --purple-dark:#3b1f6e; --purple-main:#6c3eb6; --purple-light:#ede9fe; --gold:#d4a43a; --gray-bg:#f7f5ff; --text-muted:#6b7280; }
-    .topbar { background:var(--purple-dark); color:rgba(255,255,255,.75); font-size:.78rem; padding:.42rem 0; }
-    .topbar .inner { max-width:1200px; margin:0 auto; padding:0 1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem; }
-    .topbar .left { display:flex; gap:1.5rem; align-items:center; }
-    .topbar .right { display:flex; gap:1rem; }
-    .topbar a { color:rgba(255,255,255,.75); } .topbar a:hover { color:#fff; }
-    .topbar .phone { color:var(--gold); font-weight:700; }
-    header { position:sticky; top:0; z-index:1000; background:#fff; box-shadow:0 2px 14px rgba(108,62,182,.13); }
+
+
+
+
+
+header { position:sticky; top:0; z-index:1000; background:#fff; box-shadow:0 2px 14px rgba(108,62,182,.13); }
     .header-inner { max-width:1200px; margin:0 auto; padding:0 1.5rem; display:flex; align-items:center; justify-content:space-between; height:72px; gap:1rem; }
     .logo { display:flex; align-items:center; gap:.85rem; flex-shrink:0; }
     .logo-icon { width:48px; height:48px; background:var(--purple-main); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.25rem; font-weight:900; }
@@ -111,26 +110,37 @@
     @media(max-width:900px){ .gnb,.header-actions .btn-apply{display:none;} .hamburger{display:block;} .courses-grid{grid-template-columns:1fr 1fr;} .footer-inner{grid-template-columns:1fr;} }
     @media(max-width:600px){ .courses-grid{grid-template-columns:1fr;} .page-hero h1{font-size:1.6rem;} }
   </style>
+
+<style id="ksa-cursor-css">
+* { cursor: none !important; }
+#ksa-cursor {
+  position: fixed; pointer-events: none; z-index: 99999;
+  width: 13px; height: 13px; border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width .12s, height .12s;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.6);
+}
+</style>
 </head>
 <body>
 <nav class="mobile-nav" id="mobileNav">
   <button class="mobile-close" onclick="closeMobileNav()">✕</button>
   <a href="index.html">홈</a><a href="course.html">교육과정 전체</a><a href="notice.html">공지사항</a><a href="login.html" style="color:var(--gold);">로그인</a>
+  
   <a href="admin.html" style="color:var(--gold);font-weight:800;">🔐 관리자</a>
 </nav>
-<div class="topbar"><div class="inner">
-  <div class="left"><span>대표: 박형종</span><a href="tel:0559021356" class="phone">☎ 055-902-1356</a><a href="tel:01045549110" class="phone">📱 010-4554-9110</a></div>
-  <div class="right"><a href="login.html">로그인</a><a href="login.html">회원가입</a><a href="index.html#contact">오시는 길</a><a href="admin.html" style="color:#d4a43a;font-weight:800;">🔐 관리자</a></div>
 </div></div>
 <header><div class="header-inner">
   <a href="index.html" class="logo"><div class="logo-icon">자</div><div class="logo-text"><div class="main">한국자아실현협회</div><div class="sub">Korea Self-Actualization Association</div></div></a>
   <div class="gnb">
-    <div class="gnb-item"><a href="greeting.html">협회소개 <span class="arr">▼</span></a><div class="dropdown"><a href="greeting.html">인사말</a><a href="history.html">설립 목적 &amp; 연혁</a><a href="organization.html">조직 구성</a><a href="index.html#contact">오시는 길</a><a href="admin.html" style="color:#d4a43a;font-weight:800;">🔐 관리자</a></div></div>
+    <div class="gnb-item"><a href="greeting.html">협회소개 <span class="arr">▼</span></a><div class="dropdown"><a href="greeting.html">인사말</a><a href="history.html">설립 목적 &amp; 연혁</a><a href="organization.html">조직 구성</a><a href="index.html#contact">오시는 길</a></div></div>
     <div class="gnb-item"><a href="course.html">교육과정 <span class="arr">▼</span></a><div class="dropdown"><a href="course.html">전체 과정</a><div class="sep"></div><a href="course-clean.html">🧹 청소·방역과정</a><a href="course-silver.html">👴 실버·요양과정</a><a href="course-psy.html">🧠 심리상담과정</a><a href="course-it.html" class="on">💻 IT·컴퓨터과정</a><a href="course-ai.html">🤖 AI자동화과정</a></div></div>
     <div class="gnb-item"><a href="notice.html">공지사항</a></div>
-    <div class="gnb-item"><a href="index.html#contact">오시는 길</a><a href="admin.html" style="color:#d4a43a;font-weight:800;">🔐 관리자</a></div>
+    <div class="gnb-item"><a href="index.html#contact">오시는 길</a></div>
   </div>
-  <div class="header-actions"><a href="login.html" class="btn-login">로그인</a><a href="tel:0559021356" class="btn-apply">📞 수강 문의</a><button class="hamburger" onclick="openMobileNav()">☰</button></div>
+  <div class="header-actions">
+      <a href="admin.html" style="color:var(--gold);font-weight:800;font-size:.83rem;">🔐 관리자</a>
+      <a href="login.html" class="btn-login">로그인</a><a href="tel:0559021356" class="btn-apply">📞 수강 문의</a><button class="hamburger" onclick="openMobileNav()">☰</button></div>
 </div></header>
 
 <section class="page-hero"><div class="inner">
@@ -372,5 +382,112 @@ async function submitEnroll(){const n=document.getElementById('_eN').value.trim(
 <div id="enrollModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(6px);"><div style="background:#fff;border-radius:24px;padding:2.2rem 2rem;width:90%;max-width:440px;max-height:90vh;overflow-y:auto;box-shadow:0 32px 80px rgba(0,0,0,.4);animation:popEnroll .4s cubic-bezier(.34,1.4,.64,1);"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;padding-bottom:1rem;border-bottom:2px solid #ede9fe;"><h3 style="font-size:1rem;font-weight:900;color:#3b1f6e;">📋 수강 신청</h3><button onclick="closeEnrollModal()" style="background:none;border:none;font-size:1.4rem;cursor:pointer;color:#aaa;">✕</button></div><div id="_eName" style="background:#f7f5ff;border-left:4px solid #6c3eb6;padding:.7rem 1rem;border-radius:0 10px 10px 0;margin-bottom:1.2rem;font-weight:800;color:#3b1f6e;font-size:.88rem;"></div><div style="display:flex;flex-direction:column;gap:.75rem;"><input id="_eN" placeholder="이름 *" style="padding:.78rem 1rem;border-radius:10px;border:1.5px solid #e8e3f5;font-size:.9rem;outline:none;font-family:inherit;" onfocus="this.style.borderColor='#6c3eb6'" onblur="this.style.borderColor='#e8e3f5'"/><input id="_ePh" placeholder="연락처 * (010-0000-0000)" style="padding:.78rem 1rem;border-radius:10px;border:1.5px solid #e8e3f5;font-size:.9rem;outline:none;font-family:inherit;" onfocus="this.style.borderColor='#6c3eb6'" onblur="this.style.borderColor='#e8e3f5'"/><input id="_eEm" placeholder="이메일 (선택)" style="padding:.78rem 1rem;border-radius:10px;border:1.5px solid #e8e3f5;font-size:.9rem;outline:none;font-family:inherit;" onfocus="this.style.borderColor='#6c3eb6'" onblur="this.style.borderColor='#e8e3f5'"/><textarea id="_eMsg" placeholder="문의 사항 (선택)" rows="2" style="padding:.78rem 1rem;border-radius:10px;border:1.5px solid #e8e3f5;font-size:.9rem;outline:none;font-family:inherit;resize:vertical;"></textarea></div><div style="margin-top:1.3rem;display:flex;gap:.7rem;"><button onclick="submitEnroll()" style="flex:1;padding:.9rem;border-radius:12px;background:linear-gradient(135deg,#6c3eb6,#3b1f6e);color:#fff;font-size:.95rem;font-weight:800;border:none;cursor:pointer;font-family:inherit;box-shadow:0 4px 14px rgba(108,62,182,.35);">✅ 신청 완료</button><button onclick="closeEnrollModal()" style="padding:.9rem 1.1rem;border-radius:12px;border:1.5px solid #e8e3f5;background:#fff;cursor:pointer;font-family:inherit;color:#666;">취소</button></div></div></div>
 <div id="doneModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(6px);"><div style="background:#fff;border-radius:24px;padding:2.5rem 2rem;width:90%;max-width:380px;text-align:center;box-shadow:0 32px 80px rgba(0,0,0,.4);animation:popEnroll .4s cubic-bezier(.34,1.4,.64,1);"><div style="font-size:3rem;margin-bottom:.8rem;">🎉</div><h3 style="font-size:1.15rem;font-weight:900;color:#3b1f6e;margin-bottom:.6rem;">수강 신청 완료!</h3><p style="font-size:.86rem;color:#666;line-height:1.7;margin-bottom:1.4rem;">신청이 접수되었습니다!<br/>담당자가 빠른 시일 내에 연락드립니다.<br/><strong style="color:#3b1f6e;">☎ 055-902-1356</strong></p><div style="background:#ffe812;border-radius:14px;padding:1.1rem;margin-bottom:1.3rem;"><div style="font-size:1.1rem;margin-bottom:.3rem;">💬</div><div style="font-size:.88rem;font-weight:800;color:#391b1b;">카카오톡 오픈채팅방 참여</div><div style="font-size:.75rem;color:#5a3a00;margin:.2rem 0 .7rem;">수강 정보·이벤트를 채팅방에서 확인하세요</div><a href="https://open.kakao.com/o/gjHVquqi" target="_blank" style="display:inline-block;background:#391b1b;color:#ffe812;padding:.55rem 1.4rem;border-radius:99px;font-size:.82rem;font-weight:800;text-decoration:none;">💬 채팅방 바로 입장</a></div><button onclick="closeDoneModal()" style="width:100%;padding:.85rem;border-radius:12px;background:linear-gradient(135deg,#6c3eb6,#3b1f6e);color:#fff;font-size:.9rem;font-weight:800;border:none;cursor:pointer;font-family:inherit;">확인</button></div></div>
 <style>@keyframes popEnroll{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}</style>
+
+<script id="ksa-cursor-js">
+(function(){
+  var dot = document.createElement('div');
+  dot.id = 'ksa-cursor';
+  document.body.appendChild(dot);
+
+  var mx=-200, my=-200, hue=0, tailHue=0, starHue=60;
+  var lastTrail=0, lastStar=0;
+  var STARS=['✦','✧','⋆','★','✶'];
+
+  document.addEventListener('mousemove',function(e){
+    mx=e.clientX; my=e.clientY;
+    dot.style.left=mx+'px'; dot.style.top=my+'px';
+  },{passive:true});
+  document.addEventListener('mousedown',function(){
+    dot.style.width='20px'; dot.style.height='20px'; burstStars(8);
+  });
+  document.addEventListener('mouseup',function(){
+    dot.style.width='13px'; dot.style.height='13px';
+  });
+
+  function animateDot(ts){
+    hue=(ts*0.2)%360;
+    var h2=(hue+120)%360, h3=(hue+240)%360;
+    dot.style.background=
+      'radial-gradient(circle at 35% 35%,'+
+      'hsl('+hue+',100%,90%) 0%,'+
+      'hsl('+h2+',100%,65%) 45%,'+
+      'hsl('+h3+',100%,45%) 100%)';
+    dot.style.boxShadow=
+      '0 0 6px hsl('+hue+',100%,80%),'+
+      '0 0 14px hsl('+h2+',100%,65%),'+
+      '0 0 22px hsl('+h3+',100%,55%)';
+    requestAnimationFrame(animateDot);
+  }
+  requestAnimationFrame(animateDot);
+
+  function spawnTail(ts){
+    if(ts-lastTrail>28){
+      lastTrail=ts; tailHue=(tailHue+18)%360;
+      var p=document.createElement('div');
+      var sz=3+Math.random()*4;
+      var th=(tailHue+Math.random()*40)%360;
+      p.style.cssText=
+        'position:fixed;pointer-events:none;z-index:99997;border-radius:50%;'+
+        'width:'+sz+'px;height:'+sz+'px;'+
+        'background:hsl('+th+',100%,70%);'+
+        'box-shadow:0 0 '+(sz*2)+'px hsl('+th+',100%,75%);'+
+        'left:'+(mx-sz/2+(Math.random()-.5)*6)+'px;'+
+        'top:'+(my-sz/2+(Math.random()-.5)*6)+'px;'+
+        'opacity:.9;transition:transform .38s ease-out,opacity .38s ease-out;';
+      document.body.appendChild(p);
+      requestAnimationFrame(function(){
+        p.style.transform='translate('+((Math.random()-.5)*16)+'px,'+(6+Math.random()*12)+'px) scale(.05)';
+        p.style.opacity='0';
+      });
+      setTimeout(function(){p.remove();},420);
+    }
+    requestAnimationFrame(spawnTail);
+  }
+  requestAnimationFrame(spawnTail);
+
+  function spawnStar(ox,oy){
+    var p=document.createElement('div');
+    var sz=9+Math.random()*11;
+    var sh=(starHue+Math.random()*80)%360;
+    starHue=(starHue+30)%360;
+    var dx=(Math.random()-.5)*40, dy=-10-Math.random()*28;
+    p.textContent=STARS[Math.floor(Math.random()*STARS.length)];
+    p.style.cssText=
+      'position:fixed;pointer-events:none;z-index:99998;'+
+      'font-size:'+sz+'px;line-height:1;'+
+      'left:'+((ox||mx)+(Math.random()-.5)*30)+'px;'+
+      'top:'+((oy||my)+(Math.random()-.5)*20)+'px;'+
+      'color:hsl('+sh+',100%,78%);'+
+      'text-shadow:0 0 6px hsl('+sh+',100%,90%),0 0 14px hsl('+((sh+60)%360)+',100%,70%),0 0 22px hsl('+((sh+120)%360)+',100%,60%);'+
+      'opacity:1;transition:transform .65s ease-out,opacity .65s ease-out;'+
+      'transform:translate(-50%,-50%) scale(1);';
+    document.body.appendChild(p);
+    requestAnimationFrame(function(){
+      p.style.transform=
+        'translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px))'+
+        ' scale(.15) rotate('+(Math.random()*180-90)+'deg)';
+      p.style.opacity='0';
+    });
+    setTimeout(function(){p.remove();},680);
+  }
+
+  function loopStar(ts){
+    if(ts-lastStar>90){lastStar=ts; spawnStar();}
+    requestAnimationFrame(loopStar);
+  }
+  requestAnimationFrame(loopStar);
+
+  function burstStars(n){
+    for(var i=0;i<n;i++){
+      (function(j){setTimeout(function(){spawnStar(mx,my);},j*40);})(i);
+    }
+  }
+
+  if('ontouchstart' in window){
+    var s=document.getElementById('ksa-cursor-css');
+    if(s) s.textContent='* {cursor:auto!important;} #ksa-cursor{display:none}';
+  }
+})();
+</script>
 </body>
 </html>

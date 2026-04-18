@@ -78,16 +78,19 @@
     .sb-logout:hover{color:var(--red);}
 
     /* ─── MAIN ─── */
-    .main-area{margin-left:var(--sidebar-w);padding:0;}
+    .main-area{margin-left:var(--sidebar-w);min-height:100vh;display:flex;flex-direction:column;}
 
-    /* TOP BAR */
-    .topbar{
-      background:#fff;border-bottom:1px solid #e8e0ff;padding:0 2rem;
-      height:64px;display:flex;align-items:center;justify-content:space-between;
-      position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(108,62,182,.07);
+    /* ─── ADMIN TOPBAR ─── */
+    .admin-topbar{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:.9rem 2rem;background:#fff;
+      border-bottom:1px solid #ede9ff;
+      box-shadow:0 2px 8px rgba(108,62,182,.06);
+      position:sticky;top:0;z-index:50;
     }
-    .topbar h2{font-size:1.05rem;font-weight:900;color:var(--purple-dark);}
+    .topbar-left{display:flex;align-items:center;gap:.8rem;}
     .topbar-right{display:flex;align-items:center;gap:1rem;}
+    .page-title{font-size:1.1rem;font-weight:800;color:var(--purple-dark);}
     .admin-chip{background:var(--purple-light);color:var(--purple-main);font-size:.8rem;font-weight:700;padding:.3rem .9rem;border-radius:99px;}
     .today-info{font-size:.8rem;color:var(--text-muted);}
 
@@ -202,9 +205,10 @@
       .sidebar{transform:translateX(-100%);transition:transform .3s;}
       .sidebar.open{transform:translateX(0);}
       .main-area{margin-left:0;}
+      .admin-topbar{padding:.75rem 1rem;}
+      .page-title{font-size:.95rem;}
       .stats-grid{grid-template-columns:repeat(2,1fr);}
       .chart-row,.two-col{grid-template-columns:1fr;}
-      .topbar{padding:0 1rem;}
     }
   </style>
 </head>
@@ -261,11 +265,10 @@
   <!-- MAIN AREA -->
   <div class="main-area">
 
-    <!-- TOP BAR -->
-    <div class="topbar">
-      <div style="display:flex;align-items:center;gap:1rem;">
-        <button onclick="document.getElementById('sidebar').classList.toggle('open')" style="display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;" id="menuBtn">☰</button>
-        <h2 id="pageTitle">📊 대시보드</h2>
+    <!-- ADMIN TOPBAR -->
+    <div class="admin-topbar">
+      <div class="topbar-left">
+        <span id="pageTitle" class="page-title">대시보드</span>
       </div>
       <div class="topbar-right">
         <span class="today-info" id="todayDate"></span>
@@ -513,6 +516,18 @@
             💡 비밀번호는 매일 자정에 자동 변경됩니다. (형식: 년월일+333)
           </div>
         </div>
+        <div class="table-wrap" style="padding:1.5rem;margin-top:1.2rem;border-left:4px solid #3b82f6;">
+          <h4 style="font-size:.92rem;font-weight:800;color:#1e40af;margin-bottom:.8rem;">📬 이메일 수신 설정 (FormSubmit.co)</h4>
+          <div style="background:#eff6ff;border-radius:10px;padding:.9rem 1rem;font-size:.82rem;color:#1e3a5f;line-height:1.75;margin-bottom:.8rem;">
+            <strong>✅ 자동 알림 이메일 설정:</strong> <code>phjcom3@gmail.com</code><br/>
+            회원가입, 수강신청, 빠른신청 시 <strong>자동으로 이메일이 발송</strong>됩니다.<br/><br/>
+            <strong>⚠️ 처음 사용 시 1회 인증 필요:</strong><br/>
+            1. 사이트에서 수강신청 또는 회원가입을 1회 시도하세요<br/>
+            2. <code>phjcom3@gmail.com</code> 받은편지함에서 FormSubmit 인증 메일을 찾으세요<br/>
+            3. 인증 링크를 클릭하면 이후 모든 알림이 자동 수신됩니다
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="testFormSubmit()" style="border-color:#3b82f6;color:#3b82f6;">🔔 수신 테스트 발송</button>
+        </div>
         <div class="table-wrap" style="padding:1.5rem;margin-top:1.2rem;">
           <h4 style="font-size:.92rem;font-weight:800;color:var(--purple-dark);margin-bottom:1rem;">📧 알림 설정</h4>
           <p style="font-size:.85rem;color:#555;margin-bottom:1rem;">회원가입·수강신청 시 이메일 알림 수신 주소</p>
@@ -552,6 +567,16 @@
           <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:.8rem;">백업한 JSON 파일을 선택하면 데이터가 복원됩니다.</p>
           <input type="file" id="restoreFile" accept=".json" onchange="restoreAll(this)" style="font-size:.83rem;"/>
         </div>
+        <div class="table-wrap" style="padding:1.5rem;margin-top:1.2rem;border-left:4px solid #6c3eb6;">
+          <h4 style="font-size:.92rem;font-weight:800;color:var(--purple-dark);margin-bottom:.8rem;">🔑 API 키 상태 (keys.enc)</h4>
+          <div id="keysStatus" style="font-size:.83rem;color:var(--text-muted);padding:.75rem 1rem;background:#f7f5ff;border-radius:10px;margin-bottom:.8rem;">
+            로그인 시 자동 로드됩니다.
+          </div>
+          <p style="font-size:.78rem;color:var(--text-muted);">
+            🔒 API 키는 <strong>key-manager.html</strong>로 암호화해 <code>keys.enc</code>에 저장됩니다.<br/>
+            로그인 비밀번호(오늘날짜+333)로 자동 복호화되며, 메모리에만 보관됩니다.
+          </p>
+        </div>
         <div class="table-wrap" style="padding:1.5rem;margin-top:1.2rem;border-left:4px solid var(--red);">
           <h4 style="font-size:.92rem;font-weight:800;color:var(--red);margin-bottom:1rem;">⚠️ 데이터 초기화</h4>
           <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:.8rem;">⚠️ 이 작업은 되돌릴 수 없습니다. 반드시 백업 후 진행하세요.</p>
@@ -572,6 +597,7 @@
     </div>
     <div id="detailBody"></div>
     <div style="margin-top:1.5rem;display:flex;gap:.8rem;flex-wrap:wrap;">
+      <button class="btn btn-success" id="detailMailBtn" onclick="openMailFromDetail()">✉️ 감사 메일</button>
       <button class="btn btn-gold" onclick="sendKakaoInvite()">💬 카카오톡 초대</button>
       <button class="btn btn-outline" onclick="closeModal('detailModal')">닫기</button>
     </div>
@@ -596,6 +622,39 @@
     <div style="margin-top:1.5rem;display:flex;gap:.8rem;">
       <button class="btn btn-primary" onclick="addMemberManual()" style="flex:1;">저장</button>
       <button class="btn btn-outline" onclick="closeModal('addMemberModal')">취소</button>
+    </div>
+  </div>
+</div>
+
+<!-- 감사 메일 발송 모달 -->
+<div class="modal-overlay" id="mailModal">
+  <div class="modal" style="max-width:640px;">
+    <div class="modal-head">
+      <h3 id="mailModalTitle">✉️ 감사 메일 작성</h3>
+      <button class="modal-close" onclick="closeModal('mailModal')">✕</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:.85rem;">
+      <div>
+        <label style="font-size:.8rem;font-weight:700;color:var(--purple-dark);display:block;margin-bottom:.3rem;">📬 받는 분 이메일</label>
+        <input class="search-input" id="mail-to" placeholder="수신자 이메일" style="width:100%;border-radius:10px;" readonly/>
+      </div>
+      <div>
+        <label style="font-size:.8rem;font-weight:700;color:var(--purple-dark);display:block;margin-bottom:.3rem;">📌 제목</label>
+        <input class="search-input" id="mail-subject" placeholder="메일 제목" style="width:100%;border-radius:10px;"/>
+      </div>
+      <div>
+        <label style="font-size:.8rem;font-weight:700;color:var(--purple-dark);display:block;margin-bottom:.3rem;">📝 내용 (수정 가능)</label>
+        <textarea id="mail-body" style="width:100%;height:260px;padding:.85rem 1rem;border:1.5px solid #e8e3f5;border-radius:10px;font-size:.87rem;font-family:inherit;resize:vertical;outline:none;line-height:1.8;" onfocus="this.style.borderColor='var(--purple-main)'" onblur="this.style.borderColor='#e8e3f5'"></textarea>
+      </div>
+      <div style="background:#fef9e7;border:1px solid #fde68a;border-radius:10px;padding:.75rem 1rem;font-size:.78rem;color:#8a6d00;">
+        💡 Gmail로 발송 버튼을 누르면 Gmail 새창이 열리고 내용이 자동 입력됩니다.<br/>
+        수신자 이메일이 없는 경우 "내용 복사" 후 직접 이메일 앱에서 발송하세요.
+      </div>
+    </div>
+    <div style="margin-top:1.5rem;display:flex;gap:.8rem;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="sendViaGmail()" style="flex:1;">📧 Gmail로 발송</button>
+      <button class="btn btn-success" onclick="copyMailBody()">📋 내용 복사</button>
+      <button class="btn btn-outline" onclick="closeModal('mailModal')">닫기</button>
     </div>
   </div>
 </div>
@@ -689,14 +748,67 @@ function getDynPw(d) {
 }
 
 /* ══════════════════════════════════════
+   API 키 암호화 / 복호화 (AES-256-GCM + PBKDF2)
+   keys.enc 파일을 로그인 비밀번호로 자동 복호화
+══════════════════════════════════════ */
+window.KSA_KEYS = null;   // 복호화 후 런타임 메모리에만 보관
+
+const _KSA_SALT = new TextEncoder().encode('KSA-2026-SALT-V1');
+const _KSA_ITER = 120000;
+
+async function _ksaDeriveKey(password) {
+  const mat = await crypto.subtle.importKey(
+    'raw', new TextEncoder().encode(password),
+    'PBKDF2', false, ['deriveKey']
+  );
+  return crypto.subtle.deriveKey(
+    { name:'PBKDF2', salt:_KSA_SALT, iterations:_KSA_ITER, hash:'SHA-256' },
+    mat,
+    { name:'AES-GCM', length:256 },
+    false, ['decrypt']
+  );
+}
+
+async function _ksaDecrypt(password, b64) {
+  const key = await _ksaDeriveKey(password);
+  const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const iv  = raw.slice(0, 12);
+  const ct  = raw.slice(12);
+  const dec = await crypto.subtle.decrypt({ name:'AES-GCM', iv }, key, ct);
+  return JSON.parse(new TextDecoder().decode(dec));
+}
+
+async function loadKeysEnc(password) {
+  try {
+    const res = await fetch('keys.enc?_=' + Date.now(), { cache:'no-store' });
+    if (!res.ok) return;
+    const txt = (await res.text()).trim();
+    if (!txt.startsWith('KSA-ENC-V1:')) return;
+    const b64 = txt.replace('KSA-ENC-V1:', '');
+    window.KSA_KEYS = await _ksaDecrypt(password, b64);
+    console.log('[KSA] API 키 복호화 성공 ✅');
+  } catch(e) {
+    // keys.enc 없거나 복호화 실패 — 하드코딩 기본값으로 계속 작동
+    console.warn('[KSA] keys.enc 로드 실패 (무시됨):', e.message);
+  }
+}
+
+/* 편의 함수: keys.enc 에서 이메일 가져오기 (없으면 기본값) */
+function getNotifyEmail() {
+  return (window.KSA_KEYS && window.KSA_KEYS.email) || 'phjcom3@gmail.com';
+}
+
+/* ══════════════════════════════════════
    로그인
 ══════════════════════════════════════ */
-function doLogin(){
+async function doLogin(){
   const id=document.getElementById('adminId').value.trim();
   const pw=document.getElementById('adminPw').value.trim();
   const dynPw=getDynPw();           // 오늘 날짜 기반 동적 비밀번호
   const isValid = (id==='박형종' && pw===dynPw);
   if(isValid){
+    // keys.enc 백그라운드 복호화 (실패해도 로그인은 허용)
+    loadKeysEnc(pw);
     document.getElementById('loginScreen').style.display='none';
     document.getElementById('app').style.display='block';
     initDashboard();
@@ -824,12 +936,22 @@ function renderMemberTable(){
       <td><span class="badge badge-${m.status==='활성'?'green':m.status==='정지'?'red':'gray'}">${m.status||'활성'}</span></td>
       <td>
         <button class="btn btn-outline btn-sm" onclick="viewMember(${m.id})">상세</button>
+        <button class="btn btn-success btn-sm" onclick='openMailModal("member",${JSON.stringify(m)})' title="감사 메일 발송">✉️</button>
         <button class="btn btn-danger btn-sm" onclick="deleteMember(${m.id})">삭제</button>
       </td>
     </tr>`).join('') : '<tr><td colspan="8" class="no-data">📭 등록된 회원이 없습니다</td></tr>';
 }
 
+let _viewingMemberId = null;
+function openMailFromDetail(){
+  if(!_viewingMemberId) return;
+  const m=DB.members().find(x=>x.id===_viewingMemberId);
+  if(!m) return;
+  closeModal('detailModal');
+  openMailModal('member', m);
+}
 function viewMember(id){
+  _viewingMemberId = id;
   const m=DB.members().find(x=>x.id===id);
   if(!m) return;
   document.getElementById('detailTitle').textContent='👤 '+m.name+' 상세 정보';
@@ -900,6 +1022,7 @@ function renderEnrollTable(){
         </select>
       </td>
       <td>
+        <button class="btn btn-success btn-sm" onclick='openMailModal("enroll",${JSON.stringify(e)})' title="수강 확인 메일">✉️</button>
         <button class="btn btn-danger btn-sm" onclick="deleteEnroll(${e.id})">삭제</button>
       </td>
     </tr>`).join('') : '<tr><td colspan="8" class="no-data">📭 수강 신청 내역이 없습니다</td></tr>';
@@ -937,7 +1060,10 @@ function renderConsultTable(){
           <option ${c.status==='취소'?'selected':''}>취소</option>
         </select>
       </td>
-      <td><button class="btn btn-danger btn-sm" onclick="deleteConsult(${c.id})">삭제</button></td>
+      <td>
+        <button class="btn btn-success btn-sm" onclick='openMailModal("consult",${JSON.stringify(c)})' title="상담 확인 메일">✉️</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteConsult(${c.id})">삭제</button>
+      </td>
     </tr>`).join('') : '<tr><td colspan="8" class="no-data">📭 상담 예약이 없습니다</td></tr>';
 }
 
@@ -1021,41 +1147,9 @@ function restoreAll(input){
   reader.readAsText(file);
 }
 
-function updateDbStats(){
-  const dbM=document.getElementById('db-m');
-  const dbE=document.getElementById('db-e');
-  const dbC=document.getElementById('db-c');
-  const dbP=document.getElementById('db-p');
-  if(dbM) dbM.textContent=DB.members().length;
-  if(dbE) dbE.textContent=DB.enrollments().length;
-  if(dbC) dbC.textContent=DB.consults().length;
-  if(dbP) dbP.textContent=DB.posts().length;
-}
+/* updateDbStats는 아래 두 번째 정의에서 통합 처리됩니다 */
 
-function changePw(){ alert('비밀번호는 날짜 기반 자동 생성 방식으로 설정에서 변경할 수 없습니다.\n오늘 비밀번호: '+getDynPw()); }
-
-/* ══════════════════════════════════════
-   설정
-══════════════════════════════════════ */
-function saveSettings(){
-  const s=DB.settings();
-  s.notifyEmail=document.getElementById('notifyEmail').value;
-  s.kakaoUrl=document.getElementById('kakaoUrl').value;
-  localStorage.setItem('ksa_settings',JSON.stringify(s));
-  alert('✅ 설정이 저장되었습니다.');
-}
-
-function changePw(){
-  const p1=document.getElementById('newPw').value;
-  const p2=document.getElementById('newPw2').value;
-  if(!p1){alert('새 비밀번호를 입력하세요.');return;}
-  if(p1!==p2){alert('비밀번호가 일치하지 않습니다.');return;}
-  if(p1.length<4){alert('4자 이상 입력하세요.');return;}
-  const s=DB.settings(); s.adminPw=p1;
-  localStorage.setItem('ksa_settings',JSON.stringify(s));
-  alert('✅ 비밀번호가 변경되었습니다.');
-  document.getElementById('newPw').value=''; document.getElementById('newPw2').value='';
-}
+/* saveSettings, changePw → 아래 통합 정의 사용 */
 
 function clearAll(){
   if(!confirm('⚠️ 모든 데이터를 초기화합니다.\n이 작업은 되돌릴 수 없습니다. 계속하시겠습니까?')) return;
@@ -1181,7 +1275,208 @@ function previewPost(id){
   const p=DB.posts().find(x=>x.id===id);
   if(!p) return;
   const typeLabel={notice:'공지',news:'소식',course:'과정',event:'이벤트'};
-  const win=window.open('','_blank','width=720,height=620');
-  win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${p.title}</title>
-  <style>body{font-family:'Malgun Gothic',sans-serif;padding:2.5rem;max-width:680px;margin:0 auto;color:#333;background:#f7f5ff;}
-  .card{background:#fff;border-radius:16px;pad
+  const label=typeLabel[p.type]||'공지';
+  const win=window.open('','_blank','width=720,height=660');
+  win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+p.title+'</title>'
+    +'<style>body{font-family:\'Malgun Gothic\',sans-serif;padding:2rem;max-width:680px;margin:0 auto;color:#333;background:#f7f5ff;}'
+    +'.card{background:#fff;border-radius:16px;padding:2rem;box-shadow:0 4px 20px rgba(0,0,0,.1);}'
+    +'.cat{background:#ede9ff;color:#6c3eb6;padding:.3rem .9rem;border-radius:99px;font-size:.8rem;font-weight:700;display:inline-block;margin-bottom:1rem;}'
+    +'.title{font-size:1.4rem;font-weight:900;color:#1a0a33;margin-bottom:.5rem;}'
+    +'.meta{font-size:.8rem;color:#999;margin-bottom:1.5rem;}'
+    +'hr{border:none;border-top:1px solid #ede9ff;margin:1.5rem 0;}'
+    +'.body{line-height:1.8;color:#444;}'
+    +'</style></head><body><div class="card">'
+    +'<div class="cat">'+label+'</div>'
+    +'<div class="title">'+p.title+'</div>'
+    +'<div class="meta">'+p.date+' &nbsp;|&nbsp; 조회 '+p.views+'</div>'
+    +'<hr/><div class="body">'+p.body+'</div>'
+    +'</div></body></html>');
+  win.document.close();
+}
+
+/* ══════════════════════════════════════
+   설정 페이지
+══════════════════════════════════════ */
+function loadSettings(){
+  const s=DB.settings();
+  const el=document.getElementById('notifyEmail');
+  if(el) el.value=s.notifyEmail||'phjcom3@gmail.com';
+  const ku=document.getElementById('kakaoUrl');
+  if(ku) ku.value=s.kakaoUrl||'';
+  updateDbStats();
+}
+
+function saveSettings(){
+  const s=DB.settings();
+  const el=document.getElementById('notifyEmail');
+  if(el) s.notifyEmail=el.value.trim();
+  const ku=document.getElementById('kakaoUrl');
+  if(ku) s.kakaoUrl=ku.value.trim();
+  DB.set('ksa_settings', s);
+  showToast('설정이 저장되었습니다.');
+}
+
+function changePw(){
+  alert('비밀번호는 날짜 기반 자동 생성 방식입니다.\n매일 자정에 자동으로 변경됩니다.\n형식: 년월일+333\n(예: 20260418333)');
+}
+
+function updateDbStats(){
+  const m=DB.members().length, e=DB.enrollments().length,
+        c=DB.consults().length, p=DB.posts().length;
+  // 설정 페이지 개별 숫자 박스
+  const dbM=document.getElementById('db-m'); if(dbM) dbM.textContent=m;
+  const dbE=document.getElementById('db-e'); if(dbE) dbE.textContent=e;
+  const dbC=document.getElementById('db-c'); if(dbC) dbC.textContent=c;
+  const dbP=document.getElementById('db-p'); if(dbP) dbP.textContent=p;
+  const el=document.getElementById('dbStats');
+  if(el) el.innerHTML=`
+    <div class="stat-item"><span class="stat-label">👥 회원</span><span class="stat-val">${m}명</span></div>
+    <div class="stat-item"><span class="stat-label">📝 수강신청</span><span class="stat-val">${e}건</span></div>
+    <div class="stat-item"><span class="stat-label">💬 상담신청</span><span class="stat-val">${c}건</span></div>
+    <div class="stat-item"><span class="stat-label">📋 게시글</span><span class="stat-val">${p}개</span></div>`;
+  // keys.enc 상태 표시
+  const ks=document.getElementById('keysStatus');
+  if(ks){
+    if(window.KSA_KEYS){
+      const email=window.KSA_KEYS.email||'(없음)';
+      ks.innerHTML=`<span style="color:#16a34a;font-weight:700;">✅ 복호화 완료</span> — 알림 이메일: <strong>${email}</strong>`;
+    } else {
+      ks.innerHTML=`<span style="color:#f59e0b;font-weight:700;">⏳ 로딩 중 또는 keys.enc 없음</span> — 기본값(phjcom3@gmail.com) 사용 중`;
+    }
+  }
+}
+
+/* ======================================
+   FormSubmit 수신 테스트
+====================================== */
+async function testFormSubmit(){
+  const email = getNotifyEmail();
+  showToast('📤 테스트 메일 발송 중...');
+  try {
+    const res = await fetch('https://formsubmit.co/ajax/' + email, {
+      method: 'POST',
+      headers: { 'Content-Type':'application/json', 'Accept':'application/json' },
+      body: JSON.stringify({
+        _subject: '[한국자아실현협회] 이메일 수신 테스트',
+        name: '시스템 테스트',
+        email: email,
+        message: '이 메일이 정상 수신되면 FormSubmit 연동이 완료된 것입니다.\n\n발송 시각: ' + new Date().toLocaleString('ko-KR')
+      })
+    });
+    const json = await res.json();
+    if(json.success === 'true' || json.success === true){
+      showToast('✅ 테스트 메일 발송 완료! ' + email + ' 확인하세요');
+    } else {
+      showToast('⚠️ 발송 시도 완료. 받은편지함에서 인증 메일을 확인하세요.');
+    }
+  } catch(e) {
+    showToast('❌ 발송 실패: 인터넷 연결 또는 FormSubmit 설정을 확인하세요');
+  }
+}
+
+/* ======================================
+   감사 메일 발송
+====================================== */
+const MAIL_TEMPLATES = {
+  member: function(m) { return {
+    subject: '[한국자아실현협회] 회원가입을 환영합니다, ' + m.name + '님!',
+    body: '안녕하세요, ' + m.name + '님\n\n한국자아실현협회 회원이 되어주셔서 진심으로 감사드립니다.\n\n회원 가입이 완료되었으며, 앞으로 다양한 교육 과정과 혜택을 누리실 수 있습니다.\n\n■ 회원 혜택\n  • 전문 과정 수강 할인\n  • 월별 세미나 무료 참석\n  • 협회 소식 및 이벤트 우선 안내\n\n궁금하신 사항은 언제든지 연락해 주세요.\n☎ 055-902-1356 / 📱 010-4554-9110\n\n감사합니다.\n한국자아실현협회 대표 박형종 드림'
+  }; },
+  enroll: function(e) { return {
+    subject: '[한국자아실현협회] 수강 신청 확인: ' + e.course,
+    body: '안녕하세요, ' + e.name + '님\n\n' + e.course + ' 과정 수강 신청을 해주셔서 감사합니다.\n\n■ 신청 정보\n  • 과정명: ' + e.course + '\n  • 신청일: ' + (e.date||'-') + '\n  • 수강료: ' + (e.price ? parseInt(e.price).toLocaleString()+'원' : '-') + '\n  • 현재 상태: ' + (e.status||'접수완료') + '\n\n담당자가 확인 후 개별 연락을 드릴 예정입니다.\n문의: ☎ 055-902-1356 / 📱 010-4554-9110\n\n수강 신청에 감사드리며, 좋은 경험이 되시길 바랍니다.\n\n한국자아실현협회 대표 박형종 드림'
+  }; },
+  consult: function(c) { return {
+    subject: '[한국자아실현협회] 상담 예약이 확인되었습니다, ' + c.name + '님',
+    body: '안녕하세요, ' + c.name + '님\n\n상담 예약을 해주셔서 감사합니다.\n\n■ 예약 정보\n  • 상담 주제: ' + (c.topic||'-') + '\n  • 희망 일시: ' + (c.datetime||'-') + '\n  • 예약일: ' + (c.date||'-') + '\n  • 현재 상태: ' + (c.status||'대기') + '\n\n담당자가 확인 후 예약 확정 연락을 드리겠습니다.\n문의: ☎ 055-902-1356 / 📱 010-4554-9110\n\n감사합니다.\n한국자아실현협회 대표 박형종 드림'
+  }; }
+};
+
+function openMailModal(type, data) {
+  var email = data.email || '';
+  if (!email) {
+    alert('이메일 주소가 없어 발송할 수 없습니다.\n연락처(' + (data.phone||'-') + ')로 직접 연락해 주세요.');
+    return;
+  }
+  var tpl = MAIL_TEMPLATES[type] ? MAIL_TEMPLATES[type](data) : { subject:'', body:'' };
+  document.getElementById('mailModalTitle').textContent =
+    type==='member' ? '✉️ 회원 감사 메일' :
+    type==='enroll' ? '✉️ 수강 확인 메일' : '✉️ 상담 예약 확인 메일';
+  document.getElementById('mail-to').value = email;
+  document.getElementById('mail-subject').value = tpl.subject;
+  document.getElementById('mail-body').value = tpl.body;
+  document.getElementById('mailModal').classList.add('open');
+}
+
+function sendViaGmail() {
+  var to      = document.getElementById('mail-to').value.trim();
+  var subject = document.getElementById('mail-subject').value.trim();
+  var body    = document.getElementById('mail-body').value.trim();
+  if (!to) { alert('수신자 이메일을 입력하세요.'); return; }
+  var url = 'https://mail.google.com/mail/?view=cm'
+    + '&to=' + encodeURIComponent(to)
+    + '&su=' + encodeURIComponent(subject)
+    + '&body=' + encodeURIComponent(body);
+  window.open(url, '_blank');
+  showToast('Gmail 작성 창이 열렸습니다 ✉️');
+}
+
+async function copyMailBody() {
+  var subject = document.getElementById('mail-subject').value;
+  var body    = document.getElementById('mail-body').value;
+  var full    = '제목: ' + subject + '\n\n' + body;
+  try {
+    await navigator.clipboard.writeText(full);
+    showToast('📋 메일 내용이 복사되었습니다!');
+  } catch(e) {
+    var ta = document.createElement('textarea');
+    ta.value = full;
+    document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy');
+    ta.remove();
+    showToast('📋 메일 내용이 복사되었습니다!');
+  }
+}
+
+/* ======================================
+   토스트
+====================================== */
+function showToast(msg){
+  var t=document.createElement('div');
+  t.textContent=msg;
+  t.style.cssText='position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:#3b1f6e;color:#fff;padding:.8rem 1.8rem;border-radius:99px;font-size:.9rem;font-weight:700;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,.3);animation:toastIn .3s ease;white-space:nowrap;';
+  document.body.appendChild(t);
+  setTimeout(function(){t.style.opacity='0';t.style.transition='opacity .4s';setTimeout(function(){t.remove();},400);},2200);
+}
+
+var _adminTs=document.createElement('style');
+_adminTs.textContent='@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(12px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}';
+document.head.appendChild(_adminTs);
+
+/* ======================================
+   마우스 커서 (관리자 — 무지개 별빛)
+====================================== */
+(function(){
+  var style=document.createElement('style');
+  style.textContent='*{cursor:none!important;}#ksa-cursor{position:fixed;pointer-events:none;z-index:99999;width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%);transition:width .12s,height .12s;box-shadow:0 0 0 2px rgba(255,255,255,.6);}';
+  document.head.appendChild(style);
+  var dot=document.createElement('div');
+  dot.id='ksa-cursor';
+  document.body.appendChild(dot);
+  var mx=-200,my=-200,hue=0,tailHue=0,starHue=60,lastTrail=0,lastStar=0;
+  var STARS=['✦','✧','⋆','★','✶'];
+  document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';},{passive:true});
+  document.addEventListener('mousedown',function(){dot.style.width='20px';dot.style.height='20px';burstStars(8);});
+  document.addEventListener('mouseup',function(){dot.style.width='13px';dot.style.height='13px';});
+  function animateDot(ts){hue=(ts*0.2)%360;var h2=(hue+120)%360,h3=(hue+240)%360;dot.style.background='radial-gradient(circle at 35% 35%,hsl('+hue+',100%,90%) 0%,hsl('+h2+',100%,65%) 45%,hsl('+h3+',100%,45%) 100%)';dot.style.boxShadow='0 0 6px hsl('+hue+',100%,80%),0 0 14px hsl('+h2+',100%,65%),0 0 22px hsl('+h3+',100%,55%)';requestAnimationFrame(animateDot);}
+  requestAnimationFrame(animateDot);
+  function spawnTail(ts){if(ts-lastTrail>28){lastTrail=ts;tailHue=(tailHue+18)%360;var p=document.createElement('div'),sz=3+Math.random()*4,th=(tailHue+Math.random()*40)%360;p.style.cssText='position:fixed;pointer-events:none;z-index:99997;border-radius:50%;width:'+sz+'px;height:'+sz+'px;background:hsl('+th+',100%,70%);box-shadow:0 0 '+(sz*2)+'px hsl('+th+',100%,75%);left:'+(mx-sz/2+(Math.random()-.5)*6)+'px;top:'+(my-sz/2+(Math.random()-.5)*6)+'px;opacity:.9;transition:transform .38s ease-out,opacity .38s ease-out;';document.body.appendChild(p);requestAnimationFrame(function(){p.style.transform='translate('+((Math.random()-.5)*16)+'px,'+(6+Math.random()*12)+'px) scale(.05)';p.style.opacity='0';});setTimeout(function(){p.remove();},420);}requestAnimationFrame(spawnTail);}
+  requestAnimationFrame(spawnTail);
+  function spawnStar(ox,oy){var p=document.createElement('div'),sz=9+Math.random()*11,sh=(starHue+Math.random()*80)%360,dx=(Math.random()-.5)*40,dy=-10-Math.random()*28;starHue=(starHue+30)%360;p.textContent=STARS[Math.floor(Math.random()*STARS.length)];p.style.cssText='position:fixed;pointer-events:none;z-index:99998;font-size:'+sz+'px;line-height:1;left:'+((ox||mx)+(Math.random()-.5)*30)+'px;top:'+((oy||my)+(Math.random()-.5)*20)+'px;color:hsl('+sh+',100%,78%);text-shadow:0 0 6px hsl('+sh+',100%,90%),0 0 14px hsl('+((sh+60)%360)+',100%,70%);opacity:1;transition:transform .65s ease-out,opacity .65s ease-out;transform:translate(-50%,-50%) scale(1);';document.body.appendChild(p);requestAnimationFrame(function(){p.style.transform='translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px)) scale(.15) rotate('+(Math.random()*180-90)+'deg)';p.style.opacity='0';});setTimeout(function(){p.remove();},680);}
+  function loopStar(ts){if(ts-lastStar>90){lastStar=ts;spawnStar();}requestAnimationFrame(loopStar);}
+  requestAnimationFrame(loopStar);
+  function burstStars(n){for(var i=0;i<n;i++){(function(j){setTimeout(function(){spawnStar(mx,my);},j*40);})(i);}}
+})();
+</script>
+</body>
+</html>

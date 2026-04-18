@@ -21,16 +21,13 @@
       --text-muted:   #6b7280;
     }
 
-    /* ── TOP BAR ── */
-    .topbar { background: var(--purple-dark); color: rgba(255,255,255,.75); font-size: .78rem; padding: .42rem 0; }
-    .topbar .inner { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; }
-    .topbar .left { display: flex; gap: 1.5rem; }
-    .topbar .right { display: flex; gap: 1rem; }
-    .topbar a { color: rgba(255,255,255,.75); transition: color .2s; }
-    .topbar a:hover { color: #fff; }
-    .topbar .phone { color: var(--gold); font-weight: 700; }
 
-    /* ── HEADER ── */
+
+
+
+
+
+/* ── HEADER ── */
     header { position: sticky; top: 0; z-index: 1000; background: #fff; box-shadow: 0 2px 14px rgba(108,62,182,.13); }
     .header-inner { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 1rem; }
     .logo { display: flex; align-items: center; gap: .85rem; flex-shrink: 0; }
@@ -188,6 +185,46 @@
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
+    /* ── 관리자 편집 버튼 ── */
+    .admin-btns { display:inline-flex; gap:.3rem; margin-left:.6rem; vertical-align:middle; }
+    .admin-btns button {
+      background:rgba(108,62,182,.12); border:1px solid rgba(108,62,182,.3);
+      border-radius:6px; padding:.1rem .45rem; font-size:.72rem; cursor:pointer;
+      transition:all .18s; line-height:1.4;
+    }
+    .admin-btns button:hover { background:var(--purple-main); color:#fff; border-color:var(--purple-main); }
+    .admin-btns .del-btn:hover { background:#ef4444; border-color:#ef4444; }
+    .no-post { text-align:center; padding:2.5rem; color:#bbb; font-size:.9rem; }
+    /* 관리 모드 게시글 강조 */
+    body.admin-on .post-item { border-left:3px solid transparent; transition:border-color .2s; }
+    body.admin-on .post-item:hover { border-left-color:var(--purple-main); }
+
+    /* ── 게시글 작성/수정 모달 ── */
+    .notice-modal-overlay {
+      display:none; position:fixed; inset:0; background:rgba(0,0,0,.5);
+      z-index:9000; align-items:center; justify-content:center; backdrop-filter:blur(4px);
+    }
+    .notice-modal-overlay.open { display:flex; }
+    .notice-modal {
+      background:#fff; border-radius:20px; padding:2rem; width:92%; max-width:660px;
+      max-height:88vh; overflow-y:auto; box-shadow:0 24px 60px rgba(0,0,0,.35);
+    }
+    .notice-modal h3 { font-size:1.05rem; font-weight:900; color:var(--purple-dark); margin-bottom:1.5rem; padding-bottom:.8rem; border-bottom:2px solid var(--purple-light); }
+    .nm-field { margin-bottom:1rem; }
+    .nm-field label { display:block; font-size:.8rem; font-weight:700; color:var(--purple-dark); margin-bottom:.35rem; }
+    .nm-field input, .nm-field select, .nm-field textarea {
+      width:100%; padding:.75rem 1rem; border:1.5px solid #e8e3f5; border-radius:10px;
+      font-size:.88rem; font-family:inherit; outline:none; transition:border-color .2s,box-shadow .2s;
+    }
+    .nm-field input:focus, .nm-field select:focus, .nm-field textarea:focus {
+      border-color:var(--purple-main); box-shadow:0 0 0 3px rgba(108,62,182,.1);
+    }
+    .nm-field textarea { height:240px; resize:vertical; line-height:1.75; }
+    .nm-row { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
+    .nm-actions { display:flex; gap:.8rem; margin-top:1.5rem; }
+    .nm-btn-save { flex:1; background:linear-gradient(135deg,var(--purple-main),var(--purple-dark)); color:#fff; border:none; border-radius:10px; padding:.85rem; font-size:.95rem; font-weight:800; cursor:pointer; font-family:inherit; }
+    .nm-btn-cancel { background:#f3f4f6; color:#555; border:none; border-radius:10px; padding:.85rem 1.5rem; font-size:.88rem; font-weight:700; cursor:pointer; font-family:inherit; }
+
     /* ── FLOAT CALL ── */
     .float-call { position: fixed; bottom: 2rem; right: 2rem; z-index: 9999; background: var(--gold); color: #fff; border-radius: 99px; padding: .85rem 1.6rem; font-size: .88rem; font-weight: 800; box-shadow: 0 6px 24px rgba(212,164,58,.5); display: flex; align-items: center; gap: .5rem; animation: pulse 2.8s infinite; }
     .float-call:hover { background: #b8892e; color: #fff; }
@@ -217,6 +254,17 @@
       .post-num { display: none; }
     }
   </style>
+
+<style id="ksa-cursor-css">
+* { cursor: none !important; }
+#ksa-cursor {
+  position: fixed; pointer-events: none; z-index: 99999;
+  width: 13px; height: 13px; border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width .12s, height .12s;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.6);
+}
+</style>
 </head>
 <body>
 
@@ -229,27 +277,12 @@
   <a href="notice.html">공지사항</a>
   <a href="index.html#contact">오시는 길</a>
   <a href="login.html" style="color:var(--gold);">로그인</a>
+  
   <a href="admin.html" style="color:var(--gold);font-weight:800;">🔐 관리자</a>
 </nav>
 
 <!-- FLOAT CALL -->
 <a href="tel:0559021356" class="float-call">📞 전화 상담</a>
-
-<!-- TOP BAR -->
-<div class="topbar">
-  <div class="inner">
-    <div class="left">
-      <span>대표: 박형종</span>
-      <a href="tel:0559021356" class="phone">☎ 055-902-1356</a>
-      <a href="tel:01045549110" class="phone">📱 010-4554-9110</a>
-    </div>
-    <div class="right">
-      <a href="login.html">로그인</a>
-      <a href="login.html">회원가입</a>
-      <a href="index.html#contact">오시는 길</a>
-    </div>
-  </div>
-</div>
 
 <!-- HEADER -->
 <header>
@@ -267,9 +300,10 @@
       <a href="course.html">교육과정</a>
       <a href="notice.html" class="on">공지사항</a>
       <a href="index.html#contact">오시는 길</a>
-      <a href="admin.html" style="color:var(--gold);font-weight:800;font-size:.83rem;">🔐 관리자</a>
+      
     </div>
     <div class="header-actions">
+      <a href="admin.html" style="color:var(--gold);font-weight:800;font-size:.83rem;">🔐 관리자</a>
       <a href="login.html" class="btn-login">로그인</a>
       <a href="tel:0559021356" class="btn-apply">📞 수강 문의</a>
     </div>
@@ -336,6 +370,13 @@
       <button onclick="searchPosts()">🔍 검색</button>
     </div>
 
+    <!-- ── 관리 모드 버튼 (관리자만 보임) ── -->
+    <div id="adminBar" style="display:none;background:linear-gradient(135deg,#3b1f6e,#6c3eb6);border-radius:12px;padding:.8rem 1.2rem;margin-bottom:1.2rem;align-items:center;gap:1rem;flex-wrap:wrap;">
+      <span style="color:#fff;font-size:.85rem;font-weight:700;">🔐 관리 모드 활성화됨</span>
+      <button onclick="openWriteModalNotice(null)" style="background:#d4a43a;color:#fff;border:none;border-radius:99px;padding:.4rem 1rem;font-size:.83rem;font-weight:800;cursor:pointer;">✏️ 새 글 쓰기</button>
+      <button onclick="exitAdminMode()" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:.4rem .9rem;font-size:.8rem;cursor:pointer;margin-left:auto;">✕ 편집 종료</button>
+    </div>
+
     <!-- ── 공지사항 탭 ── -->
     <div class="tab-panel active" id="notice-tab">
       <div class="post-list">
@@ -345,77 +386,7 @@
           <div style="text-align:center;">분류</div>
           <div style="text-align:center;">날짜</div>
         </div>
-        <!-- 고정 공지 -->
-        <div class="post-item notice-pin" onclick="openPost(1)">
-          <div class="post-num"><span class="pin">📌</span></div>
-          <div class="post-title-wrap"><span class="post-title">2026년 상반기 전체 수강 신청 안내</span><span class="tag imp">중요</span></div>
-          <div class="post-cat">공지</div>
-          <div class="post-date">2026.04.10</div>
-        </div>
-        <div class="post-item notice-pin" onclick="openPost(2)">
-          <div class="post-num"><span class="pin">📌</span></div>
-          <div class="post-title-wrap"><span class="post-title">AI 자동화 블로그·유튜브 신규 과정 오픈 안내</span><span class="tag new">NEW</span></div>
-          <div class="post-cat">공지</div>
-          <div class="post-date">2026.04.08</div>
-        </div>
-        <!-- 일반 목록 -->
-        <div class="post-item" onclick="openPost(3)">
-          <div class="post-num">10</div>
-          <div class="post-title-wrap"><span class="post-title">청소·방역 전문가 자격증 과정 3기 모집 안내</span><span class="tag new">NEW</span></div>
-          <div class="post-cat">공지</div>
-          <div class="post-date">2026.03.25</div>
-        </div>
-        <div class="post-item" onclick="openPost(4)">
-          <div class="post-num">9</div>
-          <div class="post-title-wrap"><span class="post-title">2026 취업 연계 특별 프로그램 수강생 모집</span></div>
-          <div class="post-cat">공지</div>
-          <div class="post-date">2026.03.15</div>
-        </div>
-        <div class="post-item" onclick="openPost(5)">
-          <div class="post-num">8</div>
-          <div class="post-title-wrap"><span class="post-title">실버·요양보호사 과정 봄 학기 모집 안내</span></div>
-          <div class="post-cat">공지</div>
-          <div class="post-date">2026.03.05</div>
-        </div>
-        <div class="post-item" onclick="openPost(6)">
-          <div class="post-num">7</div>
-          <div class="post-title-wrap"><span class="post-title">수강료 지원 제도 및 국비 교육 신청 방법 안내</span></div>
-          <div class="post-cat">공지</div>
-          <div class="post-date">2026.02.20</div>
-        </div>
-        <div class="post-item" onclick="openPost(7)">
-          <div class="post-num">6</div>
-          <div class="post-title-wrap"><span class="post-title">홈페이지 오픈 및 온라인 수강 신청 서비스 안내</span></div>
-          <div class="post-cat">공지</div>
-          <div class="post-date">2026.02.10</div>
-        </div>
-        <div class="post-item" onclick="openPost(8)">
-          <div class="post-num">5</div>
-          <div class="post-title-wrap"><span class="post-title">개인정보 처리방침 개정 안내 (2026년 1월)</span></div>
-          <div class="post-cat">공지</div>
-          <div class="post-date">2026.01.15</div>
-        </div>
-        <div class="post-item" onclick="openPost(9)">
-          <div class="post-num">4</div>
-          <div class="post-title-wrap"><span class="post-title">2025년 우수 수료생 시상 결과 발표</span></div>
-          <div class="post-cat">공지</div>
-          <div class="post-date">2025.12.30</div>
-        </div>
-        <div class="post-item" onclick="openPost(10)">
-          <div class="post-num">3</div>
-          <div class="post-title-wrap"><span class="post-title">연말 특별 할인 이벤트 안내 (2025)</span><span class="tag hot">인기</span></div>
-          <div class="post-cat">이벤트</div>
-          <div class="post-date">2025.12.01</div>
-        </div>
-      </div>
-
-      <!-- 페이지네이션 -->
-      <div class="pagination">
-        <button class="page-btn arrow">‹</button>
-        <button class="page-btn active">1</button>
-        <button class="page-btn">2</button>
-        <button class="page-btn">3</button>
-        <button class="page-btn arrow">›</button>
+        <div id="posts-notice"><div style="text-align:center;padding:2rem;color:#aaa;">로딩 중...</div></div>
       </div>
     </div>
 
@@ -428,48 +399,7 @@
           <div style="text-align:center;">분류</div>
           <div style="text-align:center;">날짜</div>
         </div>
-        <div class="post-item" onclick="openPost(11)">
-          <div class="post-num">10</div>
-          <div class="post-title-wrap"><span class="post-title">[인터뷰] 박형종 대표, AI 교육의 미래를 말하다</span><span class="tag new">NEW</span></div>
-          <div class="post-cat">소식</div>
-          <div class="post-date">2026.04.09</div>
-        </div>
-        <div class="post-item" onclick="openPost(12)">
-          <div class="post-num">9</div>
-          <div class="post-title-wrap"><span class="post-title">2026 대한민국 우수 교육기관 대상 수상</span><span class="tag hot">인기</span></div>
-          <div class="post-cat">소식</div>
-          <div class="post-date">2026.04.01</div>
-        </div>
-        <div class="post-item" onclick="openPost(13)">
-          <div class="post-num">8</div>
-          <div class="post-title-wrap"><span class="post-title">누적 수강생 1만 명 돌파 기념 이벤트 진행</span></div>
-          <div class="post-cat">소식</div>
-          <div class="post-date">2026.03.20</div>
-        </div>
-        <div class="post-item" onclick="openPost(14)">
-          <div class="post-num">7</div>
-          <div class="post-title-wrap"><span class="post-title">사회복지사 과정 취업률 95% 달성 소식</span></div>
-          <div class="post-cat">소식</div>
-          <div class="post-date">2026.03.10</div>
-        </div>
-        <div class="post-item" onclick="openPost(15)">
-          <div class="post-num">6</div>
-          <div class="post-title-wrap"><span class="post-title">경남 김해시 우수 직업교육기관 선정</span></div>
-          <div class="post-cat">소식</div>
-          <div class="post-date">2026.02.28</div>
-        </div>
-        <div class="post-item" onclick="openPost(16)">
-          <div class="post-num">5</div>
-          <div class="post-title-wrap"><span class="post-title">AI 자동화 수익화 과정 수강생 성공 사례 모음</span></div>
-          <div class="post-cat">소식</div>
-          <div class="post-date">2026.02.15</div>
-        </div>
-      </div>
-      <div class="pagination">
-        <button class="page-btn arrow">‹</button>
-        <button class="page-btn active">1</button>
-        <button class="page-btn">2</button>
-        <button class="page-btn arrow">›</button>
+        <div id="posts-news"></div>
       </div>
     </div>
 
@@ -482,36 +412,7 @@
           <div style="text-align:center;">분류</div>
           <div style="text-align:center;">날짜</div>
         </div>
-        <div class="post-item" onclick="openPost(17)">
-          <div class="post-num">5</div>
-          <div class="post-title-wrap"><span class="post-title">AI자동화 블로그·유튜브 과정 커리큘럼 안내</span><span class="tag new">NEW</span></div>
-          <div class="post-cat">과정</div>
-          <div class="post-date">2026.04.05</div>
-        </div>
-        <div class="post-item" onclick="openPost(18)">
-          <div class="post-num">4</div>
-          <div class="post-title-wrap"><span class="post-title">실버·요양보호사 과정 수강료 및 지원 혜택 안내</span></div>
-          <div class="post-cat">과정</div>
-          <div class="post-date">2026.03.18</div>
-        </div>
-        <div class="post-item" onclick="openPost(19)">
-          <div class="post-num">3</div>
-          <div class="post-title-wrap"><span class="post-title">사회복지사 2급 자격증 취득 과정 상세 안내</span></div>
-          <div class="post-cat">과정</div>
-          <div class="post-date">2026.03.01</div>
-        </div>
-        <div class="post-item" onclick="openPost(20)">
-          <div class="post-num">2</div>
-          <div class="post-title-wrap"><span class="post-title">뷰티(미용사) 과정 모집 및 수강 일정 안내</span></div>
-          <div class="post-cat">과정</div>
-          <div class="post-date">2026.02.05</div>
-        </div>
-        <div class="post-item" onclick="openPost(21)">
-          <div class="post-num">1</div>
-          <div class="post-title-wrap"><span class="post-title">전체 과정 수강료 및 혜택 총정리</span></div>
-          <div class="post-cat">과정</div>
-          <div class="post-date">2026.01.10</div>
-        </div>
+        <div id="posts-course"></div>
       </div>
     </div>
 
@@ -524,24 +425,7 @@
           <div style="text-align:center;">분류</div>
           <div style="text-align:center;">날짜</div>
         </div>
-        <div class="post-item" onclick="openPost(22)">
-          <div class="post-num">3</div>
-          <div class="post-title-wrap"><span class="post-title">🎁 신규 회원 첫 수강 10% 할인 이벤트</span><span class="tag new">진행중</span></div>
-          <div class="post-cat">이벤트</div>
-          <div class="post-date">2026.04.01</div>
-        </div>
-        <div class="post-item" onclick="openPost(23)">
-          <div class="post-num">2</div>
-          <div class="post-title-wrap"><span class="post-title">지인 추천 시 수강료 20,000원 할인 이벤트</span></div>
-          <div class="post-cat">이벤트</div>
-          <div class="post-date">2026.03.01</div>
-        </div>
-        <div class="post-item" onclick="openPost(24)">
-          <div class="post-num">1</div>
-          <div class="post-title-wrap"><span class="post-title">2025 연말 감사 이벤트 당첨자 발표</span></div>
-          <div class="post-cat">이벤트</div>
-          <div class="post-date">2025.12.25</div>
-        </div>
+        <div id="posts-event"></div>
       </div>
     </div>
 
@@ -569,6 +453,73 @@
   </main>
 </div>
 
+<!-- 관리자 로그인 모달 -->
+<div class="notice-modal-overlay" id="adminLoginModal">
+  <div class="notice-modal" style="max-width:380px;text-align:center;">
+    <div style="font-size:2.5rem;margin-bottom:.8rem;">🔐</div>
+    <h3 style="text-align:center;border:none;padding:0;margin-bottom:1.2rem;">관리자 인증</h3>
+    <div class="nm-field">
+      <label>아이디</label>
+      <input type="text" id="nm-admin-id" placeholder="아이디 입력" />
+    </div>
+    <div class="nm-field">
+      <label>비밀번호</label>
+      <input type="password" id="nm-admin-pw" placeholder="비밀번호 입력" onkeydown="if(event.key==='Enter')doAdminLogin()" />
+    </div>
+    <div id="nm-login-err" style="color:#ef4444;font-size:.82rem;margin-bottom:.8rem;display:none;">❌ 아이디 또는 비밀번호가 틀렸습니다.</div>
+    <div class="nm-actions">
+      <button class="nm-btn-save" onclick="doAdminLogin()">🔓 로그인</button>
+      <button class="nm-btn-cancel" onclick="closeNoticeModal('adminLoginModal')">취소</button>
+    </div>
+  </div>
+</div>
+
+<!-- 게시글 작성/수정 모달 -->
+<div class="notice-modal-overlay" id="writeNoticeModal">
+  <div class="notice-modal">
+    <h3 id="writeNoticeTitle">✏️ 새 게시글 작성</h3>
+    <div class="nm-row">
+      <div class="nm-field">
+        <label>분류 *</label>
+        <select id="nm-type">
+          <option value="notice">📢 공지사항</option>
+          <option value="news">📰 협회 소식</option>
+          <option value="course">📚 과정 안내</option>
+          <option value="event">🎁 이벤트</option>
+        </select>
+      </div>
+      <div class="nm-field">
+        <label>태그</label>
+        <select id="nm-tag">
+          <option value="">없음</option>
+          <option value="new">NEW</option>
+          <option value="imp">중요</option>
+          <option value="hot">인기</option>
+        </select>
+      </div>
+    </div>
+    <div class="nm-field">
+      <label>제목 *</label>
+      <input type="text" id="nm-title" placeholder="게시글 제목을 입력하세요" />
+    </div>
+    <div class="nm-field" style="display:flex;align-items:center;gap:.6rem;">
+      <input type="checkbox" id="nm-pinned" style="width:16px;height:16px;accent-color:var(--purple-main);" />
+      <label for="nm-pinned" style="margin:0;font-size:.88rem;color:#555;cursor:pointer;">📌 상단 고정 (핀 공지)</label>
+    </div>
+    <div class="nm-field">
+      <label>내용 *</label>
+      <textarea id="nm-body" placeholder="게시글 내용을 입력하세요.
+줄바꿈은 Enter로, HTML 태그도 사용 가능합니다.
+예) &lt;strong&gt;강조&lt;/strong&gt;, &lt;br/&gt;"></textarea>
+    </div>
+    <div class="nm-actions">
+      <button class="nm-btn-save" onclick="saveNoticePost()">💾 저장하기</button>
+      <button class="nm-btn-cancel" onclick="closeNoticeModal('writeNoticeModal')">취소</button>
+    </div>
+    <input type="hidden" id="nm-editing-id" />
+  </div>
+</div>
+
 <!-- FOOTER -->
 <footer>
   <div class="footer-inner">
@@ -590,140 +541,283 @@
 </footer>
 
 <script>
-  /* ── MOBILE NAV ── */
-  function openMobileNav()  { document.getElementById('mobileNav').classList.add('open'); }
-  function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+/* ══════════════════════════════════════════════════════
+   MOBILE NAV
+══════════════════════════════════════════════════════ */
+function openMobileNav()  { document.getElementById('mobileNav').classList.add('open'); }
+function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
 
-  /* ── localStorage 게시글 로드 및 탭 렌더링 ── */
-  function loadAdminPosts() {
-    try {
-      const adminPosts = JSON.parse(localStorage.getItem('ksa_posts')||'[]');
-      if (!adminPosts.length) return;
+/* ══════════════════════════════════════════════════════
+   하드코딩 기본 게시글 데이터
+══════════════════════════════════════════════════════ */
+const HC_POSTS = [
+  {id:'hc_1',  type:'notice', pinned:true,  tag:'imp', title:'2026년 상반기 전체 수강 신청 안내',             date:'2026.04.10', views:342,
+    body:`<p>안녕하세요, <strong>한국자아실현협회</strong>입니다.</p><p>2026년 상반기 전체 교육 과정 수강 신청이 시작되었습니다.</p><p><strong>📅 수강 신청 기간:</strong> 2026년 4월 10일(목) ~ 4월 30일(수)<br/><strong>📚 개강일:</strong> 2026년 5월 8일(목)<br/><strong>📞 문의:</strong> TEL: 055-902-1356 / HP: 010-4554-9110 (대표 박형종)</p><p>감사합니다.</p>`},
+  {id:'hc_2',  type:'notice', pinned:true,  tag:'new', title:'AI 자동화 블로그·유튜브 신규 과정 오픈 안내',    date:'2026.04.08', views:285,
+    body:`<p>안녕하세요, <strong>한국자아실현협회</strong>입니다.</p><p>시대의 흐름에 맞춰 <strong>AI 자동화 수익화 과정</strong> 6종이 신규 오픈되었습니다.</p><p>▶ AI자동화블로그 / AI자동화유튜브 / AI자동화인스타<br/>▶ AI자동화쇼츠 / AI자동화네이버 / AI자동화티스토리</p><p>ChatGPT 등 AI 도구를 활용한 실전 수익화 과정입니다. 문의: <strong>055-902-1356</strong></p>`},
+  {id:'hc_3',  type:'notice', pinned:false, tag:'new', title:'청소·방역 전문가 자격증 과정 3기 모집 안내',     date:'2026.03.25', views:198,
+    body:`<p>청소·방역 전문가 자격증 과정 <strong>3기 수강생</strong>을 모집합니다.</p><p><strong>교육 기간:</strong> 8주 (주 2회)<br/><strong>수강료:</strong> 300,000원<br/><strong>모집 인원:</strong> 15명 이내<br/><strong>개강일:</strong> 2026년 4월 20일</p><p>문의: 055-902-1356 / 010-4554-9110</p>`},
+  {id:'hc_4',  type:'notice', pinned:false, tag:'',    title:'2026 취업 연계 특별 프로그램 수강생 모집',        date:'2026.03.15', views:154, body:`<p>취업 연계 특별 프로그램 수강생을 모집합니다. 자세한 내용은 전화로 문의해 주세요.<br/>TEL: 055-902-1356</p>`},
+  {id:'hc_5',  type:'notice', pinned:false, tag:'',    title:'실버·요양보호사 과정 봄 학기 모집 안내',          date:'2026.03.05', views:132, body:`<p>실버·요양보호사 과정 봄 학기 수강생을 모집합니다. TEL: 055-902-1356</p>`},
+  {id:'hc_6',  type:'notice', pinned:false, tag:'',    title:'수강료 지원 제도 및 국비 교육 신청 방법 안내',    date:'2026.02.20', views:210, body:`<p>다양한 수강료 지원 제도를 안내합니다. 국민내일배움카드 사용 가능. TEL: 055-902-1356</p>`},
+  {id:'hc_7',  type:'notice', pinned:false, tag:'',    title:'홈페이지 오픈 및 온라인 수강 신청 서비스 안내',   date:'2026.02.10', views:186, body:`<p>한국자아실현협회 공식 홈페이지가 오픈되었습니다. 온라인 수강 신청 서비스를 이용해 주세요.</p>`},
+  {id:'hc_8',  type:'notice', pinned:false, tag:'',    title:'개인정보 처리방침 개정 안내 (2026년 1월)',       date:'2026.01.15', views:98,  body:`<p>2026년 1월부로 개인정보 처리방침이 개정되었습니다. <a href="privacy.html" style="color:var(--purple-main);">개인정보처리방침 보기</a></p>`},
+  {id:'hc_9',  type:'notice', pinned:false, tag:'',    title:'2025년 우수 수료생 시상 결과 발표',              date:'2025.12.30', views:145, body:`<p>2025년 우수 수료생 시상식이 성황리에 마무리되었습니다. 수상자 여러분을 축하드립니다!</p>`},
+  {id:'hc_10', type:'notice', pinned:false, tag:'hot', title:'연말 특별 할인 이벤트 안내 (2025)',              date:'2025.12.01', views:302, body:`<p>2025 연말 감사 특별 할인 이벤트를 진행합니다. 기간 내 신청 시 10% 할인 혜택을 드립니다.</p>`},
+  // 협회 소식
+  {id:'hc_11', type:'news', pinned:false, tag:'new', title:'[인터뷰] 박형종 대표, AI 교육의 미래를 말하다',  date:'2026.04.09', views:412,
+    body:`<p>한국자아실현협회 <strong>박형종 대표</strong>가 지역 언론과의 인터뷰에서 AI 교육의 미래에 대해 이야기했습니다.</p><p><strong>"AI를 두려워하는 것이 아니라, AI를 도구로 활용해 더 나은 삶을 만드는 능력을 키워야 합니다."</strong></p><p>협회는 2026년을 AI 교육 원년으로 삼아 다양한 AI 자동화 과정을 운영하고 있습니다.</p>`},
+  {id:'hc_12', type:'news', pinned:false, tag:'hot', title:'2026 대한민국 우수 교육기관 대상 수상',           date:'2026.04.01', views:387, body:`<p>한국자아실현협회가 <strong>2026 대한민국 우수 교육기관 대상</strong>을 수상했습니다! 앞으로도 더욱 좋은 교육으로 보답하겠습니다.</p>`},
+  {id:'hc_13', type:'news', pinned:false, tag:'',   title:'누적 수강생 1만 명 돌파 기념 이벤트 진행',         date:'2026.03.20', views:245, body:`<p>한국자아실현협회 누적 수강생이 1만 명을 돌파했습니다! 감사의 마음을 담아 특별 이벤트를 진행합니다.</p>`},
+  {id:'hc_14', type:'news', pinned:false, tag:'',   title:'사회복지사 과정 취업률 95% 달성 소식',             date:'2026.03.10', views:198, body:`<p>사회복지사 자격증 과정 수료생의 취업률이 95%를 달성했습니다. 수강생 여러분의 노력에 감사드립니다.</p>`},
+  {id:'hc_15', type:'news', pinned:false, tag:'',   title:'경남 김해시 우수 직업교육기관 선정',                date:'2026.02.28', views:176, body:`<p>경남 김해시 우수 직업교육기관으로 선정되었습니다. 지역 사회의 신뢰에 보답하겠습니다.</p>`},
+  {id:'hc_16', type:'news', pinned:false, tag:'',   title:'AI 자동화 수익화 과정 수강생 성공 사례 모음',       date:'2026.02.15', views:321, body:`<p>AI 자동화 과정을 수료한 수강생들의 실제 수익 창출 성공 사례를 소개합니다. TEL: 055-902-1356</p>`},
+  // 과정 안내
+  {id:'hc_17', type:'course', pinned:false, tag:'new', title:'AI자동화 블로그·유튜브 과정 커리큘럼 안내',       date:'2026.04.05', views:267, body:`<p>AI 자동화 블로그/유튜브 과정의 상세 커리큘럼을 안내합니다. ChatGPT 활용부터 수익화까지 8주 과정입니다. TEL: 055-902-1356</p>`},
+  {id:'hc_18', type:'course', pinned:false, tag:'',    title:'실버·요양보호사 과정 수강료 및 지원 혜택 안내',   date:'2026.03.18', views:189, body:`<p>실버·요양보호사 과정의 수강료 및 각종 지원 혜택을 안내합니다. 국민내일배움카드 가능. TEL: 055-902-1356</p>`},
+  {id:'hc_19', type:'course', pinned:false, tag:'',    title:'사회복지사 2급 자격증 취득 과정 상세 안내',       date:'2026.03.01', views:215, body:`<p>사회복지사 2급 자격증 취득 과정의 상세 내용을 안내합니다. TEL: 055-902-1356</p>`},
+  {id:'hc_20', type:'course', pinned:false, tag:'',    title:'뷰티(미용사) 과정 모집 및 수강 일정 안내',        date:'2026.02.05', views:143, body:`<p>뷰티(미용사) 과정 수강생을 모집합니다. 상세 일정은 전화로 문의 부탁드립니다. TEL: 055-902-1356</p>`},
+  {id:'hc_21', type:'course', pinned:false, tag:'',    title:'전체 과정 수강료 및 혜택 총정리',                date:'2026.01.10', views:312, body:`<p>전체 교육 과정 수강료와 혜택을 총정리했습니다. 자세한 내용은 전화 상담을 이용해 주세요. TEL: 055-902-1356</p>`},
+  // 이벤트
+  {id:'hc_22', type:'event', pinned:false, tag:'new', title:'🎁 신규 회원 첫 수강 10% 할인 이벤트',          date:'2026.04.01', views:521,
+    body:`<p><strong>신규 회원 가입 후 첫 수강 시 10% 할인</strong> 이벤트를 진행합니다!</p><p><strong>이벤트 기간:</strong> 2026년 4월 1일 ~ 4월 30일<br/><strong>혜택:</strong> 전 과정 수강료 10% 할인<br/><strong>조건:</strong> 홈페이지 회원 가입 후 첫 수강 신청</p><p>지금 바로 <a href="login.html" style="color:var(--purple-main);font-weight:700;">회원가입</a>하고 혜택을 받으세요!</p>`},
+  {id:'hc_23', type:'event', pinned:false, tag:'',    title:'지인 추천 시 수강료 20,000원 할인 이벤트',       date:'2026.03.01', views:198, body:`<p>지인을 추천하시면 두 분 모두 20,000원 할인 혜택을 드립니다! TEL: 055-902-1356</p>`},
+  {id:'hc_24', type:'event', pinned:false, tag:'',    title:'2025 연말 감사 이벤트 당첨자 발표',             date:'2025.12.25', views:267, body:`<p>2025 연말 감사 이벤트 당첨자를 발표합니다. 참여해 주신 모든 분께 감사드립니다!</p>`},
+];
 
-      const typeToTab = { notice:'notice-tab', news:'news-tab', course:'course-tab', event:'event-tab' };
-      const typeLabel = { notice:'공지', news:'소식', course:'과정', event:'이벤트' };
-      const tagMap = { new:'new', imp:'imp', hot:'hot' };
+/* ══════════════════════════════════════════════════════
+   데이터 레이어 (localStorage)
+══════════════════════════════════════════════════════ */
+const KEY_POSTS   = 'ksa_posts';        // admin패널 + notice페이지에서 추가한 글
+const KEY_DELETED = 'ksa_hc_deleted';   // 삭제된 하드코딩 글 ID 목록
+const KEY_EDITS   = 'ksa_hc_edits';     // 수정된 하드코딩 글 (id → patch object)
 
-      // 각 탭의 post-list div에 어드민 게시글 추가
-      adminPosts.forEach(p => {
-        const tabId = typeToTab[p.type] || 'notice-tab';
-        const panel = document.getElementById(tabId);
-        if (!panel) return;
-        const list = panel.querySelector('.post-list');
-        if (!list) return;
+function getAdminPosts()  { try{return JSON.parse(localStorage.getItem(KEY_POSTS)||'[]');}catch(e){return [];} }
+function getDeleted()     { try{return JSON.parse(localStorage.getItem(KEY_DELETED)||'[]');}catch(e){return [];} }
+function getEdits()       { try{return JSON.parse(localStorage.getItem(KEY_EDITS)||'{}');}catch(e){return {};} }
 
-        // POSTS 데이터에 추가 (상세 보기용)
-        POSTS['admin_'+p.id] = {
-          cat: typeLabel[p.type]||'공지',
-          title: p.title,
-          date: p.date,
-          views: p.views||0,
-          body: '<p>' + p.body.replace(/\n\n/g,'</p><p>').replace(/\n/g,'<br/>') + '</p>'
-        };
+function getAllPosts() {
+  const deleted = getDeleted();
+  const edits   = getEdits();
+  const adminPosts = getAdminPosts();
 
-        const tagHtml = p.tag ? `<span class="tag ${tagMap[p.tag]||p.tag}">${p.tag==='new'?'NEW':p.tag==='imp'?'중요':'인기'}</span>` : '';
-        const itemDiv = document.createElement('div');
-        itemDiv.className = 'post-item' + (p.pinned?' notice-pin':'');
-        itemDiv.onclick = () => openPost('admin_'+p.id);
-        itemDiv.innerHTML = `
-          <div class="post-num">${p.pinned?'<span class="pin">📌</span>':'★'}</div>
-          <div class="post-title-wrap"><span class="post-title">${p.title}</span>${tagHtml}</div>
-          <div class="post-cat">${typeLabel[p.type]||'공지'}</div>
-          <div class="post-date">${p.date||''}</div>`;
+  const hc = HC_POSTS
+    .filter(p => !deleted.includes(p.id))
+    .map(p => edits[p.id] ? {...p, ...edits[p.id]} : p);
 
-        // 고정 게시글은 맨 앞, 일반은 첫 번째 일반 아이템 앞
-        const head = list.querySelector('.post-list-head');
-        if (p.pinned) {
-          head ? head.after(itemDiv) : list.prepend(itemDiv);
-        } else {
-          // 핀 아이템들 다음에 삽입
-          const pins = list.querySelectorAll('.notice-pin');
-          const lastPin = pins.length ? pins[pins.length-1] : head;
-          lastPin ? lastPin.after(itemDiv) : list.prepend(itemDiv);
-        }
-      });
+  // 어드민 게시글(최신순) + 하드코딩 게시글
+  return [...adminPosts, ...hc];
+}
 
-      // 사이드바 게시글 수 업데이트
-      updateSidebarCounts();
-    } catch(e) { console.log('loadAdminPosts error', e); }
+/* ══════════════════════════════════════════════════════
+   관리자 모드
+══════════════════════════════════════════════════════ */
+let _adminMode = false;
+
+function getDynPw() {
+  const d = new Date();
+  return d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') + '333';
+}
+
+function openAdminLogin() {
+  if (_adminMode) { exitAdminMode(); return; }
+  document.getElementById('nm-admin-id').value = '';
+  document.getElementById('nm-admin-pw').value = '';
+  document.getElementById('nm-login-err').style.display = 'none';
+  document.getElementById('adminLoginModal').classList.add('open');
+}
+
+function doAdminLogin() {
+  const id = document.getElementById('nm-admin-id').value.trim();
+  const pw = document.getElementById('nm-admin-pw').value.trim();
+  if (id === '박형종' && pw === getDynPw()) {
+    _adminMode = true;
+    closeNoticeModal('adminLoginModal');
+    document.body.classList.add('admin-on');
+    document.getElementById('adminBar').style.display = 'flex';
+    renderAllTabs();
+    showToast('✅ 관리 모드 활성화되었습니다.');
+  } else {
+    document.getElementById('nm-login-err').style.display = 'block';
   }
+}
 
-  function updateSidebarCounts() {
-    const allItems = document.querySelectorAll('.post-item');
-    const noticeItems = document.querySelectorAll('#notice-tab .post-item');
-    const newsItems = document.querySelectorAll('#news-tab .post-item');
-    const courseItems = document.querySelectorAll('#course-tab .post-item');
-    const eventItems = document.querySelectorAll('#event-tab .post-item');
-    const cnts = document.querySelectorAll('.sidebar-menu .cnt');
-    if(cnts[0]) cnts[0].textContent = allItems.length;
-    if(cnts[1]) cnts[1].textContent = noticeItems.length;
-    if(cnts[2]) cnts[2].textContent = newsItems.length;
-    if(cnts[3]) cnts[3].textContent = courseItems.length;
-    if(cnts[4]) cnts[4].textContent = eventItems.length;
+function exitAdminMode() {
+  _adminMode = false;
+  document.body.classList.remove('admin-on');
+  document.getElementById('adminBar').style.display = 'none';
+  renderAllTabs();
+  showToast('편집 모드를 종료했습니다.');
+}
+
+/* ══════════════════════════════════════════════════════
+   동적 렌더링
+══════════════════════════════════════════════════════ */
+const TYPE_LABEL = {notice:'공지', news:'소식', course:'과정', event:'이벤트'};
+
+function renderAllTabs() {
+  const all = getAllPosts();
+  ['notice','news','course','event'].forEach(type => {
+    const posts = all.filter(p => p.type === type);
+    const el = document.getElementById('posts-' + type);
+    if (!el) return;
+
+    const sorted = [...posts].sort((a,b) => {
+      if (a.pinned && !b.pinned) return -1;
+      if (!a.pinned && b.pinned) return 1;
+      return (b.date||'').localeCompare(a.date||'');
+    });
+
+    let num = sorted.filter(p => !p.pinned).length;
+
+    el.innerHTML = sorted.length ? sorted.map(p => {
+      const tagHtml = p.tag ? `<span class="tag ${p.tag}">${p.tag==='new'?'NEW':p.tag==='imp'?'중요':'인기'}</span>` : '';
+      const adminBtns = _adminMode
+        ? `<span class="admin-btns" onclick="event.stopPropagation()">
+             <button onclick="openWriteModalNotice('${p.id}')" title="수정">✏️</button>
+             <button class="del-btn" onclick="deleteNoticePost('${p.id}')" title="삭제">🗑️</button>
+           </span>` : '';
+      const numDisplay = p.pinned ? '<span class="pin">📌</span>' : (num--);
+      return `<div class="post-item ${p.pinned?'notice-pin':''}" onclick="openPost('${p.id}')">
+        <div class="post-num">${numDisplay}</div>
+        <div class="post-title-wrap"><span class="post-title">${p.title}</span>${tagHtml}${adminBtns}</div>
+        <div class="post-cat">${TYPE_LABEL[p.type]||''}</div>
+        <div class="post-date">${p.date||''}</div>
+      </div>`;
+    }).join('') : `<div class="no-post">📭 게시글이 없습니다.${_adminMode?' <button onclick="openWriteModalNotice(null)" style="margin-left:.5rem;background:var(--purple-main);color:#fff;border:none;border-radius:99px;padding:.3rem .9rem;font-size:.78rem;cursor:pointer;">+ 새 글 쓰기</button>':''}</div>`;
+  });
+
+  updateSidebarCounts();
+  apply3D();
+}
+
+function updateSidebarCounts() {
+  const all = getAllPosts();
+  const cnts = document.querySelectorAll('.sidebar-menu .cnt');
+  if(cnts[0]) cnts[0].textContent = all.length;
+  if(cnts[1]) cnts[1].textContent = all.filter(p=>p.type==='notice').length;
+  if(cnts[2]) cnts[2].textContent = all.filter(p=>p.type==='news').length;
+  if(cnts[3]) cnts[3].textContent = all.filter(p=>p.type==='course').length;
+  if(cnts[4]) cnts[4].textContent = all.filter(p=>p.type==='event').length;
+}
+
+/* ══════════════════════════════════════════════════════
+   게시글 CRUD
+══════════════════════════════════════════════════════ */
+function openWriteModalNotice(id) {
+  const modal = document.getElementById('writeNoticeModal');
+  document.getElementById('nm-editing-id').value = id || '';
+
+  if (id) {
+    // 기존 글 불러오기
+    const all = getAllPosts();
+    const p = all.find(x => x.id == id);
+    if (!p) return;
+    document.getElementById('writeNoticeTitle').textContent = '✏️ 게시글 수정';
+    document.getElementById('nm-type').value   = p.type  || 'notice';
+    document.getElementById('nm-tag').value    = p.tag   || '';
+    document.getElementById('nm-title').value  = p.title || '';
+    document.getElementById('nm-pinned').checked = !!p.pinned;
+    // body: HTML → 줄바꿈으로 변환해서 textarea에 표시
+    document.getElementById('nm-body').value   = (p.body||'').replace(/<br\s*\/?>/gi,'\n').replace(/<\/p>\s*<p>/gi,'\n\n').replace(/<[^>]+>/g,'').trim();
+  } else {
+    document.getElementById('writeNoticeTitle').textContent = '✏️ 새 게시글 작성';
+    document.getElementById('nm-type').value    = 'notice';
+    document.getElementById('nm-tag').value     = '';
+    document.getElementById('nm-title').value   = '';
+    document.getElementById('nm-pinned').checked = false;
+    document.getElementById('nm-body').value    = '';
   }
+  modal.classList.add('open');
+}
 
-  /* ── 게시글 데이터 ── */
-const POSTS = {
-  1: { cat:'공지', title:'2026년 상반기 전체 수강 신청 안내', date:'2026.04.10', views:342,
-    body:`<p>안녕하세요, <strong>한국자아실현협회</strong>입니다.</p>
-    <p>2026년 상반기 전체 교육 과정 수강 신청이 시작되었습니다. 아래 일정을 확인하시고 원하시는 과정에 신청해 주세요.</p>
-    <p><strong>📅 수강 신청 기간</strong><br/>2026년 4월 10일(목) ~ 4월 30일(수)</p>
-    <p><strong>📚 개강일</strong><br/>2026년 5월 8일(목)</p>
-    <p><strong>📞 문의</strong><br/>TEL: 055-902-1356 / HP: 010-4554-9110 (대표 박형종)</p>
-    <p>감사합니다.</p>`
-  },
-  2: { cat:'공지', title:'AI 자동화 블로그·유튜브 신규 과정 오픈 안내', date:'2026.04.08', views:285,
-    body:`<p>안녕하세요, <strong>한국자아실현협회</strong>입니다.</p>
-    <p>시대의 흐름에 맞춰 <strong>AI 자동화 수익화 과정</strong> 6종이 신규 오픈되었습니다.</p>
-    <p>▶ AI자동화블로그 / AI자동화유튜브 / AI자동화인스타<br/>▶ AI자동화쇼츠 / AI자동화네이버 / AI자동화티스토리</p>
-    <p>ChatGPT 등 AI 도구를 활용해 콘텐츠를 자동 생성하고 실질적인 수익을 만드는 실전 중심 과정입니다.</p>
-    <p>수강 문의: <strong>055-902-1356</strong></p>`
-  },
-  3: { cat:'공지', title:'청소·방역 전문가 자격증 과정 3기 모집 안내', date:'2026.03.25', views:198,
-    body:`<p>안녕하세요, <strong>한국자아실현협회</strong>입니다.</p>
-    <p>청소·방역 전문가 자격증 과정 <strong>3기 수강생</strong>을 모집합니다.</p>
-    <p><strong>교육 기간:</strong> 8주 (주 2회)<br/><strong>수강료:</strong> 300,000원<br/><strong>모집 인원:</strong> 15명 이내<br/><strong>개강일:</strong> 2026년 4월 20일</p>
-    <p>문의: 055-902-1356 / 010-4554-9110</p>`
-  },
-  11: { cat:'소식', title:'[인터뷰] 박형종 대표, AI 교육의 미래를 말하다', date:'2026.04.09', views:412,
-    body:`<p>한국자아실현협회 <strong>박형종 대표</strong>가 최근 지역 언론과의 인터뷰에서 AI 교육의 미래와 협회의 방향성에 대해 이야기했습니다.</p>
-    <p><strong>"앞으로의 교육은 AI와 함께 가야 합니다. AI를 두려워하는 것이 아니라, AI를 도구로 활용해 더 나은 삶을 만드는 능력을 키워야 합니다."</strong></p>
-    <p>협회는 2026년을 AI 교육 원년으로 삼아 다양한 AI 자동화 과정을 운영하고 있으며, 수강생들의 실질적인 수익 창출을 돕고 있습니다.</p>`
-  },
-  12: { cat:'소식', title:'2026 대한민국 우수 교육기관 대상 수상', date:'2026.04.01', views:387,
-    body:`<p>한국자아실현협회가 <strong>2026 대한민국 우수 교육기관 대상</strong>을 수상했습니다!</p>
-    <p>지역 사회 직업교육 및 자기계발 분야에서 탁월한 성과를 인정받아 이 영예로운 상을 받게 되었습니다.</p>
-    <p>앞으로도 더욱 좋은 교육으로 보답하겠습니다. 수강생 여러분께 감사드립니다.</p>`
-  },
-  22: { cat:'이벤트', title:'🎁 신규 회원 첫 수강 10% 할인 이벤트', date:'2026.04.01', views:521,
-    body:`<p><strong>신규 회원 가입 후 첫 수강 시 10% 할인</strong> 이벤트를 진행합니다!</p>
-    <p><strong>이벤트 기간:</strong> 2026년 4월 1일 ~ 4월 30일<br/><strong>혜택:</strong> 전 과정 수강료 10% 할인<br/><strong>조건:</strong> 홈페이지 회원 가입 후 첫 수강 신청</p>
-    <p>지금 바로 <a href="login.html" style="color:var(--purple-main);font-weight:700;">회원가입</a>하고 혜택을 받으세요!</p>
-    <p>문의: 055-902-1356</p>`
-  },
-};
+function saveNoticePost() {
+  const title  = document.getElementById('nm-title').value.trim();
+  const rawBody= document.getElementById('nm-body').value.trim();
+  if (!title)   { alert('제목을 입력하세요.'); return; }
+  if (!rawBody) { alert('내용을 입력하세요.'); return; }
 
-/* ── 게시글 열기 ── */
-function openPost(id) {
-  const p = POSTS[id] || {
-    cat:'공지', title:'게시글을 불러오는 중...', date:'-', views:0,
-    body:'<p>내용을 준비 중입니다.</p>'
+  // 줄바꿈 → <br/>, 빈 줄 → <p> 구분
+  const body = '<p>' + rawBody.replace(/\n\n+/g,'</p><p>').replace(/\n/g,'<br/>') + '</p>';
+
+  const editingId = document.getElementById('nm-editing-id').value;
+  const postData  = {
+    type:   document.getElementById('nm-type').value,
+    tag:    document.getElementById('nm-tag').value,
+    title, body,
+    pinned: document.getElementById('nm-pinned').checked,
   };
-  document.getElementById('dCat').textContent   = p.cat;
+
+  if (editingId) {
+    // 하드코딩 게시글 수정
+    if (editingId.startsWith('hc_')) {
+      const edits = getEdits();
+      edits[editingId] = postData;
+      localStorage.setItem(KEY_EDITS, JSON.stringify(edits));
+    } else {
+      // localStorage 게시글 수정
+      const posts = getAdminPosts().map(x => String(x.id) === String(editingId) ? {...x,...postData} : x);
+      localStorage.setItem(KEY_POSTS, JSON.stringify(posts));
+    }
+    showToast('✅ 게시글이 수정되었습니다!');
+  } else {
+    // 새 게시글 추가
+    const d = new Date();
+    const date = d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
+    const posts = getAdminPosts();
+    posts.unshift({id: Date.now(), date, views:0, ...postData});
+    localStorage.setItem(KEY_POSTS, JSON.stringify(posts));
+    showToast('✅ 게시글이 등록되었습니다!');
+  }
+
+  closeNoticeModal('writeNoticeModal');
+  renderAllTabs();
+}
+
+function deleteNoticePost(id) {
+  if (!confirm('이 게시글을 삭제하시겠습니까?')) return;
+
+  if (String(id).startsWith('hc_')) {
+    // 하드코딩 글 삭제 (삭제 목록에 추가)
+    const deleted = getDeleted();
+    if (!deleted.includes(id)) { deleted.push(id); localStorage.setItem(KEY_DELETED, JSON.stringify(deleted)); }
+    // 수정 기록도 삭제
+    const edits = getEdits(); delete edits[id]; localStorage.setItem(KEY_EDITS, JSON.stringify(edits));
+  } else {
+    // localStorage 글 삭제
+    const posts = getAdminPosts().filter(x => String(x.id) !== String(id));
+    localStorage.setItem(KEY_POSTS, JSON.stringify(posts));
+  }
+  renderAllTabs();
+  showToast('🗑️ 삭제되었습니다.');
+}
+
+/* ══════════════════════════════════════════════════════
+   게시글 상세 보기
+══════════════════════════════════════════════════════ */
+function openPost(id) {
+  const all = getAllPosts();
+  const p   = all.find(x => String(x.id) === String(id));
+  if (!p) return;
+
+  document.getElementById('dCat').textContent   = TYPE_LABEL[p.type] || '공지';
   document.getElementById('dTitle').textContent = p.title;
   document.getElementById('dDate').textContent  = p.date;
-  document.getElementById('dViews').textContent = p.views;
-  document.getElementById('dBody').innerHTML    = p.body;
+  document.getElementById('dViews').textContent = p.views || 0;
+  document.getElementById('dBody').innerHTML    = p.body || '';
+
   const detail = document.getElementById('postDetail');
   detail.classList.add('open');
-  setTimeout(() => detail.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+  setTimeout(() => detail.scrollIntoView({behavior:'smooth', block:'start'}), 100);
 }
 
 function closePost() {
   document.getElementById('postDetail').classList.remove('open');
 }
 
-/* ── 탭 전환 ── */
+/* ══════════════════════════════════════════════════════
+   탭 전환
+══════════════════════════════════════════════════════ */
 function switchTab(id, el) {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.n-tab').forEach(t => t.classList.remove('active'));
@@ -732,34 +826,58 @@ function switchTab(id, el) {
   closePost();
 }
 
-/* ── 사이드바 보드 전환 ── */
 function switchBoard(cat, el) {
   document.querySelectorAll('.sidebar-menu a').forEach(a => a.classList.remove('active'));
   el.classList.add('active');
-  // 탭 자동 전환
-  const map = { all:'notice-tab', notice:'notice-tab', news:'news-tab', course:'course-tab', event:'event-tab' };
-  if (map[cat]) {
-    const targetTab = document.getElementById(map[cat]);
-    const targetBtn = document.querySelector(`.n-tab:nth-child(${['all','notice','news','course','event'].indexOf(cat)+1})`);
+  const map = {all:'notice-tab', notice:'notice-tab', news:'news-tab', course:'course-tab', event:'event-tab'};
+  const tabId = map[cat];
+  if (tabId) {
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.n-tab').forEach(t => t.classList.remove('active'));
-    if (targetTab) targetTab.classList.add('active');
+    document.getElementById(tabId).classList.add('active');
+    const idx = ['all','notice','news','course','event'].indexOf(cat);
+    const tab = document.querySelectorAll('.n-tab')[Math.max(0,idx-1)];
+    if (tab) tab.classList.add('active');
   }
   return false;
 }
 
-/* ── 검색 ── */
+/* ══════════════════════════════════════════════════════
+   검색
+══════════════════════════════════════════════════════ */
 function searchPosts() {
   const kw = document.getElementById('searchInput').value.trim().toLowerCase();
-  if (!kw) return;
   document.querySelectorAll('.post-item').forEach(item => {
-    const title = item.querySelector('.post-title')?.textContent.toLowerCase() || '';
-    item.style.display = title.includes(kw) ? '' : 'none';
+    const title = (item.querySelector('.post-title')||{}).textContent || '';
+    item.style.display = (!kw || title.toLowerCase().includes(kw)) ? '' : 'none';
   });
 }
 
-/* ── 페이지 로드: 어드민 게시글 불러오기 ── */
-document.addEventListener('DOMContentLoaded', loadAdminPosts);
+/* ══════════════════════════════════════════════════════
+   모달 / 토스트 유틸
+══════════════════════════════════════════════════════ */
+function closeNoticeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function showToast(msg) {
+  const t = document.createElement('div');
+  t.textContent = msg;
+  t.style.cssText = 'position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:#3b1f6e;color:#fff;padding:.8rem 1.8rem;border-radius:99px;font-size:.88rem;font-weight:700;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,.3);animation:toastIn .3s ease;';
+  document.body.appendChild(t);
+  setTimeout(() => { t.style.opacity='0'; t.style.transition='opacity .4s'; setTimeout(()=>t.remove(),400); }, 2200);
+}
+
+/* ── 페이지 로드 ── */
+document.addEventListener('DOMContentLoaded', renderAllTabs);
+
+/* ── 관리자 링크 → 편집 모드 진입 (notice.html 전용) ── */
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('a[href="admin.html"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      e.preventDefault();
+      openAdminLogin();
+    });
+  });
+});
 
 /* ── 스마트 헤더: 로그인 상태에 따라 버튼 전환 ── */
 (function() {
@@ -769,7 +887,7 @@ document.addEventListener('DOMContentLoaded', loadAdminPosts);
     const u = JSON.parse(stored);
     const loginBtn = document.querySelector('.btn-login');
     if (loginBtn) {
-      loginBtn.textContent = '👤 ' + (u.name || '마이페이지');
+      loginBtn.textContent = '\uD83D\uDC64 ' + (u.name || '마이페이지');
       loginBtn.href = 'mypage.html';
       loginBtn.style.background = 'var(--purple-light)';
       loginBtn.style.color = 'var(--purple-dark)';
@@ -779,119 +897,190 @@ document.addEventListener('DOMContentLoaded', loadAdminPosts);
   } catch(e) {}
 })();
 
-/* ── 3D CARD & ELEMENT TILT ── */
-(function(){
-  /* 공지 포스트 아이템 hover 3D */
-  document.querySelectorAll('.post-item').forEach(item => {
-    item.addEventListener('mouseenter', () => {
-      item.style.transform = 'perspective(800px) rotateX(1.5deg) translateZ(4px)';
-      item.style.boxShadow = '0 6px 20px rgba(108,62,182,.1)';
-      item.style.transition = 'transform .25s ease, box-shadow .25s';
-    });
-    item.addEventListener('mouseleave', () => { item.style.transform=''; item.style.boxShadow=''; });
-  });
-  /* 탭 버튼 3D */
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('mouseenter', () => {
-      if (!btn.classList.contains('active'))
-        btn.style.transform = 'perspective(400px) rotateX(8deg) translateY(-3px)';
-    });
-    btn.addEventListener('mouseleave', () => { btn.style.transform=''; });
-  });
-  /* 로고 3D */
-  const logoIcon = document.querySelector('.logo-icon');
-  if (logoIcon) {
-    const logoEl = document.querySelector('.logo');
-    logoEl.addEventListener('mousemove', e => {
-      const r = logoIcon.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      logoIcon.style.transform = `perspective(300px) rotateY(${x*25}deg) rotateX(${-y*25}deg) scale(1.08)`;
-      logoIcon.style.transition = 'none';
-    });
-    logoEl.addEventListener('mouseleave', () => { logoIcon.style.transform=''; logoIcon.style.transition='transform .4s ease'; });
-  }
-})();
+/* toast 애니메이션 */
+const _ts = document.createElement('style');
+_ts.textContent = '@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(12px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}';
+document.head.appendChild(_ts);
 
-/* ✦ 3D 파스텔 도형 물리 배경 */
-(function(){
+/* ══════════════════════════════════════════════════════
+   3D 파스텔 도형 물리 배경
+══════════════════════════════════════════════════════ */
+(function() {
   'use strict';
-  const W=()=>window.innerWidth,H=()=>window.innerHeight;
-  let MX=W()/2,MY=H()/2;
+  const W=()=>window.innerWidth, H=()=>window.innerHeight;
+  let MX=W()/2, MY=H()/2;
   const C=document.createElement('div');
   C.style.cssText='position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;';
-  document.body.insertBefore(C,document.body.firstChild);
+  document.body.insertBefore(C, document.body.firstChild);
   const PAL=[
     {f:'rgba(200,150,255,.16)',r:'180,110,255'},{f:'rgba(130,195,255,.16)',r:'100,170,255'},
-    {f:'rgba(255,180,140,.16)',r:'255,140,90'},{f:'rgba(120,255,210,.16)',r:'80,220,170'},
+    {f:'rgba(255,180,140,.16)',r:'255,140,90'}, {f:'rgba(120,255,210,.16)',r:'80,220,170'},
     {f:'rgba(255,160,200,.16)',r:'255,110,180'},{f:'rgba(255,235,130,.16)',r:'255,200,60'},
     {f:'rgba(160,255,240,.16)',r:'100,240,210'},{f:'rgba(220,180,255,.16)',r:'190,130,255'},
   ];
-  function makeCube(sz,col){
-    const wrap=document.createElement('div');
-    wrap.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;transform-style:preserve-3d;will-change:transform;`;
-    const h=sz/2;
-    [`translateZ(${h}px)`,`translateZ(-${h}px) rotateY(180deg)`,`translateX(-${h}px) rotateY(-90deg)`,`translateX(${h}px) rotateY(90deg)`,`translateY(-${h}px) rotateX(90deg)`,`translateY(${h}px) rotateX(-90deg)`].forEach((tf,i)=>{
-      const f=document.createElement('div');
-      const b=[.35,.22,.28,.28,.24,.24][i];
-      f.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;background:rgba(${col.r},${b});border:1px solid rgba(${col.r},.4);box-shadow:inset 0 0 ${sz*.2}px rgba(${col.r},.3);transform:${tf};`;
-      wrap.appendChild(f);
-    });
-    wrap.style.filter=`drop-shadow(0 0 ${sz*.5}px rgba(${col.r},.5)) drop-shadow(0 0 ${sz*1.1}px rgba(${col.r},.22))`;
-    return wrap;
-  }
   function makeFlat(type,sz,col){
     const el=document.createElement('div');
     const g1=`rgba(${col.r},.55)`,g2=`rgba(${col.r},.25)`,g3=`rgba(${col.r},.1)`,gs=sz*.7;
-    if(type==='ring'){el.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;border-radius:50%;border:${Math.max(3,sz*.1)}px solid rgba(${col.r},.55);box-shadow:0 0 ${gs*.6}px ${g1},0 0 ${gs*1.2}px ${g2},inset 0 0 ${gs*.4}px ${g2};will-change:transform;background:transparent;`;return el;}
+    if(type==='ring'){el.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;border-radius:50%;border:${Math.max(3,sz*.1)}px solid rgba(${col.r},.55);box-shadow:0 0 ${gs*.6}px ${g1},0 0 ${gs*1.2}px ${g2};will-change:transform;background:transparent;`;return el;}
     let ex='';
     if(type==='circle')ex='border-radius:50%;';
     else if(type==='square')ex='border-radius:10%;';
-    else if(type==='squoval')ex='border-radius:30%;';
-    else if(type==='triangle')ex=`clip-path:polygon(50% 0%,0% 100%,100% 100%);filter:drop-shadow(0 0 ${gs*.5}px ${g1});`;
     else if(type==='diamond')ex='clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);';
     else if(type==='hexagon')ex='clip-path:polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%);';
     else if(type==='star')ex='clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);';
-    else if(type==='pentagon')ex='clip-path:polygon(50% 0%,100% 38%,82% 100%,18% 100%,0% 38%);';
-    el.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;background:${col.f};border:1px solid rgba(${col.r},.38);box-shadow:0 0 ${gs*.6}px ${g1},0 0 ${gs*1.3}px ${g2},0 0 ${gs*2.5}px ${g3},inset 0 0 ${gs*.3}px rgba(255,255,255,.12);will-change:transform;${ex}`;
+    el.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;background:${col.f};border:1px solid rgba(${col.r},.38);box-shadow:0 0 ${gs*.6}px ${g1},0 0 ${gs*1.3}px ${g2},0 0 ${gs*2.5}px ${g3};will-change:transform;${ex}`;
     return el;
   }
   class P{
     constructor(){
-      const types=['circle','ring','square','squoval','triangle','diamond','hexagon','star','pentagon','cube'];
+      const types=['circle','ring','square','diamond','hexagon','star'];
       this.type=types[Math.floor(Math.random()*types.length)];
-      this.sz=22+Math.random()*58;
+      this.sz=22+Math.random()*55;
       this.col=PAL[Math.floor(Math.random()*PAL.length)];
       this.ox=Math.random()*(W()-this.sz);this.oy=Math.random()*(H()-this.sz);
       this.x=this.ox;this.y=this.oy;
       this.vx=(Math.random()-.5)*.35;this.vy=(Math.random()-.5)*.35;
       this.rz=Math.random()*360;this.rx=0;this.ry=0;this.trx=0;this.try_=0;
       this.rs=(Math.random()-.5)*.55;this.depth=.3+Math.random()*.7;
-      this.el=this.type==='cube'?makeCube(this.sz,this.col):makeFlat(this.type,this.sz,this.col);
-      this.el.style.opacity=(.18+this.depth*.38).toFixed(2);
+      this.el=makeFlat(this.type,this.sz,this.col);
+      this.el.style.opacity=(.15+this.depth*.32).toFixed(2);
       C.appendChild(this.el);
     }
     step(){
       const cx=this.x+this.sz/2,cy=this.y+this.sz/2;
       const dx=MX-cx,dy=MY-cy,d=Math.sqrt(dx*dx+dy*dy)||1;
-      const R=82+this.sz*.4;
-      if(d<R){const f=Math.pow((R-d)/R,1.7)*14;this.vx-=(dx/d)*f;this.vy-=(dy/d)*f;}
+      const R=80+this.sz*.4;
+      if(d<R){const f=Math.pow((R-d)/R,1.7)*12;this.vx-=(dx/d)*f;this.vy-=(dy/d)*f;}
       this.vx+=(this.ox-this.x)*.013;this.vy+=(this.oy-this.y)*.013;
       this.vx*=.905;this.vy*=.905;
       this.x+=this.vx;this.y+=this.vy;
       const prox=Math.max(0,1-d/480),ang=Math.atan2(dy,dx);
-      this.trx=-Math.sin(ang)*34*prox;this.try_=Math.cos(ang)*34*prox;
+      this.trx=-Math.sin(ang)*30*prox;this.try_=Math.cos(ang)*30*prox;
       this.rx+=(this.trx-this.rx)*.08;this.ry+=(this.try_-this.ry)*.08;
       this.rz+=this.rs;
       const sc=(.45+this.depth*.55).toFixed(3);
       this.el.style.transform=`translate3d(${this.x.toFixed(1)}px,${this.y.toFixed(1)}px,0) perspective(550px) rotateX(${this.rx.toFixed(1)}deg) rotateY(${this.ry.toFixed(1)}deg) rotateZ(${this.rz.toFixed(1)}deg) scale(${sc})`;
     }
   }
-  const ps=Array.from({length:18},()=>new P());
+  const ps=Array.from({length:16},()=>new P());
   document.addEventListener('mousemove',e=>{MX=e.clientX;MY=e.clientY;},{passive:true});
   document.addEventListener('touchmove',e=>{MX=e.touches[0].clientX;MY=e.touches[0].clientY;},{passive:true});
   (function loop(){ps.forEach(p=>p.step());requestAnimationFrame(loop);})();
   window.addEventListener('resize',()=>ps.forEach(p=>{p.ox=Math.random()*(W()-p.sz);p.oy=Math.random()*(H()-p.sz);}));
+  /* 로고 3D */
+  const logoIcon=document.querySelector('.logo-icon');
+  if(logoIcon){
+    const logoEl=document.querySelector('.logo');
+    logoEl.addEventListener('mousemove',e=>{const r=logoIcon.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;logoIcon.style.transform=`perspective(300px) rotateY(${x*25}deg) rotateX(${-y*25}deg) scale(1.08)`;logoIcon.style.transition='none';});
+    logoEl.addEventListener('mouseleave',()=>{logoIcon.style.transform='';logoIcon.style.transition='transform .4s ease';});
+  }
+})();
+</script>
+
+<script id="ksa-cursor-js">
+(function(){
+  var dot = document.createElement('div');
+  dot.id = 'ksa-cursor';
+  document.body.appendChild(dot);
+
+  var mx=-200, my=-200, hue=0, tailHue=0, starHue=60;
+  var lastTrail=0, lastStar=0;
+  var STARS=['✦','✧','⋆','★','✶'];
+
+  document.addEventListener('mousemove',function(e){
+    mx=e.clientX; my=e.clientY;
+    dot.style.left=mx+'px'; dot.style.top=my+'px';
+  },{passive:true});
+  document.addEventListener('mousedown',function(){
+    dot.style.width='20px'; dot.style.height='20px'; burstStars(8);
+  });
+  document.addEventListener('mouseup',function(){
+    dot.style.width='13px'; dot.style.height='13px';
+  });
+
+  function animateDot(ts){
+    hue=(ts*0.2)%360;
+    var h2=(hue+120)%360, h3=(hue+240)%360;
+    dot.style.background=
+      'radial-gradient(circle at 35% 35%,'+
+      'hsl('+hue+',100%,90%) 0%,'+
+      'hsl('+h2+',100%,65%) 45%,'+
+      'hsl('+h3+',100%,45%) 100%)';
+    dot.style.boxShadow=
+      '0 0 6px hsl('+hue+',100%,80%),'+
+      '0 0 14px hsl('+h2+',100%,65%),'+
+      '0 0 22px hsl('+h3+',100%,55%)';
+    requestAnimationFrame(animateDot);
+  }
+  requestAnimationFrame(animateDot);
+
+  function spawnTail(ts){
+    if(ts-lastTrail>28){
+      lastTrail=ts; tailHue=(tailHue+18)%360;
+      var p=document.createElement('div');
+      var sz=3+Math.random()*4;
+      var th=(tailHue+Math.random()*40)%360;
+      p.style.cssText=
+        'position:fixed;pointer-events:none;z-index:99997;border-radius:50%;'+
+        'width:'+sz+'px;height:'+sz+'px;'+
+        'background:hsl('+th+',100%,70%);'+
+        'box-shadow:0 0 '+(sz*2)+'px hsl('+th+',100%,75%);'+
+        'left:'+(mx-sz/2+(Math.random()-.5)*6)+'px;'+
+        'top:'+(my-sz/2+(Math.random()-.5)*6)+'px;'+
+        'opacity:.9;transition:transform .38s ease-out,opacity .38s ease-out;';
+      document.body.appendChild(p);
+      requestAnimationFrame(function(){
+        p.style.transform='translate('+((Math.random()-.5)*16)+'px,'+(6+Math.random()*12)+'px) scale(.05)';
+        p.style.opacity='0';
+      });
+      setTimeout(function(){p.remove();},420);
+    }
+    requestAnimationFrame(spawnTail);
+  }
+  requestAnimationFrame(spawnTail);
+
+  function spawnStar(ox,oy){
+    var p=document.createElement('div');
+    var sz=9+Math.random()*11;
+    var sh=(starHue+Math.random()*80)%360;
+    starHue=(starHue+30)%360;
+    var dx=(Math.random()-.5)*40, dy=-10-Math.random()*28;
+    p.textContent=STARS[Math.floor(Math.random()*STARS.length)];
+    p.style.cssText=
+      'position:fixed;pointer-events:none;z-index:99998;'+
+      'font-size:'+sz+'px;line-height:1;'+
+      'left:'+((ox||mx)+(Math.random()-.5)*30)+'px;'+
+      'top:'+((oy||my)+(Math.random()-.5)*20)+'px;'+
+      'color:hsl('+sh+',100%,78%);'+
+      'text-shadow:0 0 6px hsl('+sh+',100%,90%),0 0 14px hsl('+((sh+60)%360)+',100%,70%),0 0 22px hsl('+((sh+120)%360)+',100%,60%);'+
+      'opacity:1;transition:transform .65s ease-out,opacity .65s ease-out;'+
+      'transform:translate(-50%,-50%) scale(1);';
+    document.body.appendChild(p);
+    requestAnimationFrame(function(){
+      p.style.transform=
+        'translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px))'+
+        ' scale(.15) rotate('+(Math.random()*180-90)+'deg)';
+      p.style.opacity='0';
+    });
+    setTimeout(function(){p.remove();},680);
+  }
+
+  function loopStar(ts){
+    if(ts-lastStar>90){lastStar=ts; spawnStar();}
+    requestAnimationFrame(loopStar);
+  }
+  requestAnimationFrame(loopStar);
+
+  function burstStars(n){
+    for(var i=0;i<n;i++){
+      (function(j){setTimeout(function(){spawnStar(mx,my);},j*40);})(i);
+    }
+  }
+
+  if('ontouchstart' in window){
+    var s=document.getElementById('ksa-cursor-css');
+    if(s) s.textContent='* {cursor:auto!important;} #ksa-cursor{display:none}';
+  }
 })();
 </script>
 </body>
