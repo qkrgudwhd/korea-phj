@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 자동화과정 | 한국자아실현협회</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; color: #222; background: #fff; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    :root { --purple-dark:#3b1f6e; --purple-main:#6c3eb6; --purple-light:#ede9fe; --gold:#d4a43a; --gray-bg:#f7f5ff; --text-muted:#6b7280; }
+    .topbar { background:var(--purple-dark); color:rgba(255,255,255,.75); font-size:.78rem; padding:.42rem 0; }
+    .topbar .inner { max-width:1200px; margin:0 auto; padding:0 1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem; }
+    .topbar .left { display:flex; gap:1.5rem; align-items:center; }
+    .topbar .right { display:flex; gap:1rem; }
+    .topbar a { color:rgba(255,255,255,.75); } .topbar a:hover { color:#fff; }
+    .topbar .phone { color:var(--gold); font-weight:700; }
+    header { position:sticky; top:0; z-index:1000; background:#fff; box-shadow:0 2px 14px rgba(108,62,182,.13); }
+    .header-inner { max-width:1200px; margin:0 auto; padding:0 1.5rem; display:flex; align-items:center; justify-content:space-between; height:72px; gap:1rem; }
+    .logo { display:flex; align-items:center; gap:.85rem; flex-shrink:0; }
+    .logo-icon { width:48px; height:48px; background:var(--purple-main); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.25rem; font-weight:900; }
+    .logo-text .main { font-size:1.08rem; font-weight:900; color:var(--purple-dark); }
+    .logo-text .sub { font-size:.67rem; color:var(--text-muted); letter-spacing:.04em; }
+    .gnb { display:flex; align-items:center; perspective:1200px; }
+    .gnb-item { position:relative; }
+    .gnb-item > a { display:flex; align-items:center; gap:.25rem; padding:.55rem 1.1rem; font-size:.88rem; font-weight:700; color:#333; border-radius:8px; white-space:nowrap; transition:background .2s,color .2s,transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s; transform-style:preserve-3d; position:relative; }
+    .gnb-item > a::after { content:''; position:absolute; bottom:2px; left:50%; width:0; height:2px; background:linear-gradient(90deg,var(--purple-main),var(--purple-mid,#8b5cf6)); border-radius:99px; transition:width .25s ease,left .25s ease; }
+    .gnb-item > a:hover, .gnb-item:hover > a { background:var(--purple-light); color:var(--purple-main); transform:translateY(-4px) rotateX(12deg); box-shadow:0 10px 28px rgba(108,62,182,.22),0 2px 6px rgba(108,62,182,.1); }
+    .gnb-item > a:hover::after, .gnb-item:hover > a::after { width:60%; left:20%; }
+    .gnb-item > a .arr { font-size:.6rem; opacity:.6; transition:transform .25s; }
+    .gnb-item:hover > a .arr { transform:rotateX(180deg) translateY(2px); }
+    .dropdown { display:none; position:absolute; top:calc(100% + 6px); left:0; background:rgba(255,255,255,.97); border-radius:16px; min-width:210px; box-shadow:0 24px 60px rgba(108,62,182,.22),0 6px 16px rgba(108,62,182,.1),0 0 0 1px rgba(108,62,182,.08); border:1px solid rgba(108,62,182,.1); padding:.6rem 0; z-index:200; backdrop-filter:blur(14px); transform-origin:top center; }
+    .gnb-item:hover .dropdown { display:block; animation:drop3D .32s cubic-bezier(.34,1.15,.64,1) forwards; }
+    @keyframes drop3D { from{opacity:0;transform:perspective(600px) rotateX(-22deg) translateY(-12px) scale(.96);} to{opacity:1;transform:perspective(600px) rotateX(0deg) translateY(0) scale(1);} }
+    .dropdown a { display:block; padding:.65rem 1.3rem; font-size:.84rem; color:#444; transition:background .18s,color .18s,transform .22s ease,border-left-color .18s; border-left:3px solid transparent; position:relative; overflow:hidden; }
+    .dropdown a::before { content:''; position:absolute; left:0; top:0; width:0; height:100%; background:linear-gradient(90deg,rgba(108,62,182,.07),transparent); transition:width .22s ease; }
+    .dropdown a:hover::before, .dropdown a.on::before { width:100%; }
+    .dropdown a:hover, .dropdown a.on { background:var(--purple-light); color:var(--purple-main); transform:translateX(7px); border-left-color:var(--purple-main); }
+    .dropdown .sep { height:1px; background:linear-gradient(90deg,transparent,#e8e0ff,transparent); margin:.35rem .8rem; }
+    .header-actions { display:flex; gap:.7rem; align-items:center; flex-shrink:0; }
+    .btn-login { border:1.5px solid var(--purple-main); color:var(--purple-main); padding:.48rem 1.1rem; border-radius:99px; font-size:.83rem; font-weight:700; transition:background .2s,color .2s,transform .25s cubic-bezier(.34,1.4,.64,1),box-shadow .25s; }
+    .btn-login:hover { background:var(--purple-main); color:#fff; transform:translateY(-3px) scale(1.04); box-shadow:0 8px 22px rgba(108,62,182,.28); }
+    .btn-login:active { transform:translateY(1px) scale(.98); }
+    .btn-apply { background:linear-gradient(135deg,var(--purple-main),var(--purple-dark)); color:#fff; padding:.48rem 1.3rem; border-radius:99px; font-size:.83rem; font-weight:800; transition:transform .25s cubic-bezier(.34,1.4,.64,1),box-shadow .25s; box-shadow:0 4px 16px rgba(108,62,182,.3); }
+    .btn-apply:hover { transform:translateY(-3px) scale(1.05); box-shadow:0 10px 28px rgba(108,62,182,.4); }
+    .btn-apply:active { transform:translateY(1px) scale(.98); }
+    .hamburger { display:none; background:none; border:none; font-size:1.5rem; cursor:pointer; }
+    .mobile-nav { display:none; position:fixed; inset:0; background:var(--purple-dark); z-index:2000; flex-direction:column; padding:2rem 1.5rem; gap:1rem; }
+    .mobile-nav.open { display:flex; }
+    .mobile-nav a { color:#fff; font-size:1.1rem; font-weight:700; padding:.6rem 0; border-bottom:1px solid rgba(255,255,255,.1); }
+    .mobile-close { background:none; border:none; color:#fff; font-size:1.6rem; cursor:pointer; align-self:flex-end; margin-bottom:1rem; }
+
+    /* AI 테마 히어로 */
+    .page-hero { background:linear-gradient(130deg,#0d0020 0%,#1e0057 40%,#4a0080 70%,#7c3aed 100%); padding:4rem 1.5rem; text-align:center; color:#fff; position:relative; overflow:hidden; }
+    .page-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 50% 60% at 30% 50%,rgba(212,164,58,.15) 0%,transparent 65%); }
+    .page-hero .inner { position:relative; z-index:1; }
+    .page-hero .badge { display:inline-block; background:var(--gold); color:#fff; font-size:.72rem; font-weight:700; letter-spacing:.1em; padding:.28rem .85rem; border-radius:99px; margin-bottom:.9rem; }
+    .page-hero h1 { font-size:2.4rem; font-weight:900; margin-bottom:.7rem; }
+    .page-hero .hero-sub { font-size:1rem; opacity:.85; margin-bottom:1.5rem; }
+    .hero-tags { display:flex; gap:.7rem; justify-content:center; flex-wrap:wrap; }
+    .hero-tag { background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.3); color:#fff; font-size:.78rem; font-weight:700; padding:.3rem .9rem; border-radius:99px; }
+
+    .breadcrumb { background:var(--gray-bg); border-bottom:1px solid #e8e0ff; }
+    .breadcrumb .inner { max-width:1200px; margin:0 auto; padding:.7rem 1.5rem; display:flex; align-items:center; gap:.5rem; font-size:.82rem; color:var(--text-muted); }
+    .breadcrumb a:hover { color:var(--purple-main); }
+    .breadcrumb .current { color:var(--purple-main); font-weight:700; }
+    .cat-nav { background:#fff; border-bottom:2px solid var(--purple-light); }
+    .cat-nav .inner { max-width:1200px; margin:0 auto; padding:0 1.5rem; display:flex; gap:.3rem; overflow-x:auto; }
+    .cat-nav a { display:inline-block; padding:.7rem 1.1rem; font-size:.84rem; font-weight:700; color:#666; white-space:nowrap; border-bottom:3px solid transparent; margin-bottom:-2px; transition:color .2s,border-color .2s; }
+    .cat-nav a:hover { color:var(--purple-main); }
+    .cat-nav a.active { color:var(--purple-main); border-bottom-color:var(--purple-main); }
+
+    .content-wrap { max-width:1200px; margin:0 auto; padding:3.5rem 1.5rem 5rem; }
+    .sec-head { margin-bottom:2rem; text-align:center; }
+    .sec-head h2 { font-size:1.6rem; font-weight:900; color:var(--purple-dark); margin-bottom:.5rem; }
+    .sec-head p { color:var(--text-muted); }
+
+    /* AI 과정 6개 그리드 */
+    .ai-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.8rem; }
+    .ai-card { background:#fff; border-radius:20px; overflow:hidden; border:1.5px solid #e8e0ff; transition:box-shadow .2s,transform .2s; position:relative; }
+    .ai-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--purple-main),var(--purple-mid)); }
+    .ai-card:hover { box-shadow:0 12px 36px rgba(108,62,182,.18); transform:translateY(-5px); }
+    .ai-thumb { height:120px; display:flex; align-items:center; justify-content:center; font-size:3.2rem; position:relative; }
+    .ai-badge { position:absolute; top:.7rem; right:.7rem; font-size:.7rem; font-weight:800; padding:.22rem .65rem; border-radius:99px; }
+    .badge-hot { background:#ef4444; color:#fff; }
+    .badge-new { background:#6c3eb6; color:#fff; }
+    .ai-body { padding:1.3rem 1.5rem 1.8rem; }
+    .ai-body h3 { font-size:1rem; font-weight:900; color:var(--purple-dark); margin-bottom:.5rem; }
+    .ai-body p { font-size:.84rem; color:#555; line-height:1.7; margin-bottom:.9rem; }
+    .ai-tags { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:1rem; }
+    .ai-tag { background:var(--purple-light); color:var(--purple-main); font-size:.72rem; font-weight:700; padding:.18rem .6rem; border-radius:99px; }
+    .ai-points { margin-bottom:1rem; }
+    .ai-points li { font-size:.8rem; color:#444; padding:.22rem 0; padding-left:1rem; position:relative; }
+    .ai-points li::before { content:'✓'; position:absolute; left:0; color:var(--purple-main); font-weight:700; }
+    .ai-info { display:grid; grid-template-columns:1fr 1fr; gap:.4rem .8rem; font-size:.8rem; margin-bottom:1rem; }
+    .ai-info .lbl { color:var(--text-muted); }
+    .ai-info .val { color:#333; font-weight:700; }
+    .ai-price-row { display:flex; align-items:center; justify-content:space-between; padding-top:1rem; border-top:1px solid #f0ebff; }
+    .ai-price { font-size:1.1rem; font-weight:900; color:var(--purple-dark); }
+    .ai-price small { font-size:.75rem; color:var(--text-muted); font-weight:400; }
+    .btn-enroll { background:var(--purple-main); color:#fff; padding:.5rem 1.2rem; border-radius:99px; font-size:.83rem; font-weight:800; transition:background .2s; }
+    .btn-enroll:hover { background:var(--purple-dark); }
+
+    /* 패키지 섹션 */
+    .pkg-section { margin-top:4rem; background:linear-gradient(135deg,#1e0057,var(--purple-main)); border-radius:20px; padding:2.5rem; color:#fff; text-align:center; }
+    .pkg-section h3 { font-size:1.4rem; font-weight:900; margin-bottom:.6rem; }
+    .pkg-section p { opacity:.85; margin-bottom:1.5rem; }
+    .pkg-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:1.5rem; }
+    .pkg-card { background:rgba(255,255,255,.12); border-radius:14px; padding:1.3rem; text-align:center; border:1px solid rgba(255,255,255,.2); }
+    .pkg-card .pk-title { font-size:.92rem; font-weight:900; color:var(--gold); margin-bottom:.4rem; }
+    .pkg-card .pk-desc { font-size:.78rem; opacity:.85; line-height:1.5; }
+    .pkg-card .pk-price { font-size:1.1rem; font-weight:900; margin-top:.7rem; color:#fff; }
+    .pkg-card .pk-orig { font-size:.75rem; opacity:.6; text-decoration:line-through; }
+    .cta-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:1rem; }
+    .cta-btns a { padding:.7rem 1.8rem; border-radius:99px; font-size:.9rem; font-weight:800; }
+    .cta-call { background:var(--gold); color:#fff; }
+    .cta-apply { background:rgba(255,255,255,.2); color:#fff; border:2px solid rgba(255,255,255,.6); }
+
+    footer { background:var(--purple-dark); color:rgba(255,255,255,.75); padding:3rem 1.5rem 1.5rem; }
+    .footer-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:2rem; margin-bottom:2rem; }
+    .f-logo { font-size:1.1rem; font-weight:900; color:#fff; margin-bottom:.5rem; }
+    footer p, footer li a { font-size:.82rem; line-height:1.7; color:rgba(255,255,255,.65); }
+    footer h4 { font-size:.88rem; font-weight:800; color:#fff; margin-bottom:.8rem; }
+    footer li { margin-bottom:.4rem; }
+    footer li a:hover { color:#fff; }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,.12); padding-top:1.2rem; display:flex; justify-content:space-between; font-size:.76rem; flex-wrap:wrap; gap:.5rem; }
+    @media(max-width:900px){ .gnb,.header-actions .btn-apply{display:none;} .hamburger{display:block;} .ai-grid{grid-template-columns:1fr 1fr;} .pkg-cards{grid-template-columns:1fr;} .footer-inner{grid-template-columns:1fr;} }
+    @media(max-width:600px){ .ai-grid{grid-template-columns:1fr;} .page-hero h1{font-size:1.8rem;} }
+  </style>
+</head>
+<body>
+<nav class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="closeMobileNav()">✕</button>
+  <a href="index.html">홈</a><a href="course.html">교육과정 전체</a><a href="notice.html">공지사항</a><a href="login.html" style="color:var(--gold);">로그인</a>
+  <a href="admin.html" style="color:var(--gold);font-weight:800;">🔐 관리자</a>
+</nav>
+<div class="topbar"><div class="inner">
+  <div class="left"><span>대표: 박형종</span><a href="tel:0559021356" class="phone">☎ 055-902-1356</a><a href="tel:01045549110" class="phone">📱 010-4554-9110</a></div>
+  <div class="right"><a href="login.html">로그인</a><a href="login.html">회원가입</a><a href="index.html#contact">오시는 길</a><a href="admin.html" style="color:#d4a43a;font-weight:800;">🔐 관리자</a></div>
+</div></div>
+<header><div class="header-inner">
+  <a href="index.html" class="logo"><div class="logo-icon">자</div><div class="logo-text"><div class="main">한국자아실현협회</div><div class="sub">Korea Self-Actualization Association</div></div></a>
+  <div class="gnb">
+    <div class="gnb-item"><a href="greeting.html">협회소개 <span class="arr">▼</span></a><div class="dropdown"><a href="greeting.html">인사말</a><a href="history.html">설립 목적 &amp; 연혁</a><a href="organization.html">조직 구성</a><a href="index.html#contact">오시는 길</a><a href="admin.html" style="color:#d4a43a;font-weight:800;">🔐 관리자</a></div></div>
+    <div class="gnb-item"><a href="course.html">교육과정 <span class="arr">▼</span></a><div class="dropdown"><a href="course.html">전체 과정</a><div class="sep"></div><a href="course-clean.html">🧹 청소·방역과정</a><a href="course-silver.html">👴 실버·요양과정</a><a href="course-psy.html">🧠 심리상담과정</a><a href="course-it.html">💻 IT·컴퓨터과정</a><a href="course-ai.html" class="on">🤖 AI자동화과정</a></div></div>
+    <div class="gnb-item"><a href="notice.html">공지사항</a></div>
+    <div class="gnb-item"><a href="index.html#contact">오시는 길</a><a href="admin.html" style="color:#d4a43a;font-weight:800;">🔐 관리자</a></div>
+  </div>
+  <div class="header-actions"><a href="login.html" class="btn-login">로그인</a><a href="tel:0559021356" class="btn-apply">📞 수강 문의</a><button class="hamburger" onclick="openMobileNav()">☰</button></div>
+</div></header>
+
+<section class="page-hero"><div class="inner">
+  <div class="badge">🔥 가장 인기있는 과정</div>
+  <h1>🤖 AI 자동화 수익화 과정</h1>
+  <p class="hero-sub">ChatGPT·AI 도구로 블로그·유튜브·인스타·쇼츠·네이버·티스토리 자동 운영 — 월 수익 만들기</p>
+  <div class="hero-tags">
+    <span class="hero-tag">📝 AI 블로그</span>
+    <span class="hero-tag">▶️ AI 유튜브</span>
+    <span class="hero-tag">📸 AI 인스타</span>
+    <span class="hero-tag">🎬 AI 쇼츠</span>
+    <span class="hero-tag">🟢 AI 네이버</span>
+    <span class="hero-tag">🟠 AI 티스토리</span>
+  </div>
+</div></section>
+
+<div class="breadcrumb"><div class="inner"><a href="index.html">🏠 홈</a> <span>›</span> <a href="course.html">교육과정</a> <span>›</span> <span class="current">AI자동화과정</span></div></div>
+
+<div class="cat-nav"><div class="inner">
+  <a href="course.html">전체</a><a href="course-clean.html">🧹 청소·방역</a><a href="course-silver.html">👴 실버·요양</a><a href="course-psy.html">🧠 심리상담</a><a href="course-it.html">💻 IT·컴퓨터</a><a href="course-ai.html" class="active">🤖 AI자동화</a>
+</div></div>
+
+<main class="content-wrap">
+  <div class="sec-head">
+    <h2>AI 자동화 수익화 6대 과정</h2>
+    <p>하루 1~2시간 투자로 월 수입 창출 — AI가 대신 일하게 만드는 실전 과정</p>
+  </div>
+
+  <div class="ai-grid">
+
+    <!-- 블로그 -->
+    <div class="ai-card">
+      <div class="ai-thumb" style="background:linear-gradient(135deg,#f5f0ff,#ddd6fe);">📝 <span class="ai-badge badge-new">NEW</span></div>
+      <div class="ai-body">
+        <h3>AI자동화 블로그 수익화</h3>
+        <p>ChatGPT로 블로그 글을 자동 생성하고 구글 애드센스 수익을 만드는 완전 실전 과정.</p>
+        <div class="ai-tags"><span class="ai-tag">ChatGPT</span><span class="ai-tag">애드센스</span><span class="ai-tag">SEO</span></div>
+        <ul class="ai-points">
+          <li>ChatGPT 프롬프트 작성법 마스터</li>
+          <li>블로그 자동 포스팅 세팅</li>
+          <li>구글 애드센스 승인 전략</li>
+          <li>월 50만원+ 수익화 로드맵</li>
+        </ul>
+        <div class="ai-info">
+          <span class="lbl">교육 기간</span><span class="val">4주 (주 2회)</span>
+          <span class="lbl">수강 방식</span><span class="val">온라인 (녹화)</span>
+        </div>
+        <div class="ai-price-row"><div class="ai-price">180,000원 <small>/전체</small></div><a href="#" class="btn-enroll" onclick="openEnrollModal('AI자동화 블로그 수익화','180,000원');return false;">수강 신청</a></div>
+      </div>
+    </div>
+
+    <!-- 유튜브 -->
+    <div class="ai-card">
+      <div class="ai-thumb" style="background:linear-gradient(135deg,#fff1f2,#fecdd3);">▶️ <span class="ai-badge badge-hot">인기</span></div>
+      <div class="ai-body">
+        <h3>AI자동화 유튜브 수익화</h3>
+        <p>AI로 영상 스크립트·음성·편집까지 자동화. 얼굴 없이 유튜브 채널 운영 및 수익 창출.</p>
+        <div class="ai-tags"><span class="ai-tag">AI 영상 제작</span><span class="ai-tag">유튜브 수익</span><span class="ai-tag">자동화</span></div>
+        <ul class="ai-points">
+          <li>AI 영상 자동 제작 도구 활용</li>
+          <li>채널 최적화 및 SEO 전략</li>
+          <li>유튜브 파트너 프로그램 가입</li>
+          <li>월 100만원+ 수익화 사례 공유</li>
+        </ul>
+        <div class="ai-info">
+          <span class="lbl">교육 기간</span><span class="val">4주 (주 2회)</span>
+          <span class="lbl">수강 방식</span><span class="val">온라인 (녹화)</span>
+        </div>
+        <div class="ai-price-row"><div class="ai-price">180,000원 <small>/전체</small></div><a href="#" class="btn-enroll" onclick="openEnrollModal('AI자동화 유튜브 수익화','180,000원');return false;">수강 신청</a></div>
+      </div>
+    </div>
+
+    <!-- 인스타 -->
+    <div class="ai-card">
+      <div class="ai-thumb" style="background:linear-gradient(135deg,#fdf4ff,#fbcfe8);">📸</div>
+      <div class="ai-body">
+        <h3>AI자동화 인스타그램 수익화</h3>
+        <p>AI 이미지·카드뉴스를 자동으로 제작해 팔로워를 빠르게 늘리고 협찬·광고 수익을 만듭니다.</p>
+        <div class="ai-tags"><span class="ai-tag">Midjourney</span><span class="ai-tag">카드뉴스</span><span class="ai-tag">협찬 수익</span></div>
+        <ul class="ai-points">
+          <li>AI 이미지 생성 완전 정복</li>
+          <li>릴스·카드뉴스 자동 제작</li>
+          <li>팔로워 1만 명 달성 전략</li>
+          <li>협찬·광고·링크 수익화</li>
+        </ul>
+        <div class="ai-info">
+          <span class="lbl">교육 기간</span><span class="val">3주 (주 2회)</span>
+          <span class="lbl">수강 방식</span><span class="val">온라인 (녹화)</span>
+        </div>
+        <div class="ai-price-row"><div class="ai-price">150,000원 <small>/전체</small></div><a href="#" class="btn-enroll" onclick="openEnrollModal('AI자동화 인스타그램 수익화','150,000원');return false;">수강 신청</a></div>
+      </div>
+    </div>
+
+    <!-- 쇼츠 -->
+    <div class="ai-card">
+      <div class="ai-thumb" style="background:linear-gradient(135deg,#fff7ed,#fed7aa);">🎬 <span class="ai-badge badge-hot">인기</span></div>
+      <div class="ai-body">
+        <h3>AI자동화 쇼츠·릴스 수익화</h3>
+        <p>AI로 숏폼 영상을 자동 제작해 유튜브쇼츠·인스타릴스·틱톡에 동시 업로드하며 수익 창출.</p>
+        <div class="ai-tags"><span class="ai-tag">숏폼 영상</span><span class="ai-tag">틱톡</span><span class="ai-tag">릴스</span></div>
+        <ul class="ai-points">
+          <li>AI 숏폼 자동 편집 도구 세팅</li>
+          <li>멀티채널 동시 업로드 자동화</li>
+          <li>바이럴 영상 제작 공식</li>
+          <li>쇼츠 보너스 수익 극대화</li>
+        </ul>
+        <div class="ai-info">
+          <span class="lbl">교육 기간</span><span class="val">3주 (주 2회)</span>
+          <span class="lbl">수강 방식</span><span class="val">온라인 (녹화)</span>
+        </div>
+        <div class="ai-price-row"><div class="ai-price">150,000원 <small>/전체</small></div><a href="#" class="btn-enroll" onclick="openEnrollModal('AI자동화 쇼츠·릴스 수익화','150,000원');return false;">수강 신청</a></div>
+      </div>
+    </div>
+
+    <!-- 네이버 -->
+    <div class="ai-card">
+      <div class="ai-thumb" style="background:linear-gradient(135deg,#f0fdf4,#bbf7d0);">🟢</div>
+      <div class="ai-body">
+        <h3>AI자동화 네이버 수익화</h3>
+        <p>네이버 블로그·카페·스마트스토어를 AI로 자동 운영하며 광고수익·판매수익을 동시에 창출.</p>
+        <div class="ai-tags"><span class="ai-tag">네이버 블로그</span><span class="ai-tag">스마트스토어</span><span class="ai-tag">카페</span></div>
+        <ul class="ai-points">
+          <li>네이버 블로그 AI 포스팅 자동화</li>
+          <li>인플루언서 수익 신청 전략</li>
+          <li>스마트스토어 상품 자동 등록</li>
+          <li>네이버 광고 수익 최적화</li>
+        </ul>
+        <div class="ai-info">
+          <span class="lbl">교육 기간</span><span class="val">4주 (주 2회)</span>
+          <span class="lbl">수강 방식</span><span class="val">온라인 (녹화)</span>
+        </div>
+        <div class="ai-price-row"><div class="ai-price">180,000원 <small>/전체</small></div><a href="#" class="btn-enroll" onclick="openEnrollModal('AI자동화 네이버 수익화','180,000원');return false;">수강 신청</a></div>
+      </div>
+    </div>
+
+    <!-- 티스토리 -->
+    <div class="ai-card">
+      <div class="ai-thumb" style="background:linear-gradient(135deg,#fff7ed,#fde68a);">🟠</div>
+      <div class="ai-body">
+        <h3>AI자동화 티스토리 수익화</h3>
+        <p>티스토리 AI 자동 포스팅 + 구글 애드센스 수익 최적화. 월 100만원 수익화 실전 완성.</p>
+        <div class="ai-tags"><span class="ai-tag">티스토리</span><span class="ai-tag">애드센스</span><span class="ai-tag">자동포스팅</span></div>
+        <ul class="ai-points">
+          <li>티스토리 애드센스 승인 전략</li>
+          <li>AI 자동 포스팅 시스템 구축</li>
+          <li>고수익 키워드 발굴 방법</li>
+          <li>월 100만원+ 수익화 로드맵</li>
+        </ul>
+        <div class="ai-info">
+          <span class="lbl">교육 기간</span><span class="val">4주 (주 2회)</span>
+          <span class="lbl">수강 방식</span><span class="val">온라인 (녹화)</span>
+        </div>
+        <div class="ai-price-row"><div class="ai-price">180,000원 <small>/전체</small></div><a href="#" class="btn-enroll" onclick="openEnrollModal('AI자동화 티스토리 수익화','180,000원');return false;">수강 신청</a></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 패키지 -->
+  <div class="pkg-section">
+    <h3>🎁 AI 자동화 전체 패키지 — 특별 혜택</h3>
+    <p>6개 과정 모두 수강하면 최대 30% 할인! 플랫폼별 수익을 동시에 만들 수 있습니다</p>
+    <div class="pkg-cards">
+      <div class="pkg-card">
+        <div class="pk-title">🥉 스타터 패키지</div>
+        <div class="pk-desc">블로그 + 티스토리<br>2개 과정 묶음</div>
+        <div class="pk-orig">360,000원</div>
+        <div class="pk-price">290,000원</div>
+      </div>
+      <div class="pkg-card">
+        <div class="pk-title">🥈 프로 패키지</div>
+        <div class="pk-desc">블로그 + 유튜브 + 인스타<br>3개 과정 묶음</div>
+        <div class="pk-orig">510,000원</div>
+        <div class="pk-price">390,000원</div>
+      </div>
+      <div class="pkg-card">
+        <div class="pk-title">🥇 풀 패키지</div>
+        <div class="pk-desc">AI 자동화 6개 전 과정<br>전체 수강 + 그룹 멘토링</div>
+        <div class="pk-orig">1,020,000원</div>
+        <div class="pk-price">690,000원</div>
+      </div>
+    </div>
+    <div class="cta-btns">
+      <a href="tel:0559021356" class="cta-call">☎ 패키지 문의 전화</a>
+      <a href="login.html" class="cta-apply">🎓 지금 신청하기</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div><div class="f-logo">🎓 한국자아실현협회</div><p>경남 김해시 선지로85<br>센텀큐시티아파트상가 101호<br>☎ 055-902-1356 / 📱 010-4554-9110</p></div>
+    <div><h4>협회소개</h4><ul><li><a href="greeting.html">인사말</a></li><li><a href="history.html">설립목적&연혁</a></li><li><a href="organization.html">조직구성</a></li></ul></div>
+    <div><h4>교육과정</h4><ul><li><a href="course.html">전체 과정</a></li><li><a href="course-ai.html">AI자동화</a></li><li><a href="course-it.html">IT·컴퓨터</a></li><li><a href="course-psy.html">심리상담</a></li></ul></div>
+    <div><h4>이용안내</h4><ul><li><a href="notice.html">공지사항</a></li><li><a href="login.html">로그인/회원가입</a></li><li><a href="mypage.html">마이페이지</a></li><li><a href="privacy.html">개인정보처리방침</a></li><li><a href="terms.html">이용약관</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 한국자아실현협회. All rights reserved. | 대표 박형종</span><span><a href="privacy.html" style="color:rgba(255,255,255,.65);margin-right:.5rem;">개인정보처리방침</a>|<a href="terms.html" style="color:rgba(255,255,255,.65);margin-left:.5rem;">이용약관</a></span></div>
+</footer>
+<script>
+  function openMobileNav(){document.getElementById('mobileNav').classList.add('open');}
+  function closeMobileNav(){document.getElementById('mobileNav').classList.remove('open');}
+  (function(){const s=sessionStorage.getItem('user');if(!s)return;try{const u=JSON.parse(s);const b=document.querySelector('.btn-login');if(b){b.textContent='👤 '+(u.name||'마이페이지');b.href='mypage.html';b.style.background='var(--purple-light)';b.style.color='var(--purple-dark)';}}catch(e){}})();
+  /* ── 3D CARD TILT ── */
+  (function(){
+    document.querySelectorAll('.crs-card, .ai-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(700px) rotateY(${x*16}deg) rotateX(${-y*16}deg) translateZ(14px) scale(1.03)`;
+        card.style.boxShadow = `${-x*20}px ${-y*20}px 40px rgba(108,62,182,.2),0 4px 12px rgba(108,62,182,.1)`;
+        card.style.borderColor = 'var(--purple-mid,#8b5cf6)';
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+        card.style.boxShadow = '';
+        card.style.borderColor = '';
+      });
+    });
+    /* 카테고리 탭 3D */
+    document.querySelectorAll('.cat-nav a').forEach(a => {
+      a.addEventListener('mouseenter', () => {
+        if(!a.classList.contains('active'))
+          a.style.transform = 'perspective(400px) rotateX(8deg) translateY(-3px)';
+      });
+      a.addEventListener('mouseleave', () => { a.style.transform=''; });
+    });
+    /* CTA 버튼 3D */
+    document.querySelectorAll('.btn-enroll').forEach(btn => {
+      btn.addEventListener('mousemove', e => {
+        const r = btn.getBoundingClientRect();
+        const x = (e.clientX - r.left)/r.width - 0.5;
+        const y = (e.clientY - r.top)/r.height - 0.5;
+        btn.style.transform = `perspective(300px) rotateY(${x*15}deg) rotateX(${-y*15}deg) scale(1.06)`;
+        btn.style.boxShadow = `${-x*10}px ${-y*10}px 18px rgba(108,62,182,.35)`;
+      });
+      btn.addEventListener('mouseleave', () => { btn.style.transform=''; btn.style.boxShadow=''; });
+    });
+  })();
+
+/* ✦ 3D 파스텔 도형 물리 배경 */
+(function(){
+  'use strict';
+  const W=()=>window.innerWidth,H=()=>window.innerHeight;
+  let MX=W()/2,MY=H()/2;
+  const C=document.createElement('div');
+  C.style.cssText='position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;';
+  document.body.insertBefore(C,document.body.firstChild);
+  const PAL=[
+    {f:'rgba(200,150,255,.16)',r:'180,110,255'},{f:'rgba(130,195,255,.16)',r:'100,170,255'},
+    {f:'rgba(255,180,140,.16)',r:'255,140,90'},{f:'rgba(120,255,210,.16)',r:'80,220,170'},
+    {f:'rgba(255,160,200,.16)',r:'255,110,180'},{f:'rgba(255,235,130,.16)',r:'255,200,60'},
+    {f:'rgba(160,255,240,.16)',r:'100,240,210'},{f:'rgba(220,180,255,.16)',r:'190,130,255'},
+  ];
+  function makeCube(sz,col){
+    const wrap=document.createElement('div');
+    wrap.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;transform-style:preserve-3d;will-change:transform;`;
+    const h=sz/2;
+    [`translateZ(${h}px)`,`translateZ(-${h}px) rotateY(180deg)`,`translateX(-${h}px) rotateY(-90deg)`,`translateX(${h}px) rotateY(90deg)`,`translateY(-${h}px) rotateX(90deg)`,`translateY(${h}px) rotateX(-90deg)`].forEach((tf,i)=>{
+      const f=document.createElement('div');
+      const b=[.35,.22,.28,.28,.24,.24][i];
+      f.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;background:rgba(${col.r},${b});border:1px solid rgba(${col.r},.4);box-shadow:inset 0 0 ${sz*.2}px rgba(${col.r},.3);transform:${tf};`;
+      wrap.appendChild(f);
+    });
+    wrap.style.filter=`drop-shadow(0 0 ${sz*.5}px rgba(${col.r},.5)) drop-shadow(0 0 ${sz*1.1}px rgba(${col.r},.22))`;
+    return wrap;
+  }
+  function makeFlat(type,sz,col){
+    const el=document.createElement('div');
+    const g1=`rgba(${col.r},.55)`,g2=`rgba(${col.r},.25)`,g3=`rgba(${col.r},.1)`,gs=sz*.7;
+    if(type==='ring'){el.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;border-radius:50%;border:${Math.max(3,sz*.1)}px solid rgba(${col.r},.55);box-shadow:0 0 ${gs*.6}px ${g1},0 0 ${gs*1.2}px ${g2},inset 0 0 ${gs*.4}px ${g2};will-change:transform;background:transparent;`;return el;}
+    let ex='';
+    if(type==='circle')ex='border-radius:50%;';
+    else if(type==='square')ex='border-radius:10%;';
+    else if(type==='squoval')ex='border-radius:30%;';
+    else if(type==='triangle')ex=`clip-path:polygon(50% 0%,0% 100%,100% 100%);filter:drop-shadow(0 0 ${gs*.5}px ${g1});`;
+    else if(type==='diamond')ex='clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);';
+    else if(type==='hexagon')ex='clip-path:polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%);';
+    else if(type==='star')ex='clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);';
+    else if(type==='pentagon')ex='clip-path:polygon(50% 0%,100% 38%,82% 100%,18% 100%,0% 38%);';
+    el.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;background:${col.f};border:1px solid rgba(${col.r},.38);box-shadow:0 0 ${gs*.6}px ${g1},0 0 ${gs*1.3}px ${g2},0 0 ${gs*2.5}px ${g3},inset 0 0 ${gs*.3}px rgba(255,255,255,.12);will-change:transform;${ex}`;
+    return el;
+  }
+  class P{
+    constructor(){
+      const types=['circle','ring','square','squoval','triangle','diamond','hexagon','star','pentagon','cube'];
+      this.type=types[Math.floor(Math.random()*types.length)];
+      this.sz=22+Math.random()*58;
+      this.col=PAL[Math.floor(Math.random()*PAL.length)];
+      this.ox=Math.random()*(W()-this.sz);this.oy=Math.random()*(H()-this.sz);
+      this.x=this.ox;this.y=this.oy;
+      this.vx=(Math.random()-.5)*.35;this.vy=(Math.random()-.5)*.35;
+      this.rz=Math.random()*360;this.rx=0;this.ry=0;this.trx=0;this.try_=0;
+      this.rs=(Math.random()-.5)*.55;this.depth=.3+Math.random()*.7;
+      this.el=this.type==='cube'?makeCube(this.sz,this.col):makeFlat(this.type,this.sz,this.col);
+      this.el.style.opacity=(.18+this.depth*.38).toFixed(2);
+      C.appendChild(this.el);
+    }
+    step(){
+      const cx=this.x+this.sz/2,cy=this.y+this.sz/2;
+      const dx=MX-cx,dy=MY-cy,d=Math.sqrt(dx*dx+dy*dy)||1;
+      const R=82+this.sz*.4;
+      if(d<R){const f=Math.pow((R-d)/R,1.7)*14;this.vx-=(dx/d)*f;this.vy-=(dy/d)*f;}
+      this.vx+=(this.ox-this.x)*.013;this.vy+=(this.oy-this.y)*.013;
+      this.vx*=.905;this.vy*=.905;
+      this.x+=this.vx;this.y+=this.vy;
+      const prox=Math.max(0,1-d/480),ang=Math.atan2(dy,dx);
+      this.trx=-Math.sin(ang)*34*prox;this.try_=Math.cos(ang)*34*prox;
+      this.rx+=(this.trx-this.rx)*.08;this.ry+=(this.try_-this.ry)*.08;
+      this.rz+=this.rs;
+      const sc=(.45+this.depth*.55).toFixed(3);
+      this.el.style.transform=`translate3d(${this.x.toFixed(1)}px,${this.y.toFixed(1)}px,0) perspective(550px) rotateX(${this.rx.toFixed(1)}deg) rotateY(${this.ry.toFixed(1)}deg) rotateZ(${this.rz.toFixed(1)}deg) scale(${sc})`;
+    }
+  }
+  const ps=Array.from({length:18},()=>new P());
+  document.addEventListener('mousemove',e=>{MX=e.clientX;MY=e.clientY;},{passive:true});
+  document.addEventListener('touchmove',e=>{MX=e.touches[0].clientX;MY=e.touches[0].clientY;},{passive:true});
+  (function loop(){ps.forEach(p=>p.step());requestAnimationFrame(loop);})();
+  window.addEventListener('resize',()=>ps.forEach(p=>{p.ox=Math.random()*(W()-p.sz);p.oy=Math.random()*(H()-p.sz);}));
+})();
+
+/* ── 수강신청 모달 ── */
+let _course='',_price='';
+function openEnrollModal(c,p){_course=c;_price=p;document.getElementById('_eName').textContent='📚 '+c+(p?' | '+p:'');document.getElementById('_eN').value='';document.getElementById('_ePh').value='';document.getElementById('_eEm').value='';document.getElementById('_eMsg').value='';try{const u=JSON.parse(sessionStorage.getItem('user')||'{}');if(u.name)document.getElementById('_eN').value=u.name;if(u.email)document.getElementById('_eEm').value=u.email;}catch(e){}document.getElementById('enrollModal').style.display='flex';document.getElementById('_eN').focus();}
+function closeEnrollModal(){document.getElementById('enrollModal').style.display='none';}
+function closeDoneModal(){document.getElementById('doneModal').style.display='none';}
+async function submitEnroll(){const n=document.getElementById('_eN').value.trim(),ph=document.getElementById('_ePh').value.trim();if(!n||!ph){alert('이름과 연락처는 필수입니다.');return;}const em=document.getElementById('_eEm').value.trim(),msg=document.getElementById('_eMsg').value.trim();const d=new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'2-digit',day:'2-digit'}).replace(/\./g,'-').replace(/ /g,'').replace(/-$/,'');const arr=JSON.parse(localStorage.getItem('ksa_enrollments')||'[]');arr.unshift({id:Date.now(),name:n,phone:ph,email:em,course:_course,price:_price.replace(/[^0-9]/g,''),msg,date:d,status:'접수완료'});localStorage.setItem('ksa_enrollments',JSON.stringify(arr));try{await fetch('https://formsubmit.co/ajax/phjcom3@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:`[한국자아실현협회] 수강신청: ${n} - ${_course}`,name:n,email:em||'phjcom3@gmail.com',message:`이름:${n}\n연락처:${ph}\n과정:${_course}\n수강료:${_price}\n문의:${msg||'-'}\n일자:${d}`)})});}catch(e){}closeEnrollModal();document.getElementById('doneModal').style.display='flex';}
+</script>
+
+<!-- 수강신청 모달 -->
+<div id="enrollModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(6px);"><div style="background:#fff;border-radius:24px;padding:2.2rem 2rem;width:90%;max-width:440px;max-height:90vh;overflow-y:auto;box-shadow:0 32px 80px rgba(0,0,0,.4);animation:popEnroll .4s cubic-bezier(.34,1.4,.64,1);"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;padding-bottom:1rem;border-bottom:2px solid #ede9fe;"><h3 style="font-size:1rem;font-weight:900;color:#3b1f6e;">📋 수강 신청</h3><button onclick="closeEnrollModal()" style="background:none;border:none;font-size:1.4rem;cursor:pointer;color:#aaa;">✕</button></div><div id="_eName" style="background:#f7f5ff;border-left:4px solid #6c3eb6;padding:.7rem 1rem;border-radius:0 10px 10px 0;margin-bottom:1.2rem;font-weight:800;color:#3b1f6e;font-size:.88rem;"></div><div style="display:flex;flex-direction:column;gap:.75rem;"><input id="_eN" placeholder="이름 *" style="padding:.78rem 1rem;border-radius:10px;border:1.5px solid #e8e3f5;font-size:.9rem;outline:none;font-family:inherit;" onfocus="this.style.borderColor='#6c3eb6'" onblur="this.style.borderColor='#e8e3f5'"/><input id="_ePh" placeholder="연락처 * (010-0000-0000)" style="padding:.78rem 1rem;border-radius:10px;border:1.5px solid #e8e3f5;font-size:.9rem;outline:none;font-family:inherit;" onfocus="this.style.borderColor='#6c3eb6'" onblur="this.style.borderColor='#e8e3f5'"/><input id="_eEm" placeholder="이메일 (선택)" style="padding:.78rem 1rem;border-radius:10px;border:1.5px solid #e8e3f5;font-size:.9rem;outline:none;font-family:inherit;" onfocus="this.style.borderColor='#6c3eb6'" onblur="this.style.borderColor='#e8e3f5'"/><textarea id="_eMsg" placeholder="문의 사항 (선택)" rows="2" style="padding:.78rem 1rem;border-radius:10px;border:1.5px solid #e8e3f5;font-size:.9rem;outline:none;font-family:inherit;resize:vertical;"></textarea></div><div style="margin-top:1.3rem;display:flex;gap:.7rem;"><button onclick="submitEnroll()" style="flex:1;padding:.9rem;border-radius:12px;background:linear-gradient(135deg,#6c3eb6,#3b1f6e);color:#fff;font-size:.95rem;font-weight:800;border:none;cursor:pointer;font-family:inherit;box-shadow:0 4px 14px rgba(108,62,182,.35);">✅ 신청 완료</button><button onclick="closeEnrollModal()" style="padding:.9rem 1.1rem;border-radius:12px;border:1.5px solid #e8e3f5;background:#fff;cursor:pointer;font-family:inherit;color:#666;">취소</button></div></div></div>
+<div id="doneModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(6px);"><div style="background:#fff;border-radius:24px;padding:2.5rem 2rem;width:90%;max-width:380px;text-align:center;box-shadow:0 32px 80px rgba(0,0,0,.4);animation:popEnroll .4s cubic-bezier(.34,1.4,.64,1);"><div style="font-size:3rem;margin-bottom:.8rem;">🎉</div><h3 style="font-size:1.15rem;font-weight:900;color:#3b1f6e;margin-bottom:.6rem;">수강 신청 완료!</h3><p style="font-size:.86rem;color:#666;line-height:1.7;margin-bottom:1.4rem;">신청이 접수되었습니다!<br/>담당자가 빠른 시일 내에 연락드립니다.<br/><strong style="color:#3b1f6e;">☎ 055-902-1356</strong></p><div style="background:#ffe812;border-radius:14px;padding:1.1rem;margin-bottom:1.3rem;"><div style="font-size:1.1rem;margin-bottom:.3rem;">💬</div><div style="font-size:.88rem;font-weight:800;color:#391b1b;">카카오톡 오픈채팅방 참여</div><div style="font-size:.75rem;color:#5a3a00;margin:.2rem 0 .7rem;">수강 정보·이벤트를 채팅방에서 확인하세요</div><a href="https://open.kakao.com/o/gjHVquqi" target="_blank" style="display:inline-block;background:#391b1b;color:#ffe812;padding:.55rem 1.4rem;border-radius:99px;font-size:.82rem;font-weight:800;text-decoration:none;">💬 채팅방 바로 입장</a></div><button onclick="closeDoneModal()" style="width:100%;padding:.85rem;border-radius:12px;background:linear-gradient(135deg,#6c3eb6,#3b1f6e);color:#fff;font-size:.9rem;font-weight:800;border:none;cursor:pointer;font-family:inherit;">확인</button></div></div>
+<style>@keyframes popEnroll{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}</style>
+</body>
+</html>

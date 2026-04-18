@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>로그인 처리 중 | 한국자아실현협회</title>
+  <script src="config.js"></script>
+  <!-- 네이버 SDK: 동적 로딩 -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+      background: linear-gradient(135deg, #1a0a33 0%, #3b1f6e 50%, #6c3eb6 100%);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    }
+    .card {
+      background: #fff; border-radius: 24px;
+      padding: 3rem 2.5rem; max-width: 420px; width: 90%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,.3);
+    }
+    .logo-icon {
+      width: 64px; height: 64px; background: #6c3eb6;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.8rem; font-weight: 900;
+      margin: 0 auto 1.5rem;
+    }
+    h2 { font-size: 1.3rem; font-weight: 900; color: #3b1f6e; margin-bottom: .7rem; }
+    p  { font-size: .9rem; color: #6b7280; line-height: 1.7; margin-bottom: 1.5rem; }
+
+    /* 스피너 */
+    .spinner {
+      width: 48px; height: 48px; border: 5px solid #ede9fe;
+      border-top-color: #6c3eb6; border-radius: 50%;
+      animation: spin .85s linear infinite; margin: 0 auto 1.5rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* 성공 아이콘 */
+    .success-icon { font-size: 3.5rem; margin-bottom: 1rem; display: none; }
+
+    /* 에러 */
+    .error-box {
+      background: #fff0f0; border: 1.5px solid #fca5a5; border-radius: 12px;
+      padding: 1rem 1.2rem; color: #dc2626; font-size: .85rem;
+      margin-bottom: 1.2rem; display: none; text-align: left;
+    }
+
+    .btn-home {
+      display: inline-block; background: #6c3eb6; color: #fff;
+      padding: .78rem 2rem; border-radius: 99px; font-size: .92rem; font-weight: 800;
+      transition: background .2s; margin-top: .5rem;
+    }
+    .btn-home:hover { background: #3b1f6e; }
+
+    .user-info {
+      background: #f7f5ff; border-radius: 12px; padding: 1.2rem;
+      margin-bottom: 1.2rem; display: none; text-align: left;
+    }
+    .user-info .ui-row { display: flex; gap: .6rem; margin-bottom: .4rem; font-size: .87rem; }
+    .user-info .ui-label { color: #6b7280; font-weight: 600; min-width: 55px; }
+    .user-info .ui-val   { color: #222; font-weight: 700; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="logo-icon">자</div>
+
+  <div id="loading">
+    <div class="spinner"></div>
+    <h2>로그인 처리 중...</h2>
+    <p>잠시만 기다려 주세요.</p>
+  </div>
+
+  <div id="success" style="display:none;">
+    <div class="success-icon" id="successIcon">✅</div>
+    <h2 id="successTitle">로그인 성공!</h2>
+    <p id="successMsg">환영합니다.</p>
+    <div class="user-info" id="userInfo"></div>
+    <a href="index.html" class="btn-home">홈으로 이동</a>
+  </div>
+
+  <div id="error-section" style="display:none;">
+    <div style="font-size:3rem;margin-bottom:1rem;">❌</div>
+    <h2>로그인 실패</h2>
+    <div class="error-box" id="errorBox"></div>
+    <div id="diagBox" style="display:none;margin-top:1rem;background:#fef9e7;border:1px solid #fde68a;border-radius:10px;padding:1rem;font-size:.78rem;text-align:left;color:#555;"></div>
+    <a href="login.html" class="btn-home" style="background:#dc2626;">다시 로그인</a>
+  </div>
+</div>
+
+<script>
+  /* 베이스 경로 감지 — config.js 우선, 없으면 자동 감지 */
+  const BASE = (window.KSA_CONFIG && window.KSA_CONFIG.getRedirectBase)
+    ? window.KSA_CONFIG.getRedirectBase()
+    : (window.location.hostname === 'www.claudeusercontent.com'
+        ? 'https://www.claudeusercontent.com/'
+        : (window.location.origin + window.location.pathname.replace('callback.html', '')));
+
+  /* URL 파라미터 파싱 */
+  const params     = new URLSearchParams(window.location.search);
+  const hashParams = new URLSearchParams(window.location.hash.substring(1));
+
+  /* ── 구글 로그인 처리 (implicit token flow) ── */
+  const googleToken = hashParams.get('access_token');
+
+  /* ── 네이버 SDK 토큰 처리 (hash에 access_token + token_type 동시 존재) ── */
+  const naverToken = hashParams.get('access_token');
+  const tokenType  = hashParams.get('token_type');
+  const isNaverCb  = tokenType && (params.get('state') || hashParams.get('state'));
+
+  /* ── 네이버 code flow 처리 ── */
+  const naverCode  = params.get('code');
+  const naverState = params.get('state');
+
+  /* ── 판별 순서 ── */
+  if (googleToken && !isNaverCb) {
+    /* 1) 구글: hash에 access_token만 있고 state 없음 */
+    handleGoogleToken(googleToken);
+
+  } else if (naverToken && isNaverCb) {
+    /* 2) 네이버 SDK implicit: hash에 access_token + state */
+    handleNaverToken(naverToken);
+
+  } else if (naverCode) {
+    /* 3) 네이버 code flow fallback */
+    handleNaverCode(naverCode, naverState);
+
+  } else {
+    /* 에러 또는 직접 접근 */
+    const errorParam = params.get('error') || hashParams.get('error');
+    if (errorParam) {
+      const desc = params.get('error_description') || hashParams.get('error_description') || '알 수 없는 오류';
+      showError(`오류 코드: ${errorParam}\n${decodeURIComponent(desc)}`);
+    } else {
+      setTimeout(() => { window.location.href = 'login.html'; }, 1500);
+    }
+  }
+
+  /* ── 구글 토큰으로 사용자 정보 가져오기 ── */
+  async function handleGoogleToken(token) {
+    try {
+      const res  = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+        headers: { Authorization: 'Bearer ' + token }
+      });
+      const user = await res.json();
+
+      // 로컬 세션 저장
+      sessionStorage.setItem('user', JSON.stringify({
+        provider: 'google',
+        name:  user.name  || '사용자',
+        email: user.email || '',
+        picture: user.picture || ''
+      }));
+
+      showSuccess({
+        provider: '구글',
+        name:  user.name,
+        email: user.email,
+        picture: user.picture
+      });
+    } catch (e) {
+      showError('구글 사용자 정보를 가져오는 데 실패했습니다.\n' + e.message);
+    }
+  }
+
+  /* ── 네이버 SDK 토큰으로 사용자 정보 가져오기 ── */
+  async function handleNaverToken(token) {
+    try {
+      /* 네이버 사용자 API 호출 — CORS 문제로 직접 호출 불가,
+         네이버 SDK의 getLoginStatus()로 대신 가져옴 */
+      const user = await getNaverUserFromSDK(token);
+      sessionStorage.setItem('user', JSON.stringify({
+        provider: 'naver',
+        name:     user.name    || '네이버 회원',
+        email:    user.email   || '',
+        picture:  user.profile_image || ''
+      }));
+      showSuccess({ provider: '네이버', name: user.name || '네이버 회원', email: user.email || '' });
+    } catch (e) {
+      /* SDK 없이 토큰만 받은 경우 — 기본 정보로 처리 */
+      sessionStorage.setItem('user', JSON.stringify({
+        provider: 'naver', name: '네이버 회원', email: '', picture: ''
+      }));
+      showSuccess({ provider: '네이버', name: '네이버 회원', email: '' });
+    }
+  }
+
+  /* ── 네이버 SDK 동적 로딩 ── */
+  function loadNaverSDK() {
+    return new Promise(resolve => {
+      if (typeof naver_id_login !== 'undefined') { resolve(true); return; }
+      const s = document.createElement('script');
+      s.src = 'https://static.nid.naver.com/js/naverLogin_implicit-1.0.3.js';
+      s.charset = 'utf-8';
+      s.onload  = () => resolve(true);
+      s.onerror = () => resolve(false);
+      document.head.appendChild(s);
+    });
+  }
+
+  /* ── 네이버 토큰/코드 공통 처리 ── */
+  async function handleNaverToken(token) { await processNaverLogin(); }
+  async function handleNaverCode(code, state) { await processNaverLogin(); }
+
+  async function processNaverLogin() {
+    const ok = await loadNaverSDK();
+    const cfg = window.KSA_CONFIG || {};
+
+    if (ok && typeof naver_id_login !== 'undefined') {
+      /* SDK로 사용자 정보 가져오기 */
+      const naverSDK = new naver_id_login(
+        cfg.NAVER_CLIENT_ID || '9CraMFKuloHkGoza8QdK',
+        BASE + 'callback.html'
+      );
+      /* SDK가 hash의 토큰을 읽어 사용자 정보 API 호출 */
+      naverSDK.get_naver_userprofile('naverProfileDone()');
+      window._naverSDK = naverSDK;  // 전역에 저장 (콜백에서 접근)
+
+    } else {
+      /* SDK 없음 — 기본 처리 */
+      saveNaverUser('네이버 회원', '', '');
+    }
+  }
+
+  /* SDK 콜백 — 전역 함수로 등록 (SDK가 문자열로 호출) */
+  window.naverProfileDone = function() {
+    const sdk = window._naverSDK;
+    if (!sdk) { saveNaverUser('네이버 회원', '', ''); return; }
+    const name    = sdk.getOauthData('name')          || '네이버 회원';
+    const email   = sdk.getOauthData('email')         || '';
+    const picture = sdk.getOauthData('profile_image') || '';
+    saveNaverUser(name, email, picture);
+  };
+
+  function saveNaverUser(name, email, picture) {
+    sessionStorage.setItem('user', JSON.stringify({ provider:'naver', name, email, picture }));
+    showSuccess({ provider:'네이버', name, email });
+  }
+
+  /* ── DB 저장 (localStorage) ── */
+  function saveMemberToDb(user) {
+    const members = JSON.parse(localStorage.getItem('ksa_members')||'[]');
+    const exists = members.find(m => m.email === user.email && user.email);
+    if (!exists) {
+      const d = new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'2-digit',day:'2-digit'}).replace(/\./g,'-').replace(/ /g,'').replace(/-$/,'');
+      members.unshift({ id:Date.now(), name:user.name, email:user.email, phone:'', type:user.provider==='google'?'구글':'네이버', date:d, status:'활성', picture:user.picture||'' });
+      localStorage.setItem('ksa_members', JSON.stringify(members));
+      /* 관리자 이메일 알림 */
+      sendNotify(user);
+    }
+  }
+
+  async function sendNotify(user) {
+    try {
+      await fetch('https://formsubmit.co/ajax/phjcom3@gmail.com', {
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body: JSON.stringify({
+          _subject: `[한국자아실현협회] 소셜 로그인: ${user.name}`,
+          name: user.name,
+          email: user.email || 'phjcom3@gmail.com',
+          message: `소셜 로그인 회원 감지!\n\n이름: ${user.name}\n이메일: ${user.email||'-'}\n플랫폼: ${user.provider}\n일시: ${new Date().toLocaleString('ko-KR')}\n\n카카오톡 초대: https://open.kakao.com/o/gjHVquqi`
+        })
+      });
+    } catch(e) { console.log('notify err',e); }
+  }
+
+  /* ── 성공 화면 표시 ── */
+  function showSuccess(user) {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('success').style.display = 'block';
+    document.getElementById('successIcon').style.display = 'block';
+
+    document.getElementById('successTitle').textContent = `${user.name}님, 환영합니다!`;
+    document.getElementById('successMsg').textContent   = `${user.provider} 계정으로 로그인되었습니다.`;
+
+    const ui = document.getElementById('userInfo');
+    ui.style.display = 'block';
+    ui.innerHTML = `
+      ${user.picture ? `<div style="text-align:center;margin-bottom:.8rem;"><img src="${user.picture}" style="width:52px;height:52px;border-radius:50%;border:2px solid #6c3eb6;" /></div>` : ''}
+      <div class="ui-row"><span class="ui-label">이름</span><span class="ui-val">${user.name || '-'}</span></div>
+      <div class="ui-row"><span class="ui-label">이메일</span><span class="ui-val">${user.email || '-'}</span></div>
+      <div class="ui-row"><span class="ui-label">계정</span><span class="ui-val">${user.provider} 간편 로그인</span></div>
+    `;
+
+    /* DB에 회원 저장 */
+    saveMemberToDb(user);
+
+    // 2초 후 자동으로 마이페이지 이동
+    setTimeout(() => { window.location.href = BASE + 'mypage.html'; }, 2500);
+  }
+
+  /* ── 에러 화면 표시 ── */
+  function showError(msg) {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('error-section').style.display = 'block';
+    const box = document.getElementById('errorBox');
+    box.style.display = 'block';
+    box.textContent = msg;
+
+    /* 진단 정보 표시 (개발자용) */
+    const diag = document.getElementById('diagBox');
+    if (diag) {
+      diag.style.display = 'block';
+      const callbackUrl = BASE + 'callback.html';
+      diag.innerHTML = `
+        <strong>🔧 OAuth 설정 진단</strong><br/><br/>
+        현재 Callback URL:<br/>
+        <code style="background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:.75rem;word-break:break-all;">${callbackUrl}</code><br/><br/>
+        <strong>네이버 개발자센터</strong>에 아래 URL 등록 필요:<br/>
+        <code style="background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:.75rem;word-break:break-all;">${callbackUrl}</code><br/><br/>
+        <strong>Google Cloud Console</strong>에 아래 URL 등록 필요:<br/>
+        <code style="background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:.75rem;word-break:break-all;">${callbackUrl}</code><br/><br/>
+        서비스 URL: <code style="font-size:.75rem;">${window.location.origin}</code>
+      `;
+    }
+  }
+</script>
+</body>
+</html>

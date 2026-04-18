@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>마이페이지 | 한국자아실현협회</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; color: #222; background: #f7f5ff; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    :root {
+      --purple-dark:  #3b1f6e;
+      --purple-main:  #6c3eb6;
+      --purple-mid:   #8b5cf6;
+      --purple-light: #ede9fe;
+      --gold:         #d4a43a;
+      --gray-bg:      #f7f5ff;
+      --text-muted:   #6b7280;
+      --green:        #10b981;
+      --red:          #ef4444;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar { background: var(--purple-dark); color: rgba(255,255,255,.75); font-size: .78rem; padding: .42rem 0; }
+    .topbar .inner { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; }
+    .topbar .left { display: flex; gap: 1.5rem; }
+    .topbar .right { display: flex; gap: 1rem; }
+    .topbar a { color: rgba(255,255,255,.75); transition: color .2s; }
+    .topbar a:hover { color: #fff; }
+    .topbar .phone { color: var(--gold); font-weight: 700; }
+
+    /* ── HEADER ── */
+    header { position: sticky; top: 0; z-index: 1000; background: #fff; box-shadow: 0 2px 14px rgba(108,62,182,.13); }
+    .header-inner { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 1rem; }
+    .logo { display: flex; align-items: center; gap: .85rem; flex-shrink: 0; }
+    .logo-icon { width: 48px; height: 48px; background: var(--purple-main); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.25rem; font-weight: 900; }
+    .logo-text .main { font-size: 1.08rem; font-weight: 900; color: var(--purple-dark); }
+    .logo-text .sub  { font-size: .67rem; color: var(--text-muted); letter-spacing: .04em; }
+    .gnb { display: flex; perspective: 1000px; }
+    .gnb a {
+      padding: .55rem 1.1rem; font-size: .88rem; font-weight: 700; color: #333;
+      border-radius: 8px; white-space: nowrap; position: relative;
+      transition: background .2s, color .2s, transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s;
+      transform-style: preserve-3d;
+    }
+    .gnb a::after { content: ''; position: absolute; bottom: 2px; left: 50%; width: 0; height: 2px; background: linear-gradient(90deg, var(--purple-main), #8b5cf6); border-radius: 99px; transition: width .25s ease, left .25s ease; }
+    .gnb a:hover, .gnb a.on {
+      background: var(--purple-light); color: var(--purple-main);
+      transform: translateY(-4px) rotateX(12deg);
+      box-shadow: 0 10px 28px rgba(108,62,182,.22), 0 2px 6px rgba(108,62,182,.1);
+    }
+    .gnb a:hover::after, .gnb a.on::after { width: 60%; left: 20%; }
+    .header-actions { display: flex; gap: .7rem; align-items: center; flex-shrink: 0; }
+    .btn-logout { border: 1.5px solid #e0e0e0; color: #666; padding: .48rem 1.1rem; border-radius: 99px; font-size: .83rem; font-weight: 700; transition: all .25s, transform .25s cubic-bezier(.34,1.4,.64,1); cursor: pointer; background: #fff; font-family: inherit; }
+    .btn-logout:hover { border-color: var(--red); color: var(--red); transform: translateY(-2px) scale(1.03); box-shadow: 0 5px 14px rgba(239,68,68,.2); }
+    .btn-logout:active { transform: translateY(1px) scale(.98); }
+    .btn-apply { background: linear-gradient(135deg, var(--purple-main), var(--purple-dark)); color: #fff; padding: .48rem 1.3rem; border-radius: 99px; font-size: .83rem; font-weight: 800; transition: transform .25s cubic-bezier(.34,1.4,.64,1), box-shadow .25s; box-shadow: 0 4px 16px rgba(108,62,182,.3); }
+    .btn-apply:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 10px 28px rgba(108,62,182,.4); }
+    .btn-apply:active { transform: translateY(1px) scale(.98); }
+
+    /* ── HAMBURGER (mobile) ── */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: .4rem;
+    }
+    .hamburger span { display: block; width: 24px; height: 2.5px; background: var(--purple-dark); border-radius: 2px; }
+
+    /* ── MOBILE NAV ── */
+    .mobile-nav {
+      display: none; position: fixed; inset: 0; background: rgba(30,10,60,.96);
+      z-index: 2000; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { color: #fff; font-size: 1.2rem; font-weight: 700; }
+    .mobile-nav a:hover { color: var(--gold); }
+    .mobile-close {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      background: none; border: none; color: #fff; font-size: 2rem; cursor: pointer;
+    }
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb { background: #fff; padding: .9rem 0; border-bottom: 1px solid #e8e3f5; }
+    .breadcrumb .inner { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; font-size: .8rem; color: var(--text-muted); display: flex; align-items: center; gap: .5rem; }
+    .breadcrumb a { color: var(--text-muted); }
+    .breadcrumb a:hover { color: var(--purple-main); }
+    .breadcrumb .sep { color: #ccc; }
+    .breadcrumb .cur { color: var(--purple-main); font-weight: 700; }
+
+    /* ── LAYOUT ── */
+    .content-wrap { max-width: 1200px; margin: 2.5rem auto; padding: 0 1.5rem; display: grid; grid-template-columns: 260px 1fr; gap: 2rem; align-items: start; }
+
+    /* ── PROFILE CARD ── */
+    .profile-card {
+      background: #fff; border-radius: 20px; overflow: hidden;
+      box-shadow: 0 4px 18px rgba(108,62,182,.1); margin-bottom: 1.2rem;
+    }
+    .profile-head {
+      background: linear-gradient(135deg, var(--purple-main), var(--purple-dark));
+      padding: 2rem 1.5rem 1.5rem; text-align: center;
+    }
+    .avatar-wrap { position: relative; display: inline-block; margin-bottom: 1rem; }
+    .avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: rgba(255,255,255,.25); border: 3px solid rgba(255,255,255,.5);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem; color: #fff; overflow: hidden;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .avatar-edit {
+      position: absolute; bottom: 0; right: 0;
+      width: 26px; height: 26px; background: var(--gold); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .75rem; cursor: pointer; border: 2px solid #fff;
+    }
+    .profile-head .name { font-size: 1.1rem; font-weight: 900; color: #fff; margin-bottom: .25rem; }
+    .profile-head .email { font-size: .78rem; color: rgba(255,255,255,.7); margin-bottom: .7rem; }
+    .provider-badge { display: inline-flex; align-items: center; gap: .35rem; background: rgba(255,255,255,.15); color: #fff; font-size: .72rem; font-weight: 700; padding: .22rem .7rem; border-radius: 99px; }
+    .profile-body { padding: 1.2rem 1.5rem; }
+    .profile-stat { display: flex; justify-content: space-around; }
+    .p-stat { text-align: center; }
+    .p-stat .num { font-size: 1.4rem; font-weight: 900; color: var(--purple-main); }
+    .p-stat .lbl { font-size: .73rem; color: var(--text-muted); margin-top: .2rem; }
+
+    /* ── SIDEBAR MENU ── */
+    .sidebar-nav { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 18px rgba(108,62,182,.08); }
+    .sidebar-nav h3 { background: var(--purple-main); color: #fff; font-size: .88rem; font-weight: 800; padding: .85rem 1.2rem; }
+    .sidebar-nav li a {
+      display: flex; align-items: center; gap: .75rem;
+      padding: .82rem 1.2rem; font-size: .87rem; color: #444;
+      border-bottom: 1px solid #f0ebff; transition: background .18s, color .18s;
+    }
+    .sidebar-nav li:last-child a { border-bottom: none; }
+    .sidebar-nav li a:hover, .sidebar-nav li a.active {
+      background: var(--purple-light); color: var(--purple-main); font-weight: 700;
+    }
+    .sidebar-nav li a .ico { font-size: 1.1rem; width: 22px; text-align: center; }
+    .sidebar-nav li a .badge-cnt { margin-left: auto; background: var(--purple-main); color: #fff; font-size: .65rem; font-weight: 700; padding: .1rem .42rem; border-radius: 99px; }
+
+    /* ── MAIN PANELS ── */
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .panel-title { font-size: 1.15rem; font-weight: 900; color: var(--purple-dark); margin-bottom: 1.5rem; padding-bottom: .8rem; border-bottom: 2.5px solid var(--purple-main); display: flex; align-items: center; gap: .5rem; }
+
+    /* ── 대시보드 ── */
+    .dash-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; margin-bottom: 1.5rem; }
+    .dash-card { background: #fff; border-radius: 14px; padding: 1.3rem; box-shadow: 0 3px 12px rgba(108,62,182,.08); text-align: center; }
+    .dash-card .d-icon { font-size: 2rem; margin-bottom: .5rem; }
+    .dash-card .d-num { font-size: 1.7rem; font-weight: 900; color: var(--purple-main); }
+    .dash-card .d-lbl { font-size: .75rem; color: var(--text-muted); margin-top: .2rem; }
+
+    .recent-box { background: #fff; border-radius: 14px; padding: 1.5rem; box-shadow: 0 3px 12px rgba(108,62,182,.08); margin-bottom: 1.2rem; }
+    .recent-box h4 { font-size: .92rem; font-weight: 800; color: var(--purple-dark); margin-bottom: 1rem; display: flex; align-items: center; gap: .4rem; }
+    .recent-item { display: flex; align-items: center; gap: .85rem; padding: .7rem 0; border-bottom: 1px solid #f0ebff; }
+    .recent-item:last-child { border-bottom: none; }
+    .recent-icon { width: 42px; height: 42px; border-radius: 10px; background: var(--purple-light); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+    .recent-info { flex: 1; }
+    .recent-info .r-title { font-size: .88rem; font-weight: 700; color: #333; }
+    .recent-info .r-sub   { font-size: .75rem; color: var(--text-muted); margin-top: .1rem; }
+    .recent-status { font-size: .75rem; font-weight: 700; padding: .22rem .65rem; border-radius: 99px; }
+    .status-ing  { background: #dbeafe; color: #2563eb; }
+    .status-done { background: #d1fae5; color: #065f46; }
+    .status-wait { background: #fef9c3; color: #92400e; }
+
+    /* ── 수강 중인 과정 ── */
+    .course-list { display: flex; flex-direction: column; gap: 1.1rem; }
+    .my-course-card { background: #fff; border-radius: 14px; padding: 1.4rem; box-shadow: 0 3px 12px rgba(108,62,182,.08); display: flex; gap: 1.2rem; align-items: center; }
+    .mc-icon { width: 60px; height: 60px; border-radius: 14px; background: var(--purple-light); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; flex-shrink: 0; }
+    .mc-info { flex: 1; }
+    .mc-info h3 { font-size: .97rem; font-weight: 800; color: var(--purple-dark); margin-bottom: .3rem; }
+    .mc-info .mc-meta { font-size: .78rem; color: var(--text-muted); margin-bottom: .6rem; display: flex; gap: 1rem; }
+    .progress-bar { background: #e8e3f5; border-radius: 99px; height: 7px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 99px; background: var(--purple-main); transition: width 1s ease; }
+    .mc-pct { font-size: .75rem; color: var(--purple-main); font-weight: 700; margin-top: .3rem; }
+    .mc-actions { display: flex; flex-direction: column; gap: .5rem; flex-shrink: 0; }
+    .mc-btn { padding: .5rem 1rem; border-radius: 99px; font-size: .78rem; font-weight: 800; text-align: center; transition: all .2s; }
+    .mc-btn.primary { background: var(--purple-main); color: #fff; }
+    .mc-btn.primary:hover { background: var(--purple-dark); }
+    .mc-btn.outline { border: 1.5px solid var(--purple-main); color: var(--purple-main); }
+    .mc-btn.outline:hover { background: var(--purple-light); }
+
+    /* ── 수료증 ── */
+    .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+    .cert-card { background: #fff; border-radius: 14px; padding: 1.5rem; box-shadow: 0 3px 12px rgba(108,62,182,.08); text-align: center; border: 2px solid #e8e3f5; }
+    .cert-seal { font-size: 3rem; margin-bottom: .6rem; }
+    .cert-card h4 { font-size: .95rem; font-weight: 800; color: var(--purple-dark); margin-bottom: .3rem; }
+    .cert-card .cert-date { font-size: .78rem; color: var(--text-muted); margin-bottom: 1rem; }
+    .cert-btn { display: inline-block; background: var(--purple-light); color: var(--purple-main); padding: .5rem 1.2rem; border-radius: 99px; font-size: .8rem; font-weight: 800; cursor: pointer; transition: all .2s; }
+    .cert-btn:hover { background: var(--purple-main); color: #fff; }
+
+    /* ── 상담 예약 ── */
+    .consult-form { background: #fff; border-radius: 14px; padding: 1.8rem; box-shadow: 0 3px 12px rgba(108,62,182,.08); }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label { display: block; font-size: .83rem; font-weight: 700; color: #444; margin-bottom: .4rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: .75rem 1rem; border-radius: 10px;
+      border: 1.5px solid #e8e3f5; font-size: .88rem; font-family: inherit;
+      outline: none; transition: border-color .2s, box-shadow .2s; background: #faf9ff;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--purple-main); box-shadow: 0 0 0 3px rgba(108,62,182,.1); background: #fff;
+    }
+    .form-group textarea { height: 100px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .submit-btn { width: 100%; background: var(--purple-main); color: #fff; border: none; padding: .9rem; border-radius: 12px; font-size: .97rem; font-weight: 800; cursor: pointer; font-family: inherit; transition: background .2s; }
+    .submit-btn:hover { background: var(--purple-dark); }
+
+    /* ── 내 정보 수정 ── */
+    .info-form { background: #fff; border-radius: 14px; padding: 1.8rem; box-shadow: 0 3px 12px rgba(108,62,182,.08); }
+    .social-connected { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .social-chip { display: flex; align-items: center; gap: .5rem; padding: .5rem 1.1rem; border-radius: 99px; font-size: .83rem; font-weight: 700; }
+    .social-chip.naver  { background: #e8fdf0; color: #03C75A; border: 1.5px solid #03C75A44; }
+    .social-chip.google { background: #f0f4ff; color: #4285F4; border: 1.5px solid #4285F444; }
+    .social-chip.disconnected { background: #f5f5f5; color: #aaa; border: 1.5px solid #e0e0e0; }
+    .section-sub { font-size: .82rem; font-weight: 700; color: var(--text-muted); margin-bottom: .8rem; margin-top: 1.4rem; padding-bottom: .4rem; border-bottom: 1px solid #f0ebff; }
+
+    /* 알림 설정 */
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: .85rem 0; border-bottom: 1px solid #f0ebff; }
+    .toggle-row:last-child { border-bottom: none; }
+    .toggle-info .t-title { font-size: .88rem; font-weight: 700; color: #333; }
+    .toggle-info .t-desc  { font-size: .75rem; color: var(--text-muted); margin-top: .1rem; }
+    .toggle { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider { position: absolute; inset: 0; background: #ddd; border-radius: 99px; cursor: pointer; transition: background .25s; }
+    .toggle-slider::before { content: ''; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: transform .25s; }
+    .toggle input:checked + .toggle-slider { background: var(--purple-main); }
+    .toggle input:checked + .toggle-slider::before { transform: translateX(20px); }
+
+    /* ── FLOAT CALL ── */
+    .float-call { position: fixed; bottom: 2rem; right: 2rem; z-index: 9999; background: var(--gold); color: #fff; border-radius: 99px; padding: .85rem 1.6rem; font-size: .88rem; font-weight: 800; box-shadow: 0 6px 24px rgba(212,164,58,.5); display: flex; align-items: center; gap: .5rem; animation: pulse 2.8s infinite; }
+    .float-call:hover { background: #b8892e; color: #fff; }
+    @keyframes pulse { 0%,100% { box-shadow: 0 6px 24px rgba(212,164,58,.5); } 50% { box-shadow: 0 8px 34px rgba(212,164,58,.75); } }
+
+    /* ── FOOTER ── */
+    footer { background: #1a0a33; color: rgba(255,255,255,.55); padding: 2.5rem 0 1.5rem; margin-top: 4rem; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1.5rem; }
+    .f-brand .logo-text .main { color: #fff; font-size: .95rem; font-weight: 900; }
+    .f-brand .logo-text .sub  { color: rgba(255,255,255,.4); font-size: .65rem; }
+    .f-brand p { font-size: .78rem; line-height: 1.85; margin-top: .8rem; color: rgba(255,255,255,.45); }
+    .footer-bottom { max-width: 1200px; margin: 1.5rem auto 0; padding: 1rem 1.5rem 0; border-top: 1px solid rgba(255,255,255,.1); font-size: .74rem; color: rgba(255,255,255,.3); display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .content-wrap { grid-template-columns: 1fr; }
+      .gnb { display: none; }
+      .hamburger { display: flex; }
+      .dash-grid { grid-template-columns: repeat(2, 1fr); }
+      .cert-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 540px) {
+      .dash-grid { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .my-course-card { flex-direction: column; align-items: flex-start; }
+      .mc-actions { flex-direction: row; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="closeMobileNav()">✕</button>
+  <a href="index.html">홈</a>
+  <a href="course.html">교육과정</a>
+  <a href="greeting.html">협회소개</a>
+  <a href="notice.html">공지사항</a>
+  <a href="index.html#contact">오시는 길</a>
+  <a href="mypage.html" style="color:var(--gold);">마이페이지</a>
+</nav>
+
+<!-- FLOAT CALL -->
+<a href="tel:0559021356" class="float-call">📞 전화 상담</a>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="inner">
+    <div class="left">
+      <span>대표: 박형종</span>
+      <a href="tel:0559021356" class="phone">☎ 055-902-1356</a>
+      <a href="tel:01045549110" class="phone">📱 010-4554-9110</a>
+    </div>
+    <div class="right">
+      <span id="topUserName" style="color:var(--gold);font-weight:700;"></span>
+      <a href="index.html#contact">오시는 길</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">자</div>
+      <div class="logo-text">
+        <div class="main">한국자아실현협회</div>
+        <div class="sub">Korea Self-Actualization Association</div>
+      </div>
+    </a>
+    <div class="gnb">
+      <a href="index.html">홈</a>
+      <a href="greeting.html">협회소개</a>
+      <a href="course.html">교육과정</a>
+      <a href="notice.html">공지사항</a>
+      <a href="index.html#contact">오시는 길</a>
+      <a href="mypage.html" class="on">마이페이지</a>
+    </div>
+    <div class="header-actions">
+      <button class="btn-logout" onclick="logout()">로그아웃</button>
+      <a href="tel:0559021356" class="btn-apply">📞 수강 문의</a>
+    </div>
+    <button class="hamburger" onclick="openMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="inner">
+    <a href="index.html">홈</a>
+    <span class="sep">›</span>
+    <span class="cur">마이페이지</span>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content-wrap">
+
+  <!-- ── SIDEBAR ── -->
+  <aside>
+    <!-- 프로필 카드 -->
+    <div class="profile-card">
+      <div class="profile-head">
+        <div class="avatar-wrap">
+          <div class="avatar" id="avatarEl">
+            <img id="avatarImg" src="" alt="" style="display:none;" />
+            <span id="avatarEmoji">👤</span>
+          </div>
+          <div class="avatar-edit" title="사진 변경">✏️</div>
+        </div>
+        <div class="name" id="userName">회원님</div>
+        <div class="email" id="userEmail"></div>
+        <div class="provider-badge" id="providerBadge">
+          <span id="providerIcon">🔑</span>
+          <span id="providerText">이메일 로그인</span>
+        </div>
+      </div>
+      <div class="profile-body">
+        <div class="profile-stat">
+          <div class="p-stat"><div class="num">2</div><div class="lbl">수강중</div></div>
+          <div class="p-stat"><div class="num">3</div><div class="lbl">수료</div></div>
+          <div class="p-stat"><div class="num">2</div><div class="lbl">수료증</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 사이드 메뉴 -->
+    <nav class="sidebar-nav">
+      <h3>📋 메뉴</h3>
+      <ul>
+        <li><a href="#" class="active" onclick="showPanel('dash',this)"><span class="ico">🏠</span> 대시보드</a></li>
+        <li><a href="#" onclick="showPanel('courses',this)"><span class="ico">📚</span> 수강 중인 과정 <span class="badge-cnt">2</span></a></li>
+        <li><a href="#" onclick="showPanel('certs',this)"><span class="ico">🏅</span> 수료증 <span class="badge-cnt">2</span></a></li>
+        <li><a href="#" onclick="showPanel('consult',this)"><span class="ico">💬</span> 상담 예약</a></li>
+        <li><a href="#" onclick="showPanel('info',this)"><span class="ico">⚙️</span> 내 정보 수정</a></li>
+        <li><a href="#" onclick="showPanel('notify',this)"><span class="ico">🔔</span> 알림 설정</a></li>
+        <li><a href="course.html"><span class="ico">➕</span> 새 과정 신청</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main>
+
+    <!-- 1. 대시보드 -->
+    <div class="panel active" id="panel-dash">
+      <div class="panel-title">🏠 대시보드</div>
+      <div class="dash-grid">
+        <div class="dash-card"><div class="d-icon">📚</div><div class="d-num">2</div><div class="d-lbl">수강 중인 과정</div></div>
+        <div class="dash-card"><div class="d-icon">✅</div><div class="d-num">3</div><div class="d-lbl">완료된 과정</div></div>
+        <div class="dash-card"><div class="d-icon">🏅</div><div class="d-num">2</div><div class="d-lbl">취득 수료증</div></div>
+      </div>
+
+      <div class="recent-box">
+        <h4>📌 최근 수강 현황</h4>
+        <div class="recent-item">
+          <div class="recent-icon">🧹</div>
+          <div class="recent-info">
+            <div class="r-title">청소·방역과정</div>
+            <div class="r-sub">진행률 65% · 5주차 수강 중</div>
+          </div>
+          <span class="recent-status status-ing">수강중</span>
+        </div>
+        <div class="recent-item">
+          <div class="recent-icon">📝</div>
+          <div class="recent-info">
+            <div class="r-title">AI자동화블로그</div>
+            <div class="r-sub">진행률 30% · 2주차 수강 중</div>
+          </div>
+          <span class="recent-status status-ing">수강중</span>
+        </div>
+        <div class="recent-item">
+          <div class="recent-icon">🤝</div>
+          <div class="recent-info">
+            <div class="r-title">사회복지과정</div>
+            <div class="r-sub">2026.01.15 완료 · 수료증 발급됨</div>
+          </div>
+          <span class="recent-status status-done">수료</span>
+        </div>
+      </div>
+
+      <div class="recent-box">
+        <h4>📢 새 공지사항</h4>
+        <div class="recent-item">
+          <div class="recent-icon" style="font-size:1rem;">📌</div>
+          <div class="recent-info">
+            <div class="r-title">2026년 상반기 전체 수강 신청 안내</div>
+            <div class="r-sub">2026.04.10</div>
+          </div>
+          <a href="notice.html" style="font-size:.75rem;color:var(--purple-main);font-weight:700;">보기</a>
+        </div>
+        <div class="recent-item">
+          <div class="recent-icon" style="font-size:1rem;">🆕</div>
+          <div class="recent-info">
+            <div class="r-title">AI 자동화 신규 과정 오픈 안내</div>
+            <div class="r-sub">2026.04.08</div>
+          </div>
+          <a href="notice.html" style="font-size:.75rem;color:var(--purple-main);font-weight:700;">보기</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 수강 중인 과정 -->
+    <div class="panel" id="panel-courses">
+      <div class="panel-title">📚 수강 신청 내역</div>
+      <div class="course-list" id="myCourseList">
+        <div style="text-align:center;padding:2rem;color:var(--text-muted);">불러오는 중...</div>
+      </div>
+      <div style="margin-top:1.5rem;text-align:center;">
+        <a href="course.html" style="display:inline-block;background:var(--purple-light);color:var(--purple-main);padding:.75rem 2rem;border-radius:99px;font-weight:800;font-size:.9rem;transition:background .2s,transform .25s cubic-bezier(.34,1.4,.64,1);" onmouseover="this.style.background='var(--purple-main)';this.style.color='#fff';this.style.transform='translateY(-3px)'" onmouseout="this.style.background='var(--purple-light)';this.style.color='var(--purple-main)';this.style.transform=''">+ 새 과정 신청하기</a>
+      </div>
+    </div>
+
+    <!-- 3. 수료증 -->
+    <div class="panel" id="panel-certs">
+      <div class="panel-title">🏅 수료증</div>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <div class="cert-seal">🏅</div>
+          <h4>사회복지과정</h4>
+          <div class="cert-date">수료일: 2026년 1월 15일</div>
+          <span class="cert-btn" onclick="printCert('사회복지과정')">📄 수료증 출력</span>
+        </div>
+        <div class="cert-card">
+          <div class="cert-seal">🏅</div>
+          <h4>심리상담사과정</h4>
+          <div class="cert-date">수료일: 2025년 10월 20일</div>
+          <span class="cert-btn" onclick="printCert('심리상담사과정')">📄 수료증 출력</span>
+        </div>
+      </div>
+      <div style="margin-top:1.5rem;background:#fff;border-radius:14px;padding:1.2rem;text-align:center;color:var(--text-muted);font-size:.88rem;box-shadow:0 3px 12px rgba(108,62,182,.08);">
+        수료 완료 후 수료증이 자동으로 발급됩니다.<br/>문의: <a href="tel:0559021356" style="color:var(--purple-main);font-weight:700;">055-902-1356</a>
+      </div>
+    </div>
+
+    <!-- 4. 상담 예약 -->
+    <div class="panel" id="panel-consult">
+      <div class="panel-title">💬 1:1 상담 예약</div>
+      <div class="consult-form">
+        <p style="font-size:.88rem;color:var(--text-muted);margin-bottom:1.5rem;line-height:1.7;">
+          대표 박형종이 직접 상담해 드립니다. 원하시는 날짜와 시간을 선택해 주세요.
+        </p>
+        <form onsubmit="submitConsult(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>이름</label>
+              <input type="text" id="c-name" placeholder="이름" required />
+            </div>
+            <div class="form-group">
+              <label>연락처</label>
+              <input type="tel" id="c-phone" placeholder="010-0000-0000" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>희망 날짜</label>
+              <input type="date" id="c-date" required />
+            </div>
+            <div class="form-group">
+              <label>희망 시간</label>
+              <select id="c-time">
+                <option>09:00</option><option>10:00</option><option>11:00</option>
+                <option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>상담 분야</label>
+            <select id="c-topic">
+              <option>과정 선택 상담</option>
+              <option>수강료·할인 문의</option>
+              <option>자격증 취득 상담</option>
+              <option>취업·창업 연계 상담</option>
+              <option>AI 자동화 수익화 상담</option>
+              <option>기타 문의</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>상담 내용</label>
+            <textarea id="c-msg" placeholder="궁금한 점을 자유롭게 적어주세요."></textarea>
+          </div>
+          <button type="submit" class="submit-btn">📅 상담 예약 신청</button>
+        </form>
+        <div style="margin-top:1.2rem;text-align:center;font-size:.82rem;color:var(--text-muted);">
+          즉시 상담이 필요하시면 전화주세요 →
+          <a href="tel:0559021356" style="color:var(--purple-main);font-weight:800;">055-902-1356</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. 내 정보 수정 -->
+    <div class="panel" id="panel-info">
+      <div class="panel-title">⚙️ 내 정보 수정</div>
+      <div class="info-form">
+        <div class="section-sub">소셜 연동 상태</div>
+        <div class="social-connected">
+          <div class="social-chip naver" id="naverChip">✅ 네이버 연동됨</div>
+          <div class="social-chip google disconnected" id="googleChip">+ 구글 연동하기</div>
+        </div>
+
+        <div class="section-sub">기본 정보</div>
+        <form onsubmit="saveInfo(event)">
+          <div class="form-group">
+            <label>이름</label>
+            <input type="text" id="i-name" placeholder="이름" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>휴대폰 번호</label>
+              <input type="tel" id="i-phone" placeholder="010-0000-0000" />
+            </div>
+            <div class="form-group">
+              <label>생년월일</label>
+              <input type="date" id="i-birth" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>이메일</label>
+            <input type="email" id="i-email" placeholder="이메일" />
+          </div>
+
+          <div class="section-sub">비밀번호 변경 (소셜 로그인 시 불필요)</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>새 비밀번호</label>
+              <input type="password" placeholder="새 비밀번호" />
+            </div>
+            <div class="form-group">
+              <label>비밀번호 확인</label>
+              <input type="password" placeholder="비밀번호 확인" />
+            </div>
+          </div>
+          <button type="submit" class="submit-btn">💾 정보 저장</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 6. 알림 설정 -->
+    <div class="panel" id="panel-notify">
+      <div class="panel-title">🔔 알림 설정</div>
+      <div class="info-form">
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <div class="t-title">공지사항 알림</div>
+            <div class="t-desc">새 공지사항 등록 시 알림</div>
+          </div>
+          <label class="toggle"><input type="checkbox" checked /><span class="toggle-slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <div class="t-title">수강 일정 알림</div>
+            <div class="t-desc">강의 시작 1시간 전 알림</div>
+          </div>
+          <label class="toggle"><input type="checkbox" checked /><span class="toggle-slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <div class="t-title">이벤트·할인 알림</div>
+            <div class="t-desc">이벤트 및 특별 할인 안내</div>
+          </div>
+          <label class="toggle"><input type="checkbox" /><span class="toggle-slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <div class="t-title">상담 예약 확인 알림</div>
+            <div class="t-desc">상담 예약 완료 및 변경 알림</div>
+          </div>
+          <label class="toggle"><input type="checkbox" checked /><span class="toggle-slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <div class="t-title">문자(SMS) 알림</div>
+            <div class="t-desc">중요 알림을 문자로 수신</div>
+          </div>
+          <label class="toggle"><input type="checkbox" /><span class="toggle-slider"></span></label>
+        </div>
+        <div style="margin-top:1.5rem;">
+          <button class="submit-btn" onclick="alert('알림 설정이 저장되었습니다.')">💾 설정 저장</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="f-brand">
+      <div class="logo">
+        <div class="logo-icon" style="width:38px;height:38px;font-size:1rem;background:var(--purple-mid);">자</div>
+        <div class="logo-text">
+          <div class="main">한국자아실현협회</div>
+          <div class="sub">Korea Self-Actualization Association</div>
+        </div>
+      </div>
+      <p>경남 김해시 선지로85 센텀큐시티아파트상가 101호<br/>대표: 박형종 | TEL: 055-902-1356 | HP: 010-4554-9110</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 한국자아실현협회. All rights reserved.</span>
+    <span><a href="privacy.html" style="color:rgba(255,255,255,.65);margin-right:.5rem;">개인정보처리방침</a>|<a href="terms.html" style="color:rgba(255,255,255,.65);margin-left:.5rem;">이용약관</a></span>
+  </div>
+</footer>
+
+<script>
+  /* ── MOBILE NAV ── */
+  function openMobileNav()  { document.getElementById('mobileNav').classList.add('open'); }
+  function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+
+  /* ── 로그인 사용자 정보 불러오기 ── */
+  const user = JSON.parse(sessionStorage.getItem('user') || '{}');
+  if (user.name) {
+    document.getElementById('userName').textContent  = user.name + '님';
+    document.getElementById('userEmail').textContent = user.email || '';
+    document.getElementById('topUserName').textContent = '👋 ' + user.name + '님';
+
+    /* 대시보드 수강 통계 실시간 업데이트 */
+    const allEnrolls = JSON.parse(localStorage.getItem('ksa_enrollments') || '[]');
+    const myEnrolls = allEnrolls.filter(e =>
+      (user.name && e.name === user.name) || (user.email && e.email === user.email)
+    );
+    const dashCards = document.querySelectorAll('.dash-card');
+    if (dashCards[0]) dashCards[0].querySelector('.d-num').textContent = myEnrolls.filter(e => e.status !== '취소' && e.status !== '완료').length;
+    if (dashCards[2]) dashCards[2].querySelector('.d-num').textContent = myEnrolls.filter(e => e.status === '완료').length;
+    /* 수강 내역 미리 로드 */
+    setTimeout(renderMyCourses, 100);
+    document.getElementById('i-name').value  = user.name  || '';
+    document.getElementById('i-email').value = user.email || '';
+
+    if (user.picture) {
+      const img = document.getElementById('avatarImg');
+      img.src = user.picture;
+      img.style.display = 'block';
+      document.getElementById('avatarEmoji').style.display = 'none';
+    }
+    if (user.provider === 'naver') {
+      document.getElementById('providerIcon').textContent = 'N';
+      document.getElementById('providerText').textContent = '네이버 로그인';
+      document.getElementById('naverChip').className  = 'social-chip naver';
+      document.getElementById('naverChip').textContent = '✅ 네이버 연동됨';
+      document.getElementById('googleChip').className = 'social-chip google disconnected';
+    } else if (user.provider === 'google') {
+      document.getElementById('providerIcon').textContent = 'G';
+      document.getElementById('providerText').textContent = '구글 로그인';
+      document.getElementById('googleChip').className  = 'social-chip google';
+      document.getElementById('googleChip').textContent = '✅ 구글 연동됨';
+      document.getElementById('naverChip').className  = 'social-chip naver disconnected';
+    }
+  } else {
+    /* 비로그인이면 로그인 페이지로 */
+    window.location.href = 'login.html';
+    document.getElementById('userName').textContent = '게스트님';
+    document.getElementById('topUserName').textContent = '';
+  }
+
+  /* ── 수강 신청 내역 렌더링 ── */
+  function renderMyCourses() {
+    const userRaw = sessionStorage.getItem('user');
+    const user = userRaw ? JSON.parse(userRaw) : null;
+    const all = JSON.parse(localStorage.getItem('ksa_enrollments') || '[]');
+    // 현재 로그인 유저의 신청 내역 (이름 또는 이메일 매칭)
+    const mine = user
+      ? all.filter(e => (user.name && e.name === user.name) || (user.email && e.email === user.email))
+      : all.slice(0, 5); // 비로그인이면 최근 5개 표시
+
+    const icons = {'청소':'🧹','방역':'🧹','실버':'👴','요양':'👴','심리':'🧠','NLP':'🧠','미술':'🎨','IT':'💻','컴퓨터':'💻','ITQ':'💻','파이썬':'🐍','AI':'🤖','블로그':'📝','유튜브':'▶️','인스타':'📸','쇼츠':'🎬','네이버':'🟢','티스토리':'🟠','사회복지':'🤝','뷰티':'💄','취업':'💼'};
+    function getIcon(course) {
+      for(const [k,v] of Object.entries(icons)) {
+        if(course && course.includes(k)) return v;
+      }
+      return '📚';
+    }
+    const statusColor = {'접수완료':'#d4a43a','확인중':'#3b82f6','승인':'#10b981','취소':'#ef4444'};
+
+    const el = document.getElementById('myCourseList');
+    if (!el) return;
+    if (mine.length === 0) {
+      el.innerHTML = `<div style="text-align:center;padding:3rem;color:var(--text-muted);">
+        <div style="font-size:3rem;margin-bottom:1rem;">📭</div>
+        <div style="font-weight:700;margin-bottom:.5rem;">수강 신청 내역이 없습니다</div>
+        <div style="font-size:.85rem;">아래 버튼을 눌러 원하는 과정을 신청하세요!</div>
+      </div>`;
+      return;
+    }
+    el.innerHTML = mine.map(e => `
+      <div class="my-course-card" style="border:1.5px solid #e8e0ff;border-radius:16px;padding:1.2rem 1.4rem;margin-bottom:1rem;display:flex;gap:1rem;align-items:center;background:#fff;transition:transform .25s cubic-bezier(.34,1.4,.64,1),box-shadow .25s;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 22px rgba(108,62,182,.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#ede9fe,#c4b5fd);display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0;">${getIcon(e.course)}</div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-weight:900;color:var(--purple-dark);font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${e.course||'과정명 없음'}</div>
+          <div style="font-size:.78rem;color:var(--text-muted);margin-top:.25rem;">신청일: ${e.date||'-'} &nbsp;|&nbsp; 수강료: ${e.price?parseInt(e.price).toLocaleString()+'원':'-'}</div>
+          ${e.msg ? `<div style="font-size:.78rem;color:#888;margin-top:.2rem;">📝 ${e.msg}</div>` : ''}
+        </div>
+        <div>
+          <span style="display:inline-block;background:${statusColor[e.status]||'#6b7280'}1a;color:${statusColor[e.status]||'#6b7280'};font-size:.75rem;font-weight:800;padding:.25rem .75rem;border-radius:99px;border:1px solid ${statusColor[e.status]||'#6b7280'}44;">${e.status||'접수완료'}</span>
+        </div>
+      </div>`).join('');
+  }
+
+  /* ── 패널 전환 ── */
+  function showPanel(id, el) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    if (id === 'courses') renderMyCourses();
+    if (el) el.classList.add('active');
+    return false;
+  }
+
+  /* ── 로그아웃 ── */
+  function logout() {
+    if (!confirm('로그아웃 하시겠습니까?')) return;
+    sessionStorage.removeItem('user');
+    window.location.href = 'login.html';
+  }
+
+  /* ── 수료증 출력 ── */
+  function printCert(courseName) {
+    const w = window.open('', '_blank', 'width=600,height=800');
+    const name = document.getElementById('userName').textContent;
+    w.document.write(`
+      <!DOCTYPE html><html><head><meta charset="UTF-8">
+      <title>수료증 - ${courseName}</title>
+      <style>
+        body { font-family: 'Malgun Gothic', sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #f7f5ff; }
+        .cert { background: #fff; border: 6px double #6c3eb6; border-radius: 16px; padding: 4rem 3rem; max-width: 500px; width: 90%; text-align: center; }
+        .seal { font-size: 4rem; margin-bottom: 1.5rem; }
+        h1 { font-size: 2rem; color: #3b1f6e; margin-bottom: 1rem; }
+        .name-box { font-size: 1.5rem; font-weight: 900; color: #3b1f6e; border-bottom: 2px solid #6c3eb6; padding-bottom: .5rem; margin: 1.5rem 0; }
+        p { font-size: .95rem; color: #444; line-height: 1.8; }
+        .footer { margin-top: 2rem; font-size: .85rem; color: #888; }
+        @media print { body { background: #fff; } }
+      </style></head><body>
+      <div class="cert">
+        <div class="seal">🏅</div>
+        <h1>수  료  증</h1>
+        <div class="name-box">${name}</div>
+        <p>위 사람은 한국자아실현협회에서 시행하는<br/><strong>${courseName}</strong>을(를)<br/>성실히 이수하였으므로 이 수료증을 수여합니다.</p>
+        <div class="footer">
+          <p>한국자아실현협회<br/>대표: 박형종<br/>경남 김해시 선지로85 센텀큐시티아파트상가 101호</p>
+        </div>
+      </div>
+      <script>window.onload = function(){ window.print(); }</sc` + `ript>
+      </body></html>
+    `);
+  }
+
+  /* ── 상담 예약 ── */
+  function submitConsult(e) {
+    e.preventDefault();
+    const name  = document.getElementById('c-name').value;
+    const date  = document.getElementById('c-date').value;
+    const time  = document.getElementById('c-time').value;
+    const topic = document.getElementById('c-topic').value;
+    alert(`✅ 상담 예약이 신청되었습니다!\n\n이름: ${name}\n일시: ${date} ${time}\n분야: ${topic}\n\n확인 후 연락드리겠습니다.\n☎ 055-902-1356`);
+    e.target.reset();
+  }
+
+  /* ── 정보 저장 ── */
+  function saveInfo(e) {
+    e.preventDefault();
+    alert('✅ 정보가 저장되었습니다.');
+  }
+
+  /* ── 3D INTERACTIVE EFFECTS ── */
+  (function(){
+    /* 사이드 메뉴 3D */
+    document.querySelectorAll('.side-menu a').forEach(a => {
+      a.addEventListener('mouseenter', () => {
+        if (!a.classList.contains('active'))
+          a.style.transform = 'perspective(500px) rotateX(6deg) translateX(4px)';
+      });
+      a.addEventListener('mouseleave', () => { a.style.transform=''; });
+    });
+    /* 대시보드 카드 3D 틸트 */
+    document.querySelectorAll('.dash-card, .cert-card, .prog-item').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(600px) rotateY(${x*12}deg) rotateX(${-y*12}deg) translateZ(10px) scale(1.02)`;
+        card.style.boxShadow = `${-x*14}px ${-y*14}px 28px rgba(108,62,182,.15), 0 4px 12px rgba(108,62,182,.08)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform=''; card.style.boxShadow=''; });
+    });
+    /* 로고 3D */
+    const logoIcon = document.querySelector('.logo-icon');
+    if (logoIcon) {
+      const logoEl = document.querySelector('.logo');
+      logoEl.addEventListener('mousemove', e => {
+        const r = logoIcon.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        logoIcon.style.transform = `perspective(300px) rotateY(${x*25}deg) rotateX(${-y*25}deg) scale(1.08)`;
+        logoIcon.style.transition = 'none';
+      });
+      logoEl.addEventListener('mouseleave', () => { logoIcon.style.transform=''; logoIcon.style.transition='transform .4s ease'; });
+    }
+  })();
+
+/* ✦ 3D 파스텔 도형 물리 배경 */
+(function(){
+  'use strict';
+  const W=()=>window.innerWidth,H=()=>window.innerHeight;
+  let MX=W()/2,MY=H()/2;
+  const C=document.createElement('div');
+  C.style.cssText='position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;';
+  document.body.insertBefore(C,document.body.firstChild);
+  const PAL=[
+    {f:'rgba(200,150,255,.16)',r:'180,110,255'},{f:'rgba(130,195,255,.16)',r:'100,170,255'},
+    {f:'rgba(255,180,140,.16)',r:'255,140,90'},{f:'rgba(120,255,210,.16)',r:'80,220,170'},
+    {f:'rgba(255,160,200,.16)',r:'255,110,180'},{f:'rgba(255,235,130,.16)',r:'255,200,60'},
+    {f:'rgba(160,255,240,.16)',r:'100,240,210'},{f:'rgba(220,180,255,.16)',r:'190,130,255'},
+  ];
+  function makeCube(sz,col){
+    const wrap=document.createElement('div');
+    wrap.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;transform-style:preserve-3d;will-change:transform;`;
+    const h=sz/2;
+    [`translateZ(${h}px)`,`translateZ(-${h}px) rotateY(180deg)`,`translateX(-${h}px) rotateY(-90deg)`,`translateX(${h}px) rotateY(90deg)`,`translateY(-${h}px) rotateX(90deg)`,`translateY(${h}px) rotateX(-90deg)`].forEach((tf,i)=>{
+      const f=document.createElement('div');
+      const b=[.35,.22,.28,.28,.24,.24][i];
+      f.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;background:rgba(${col.r},${b});border:1px solid rgba(${col.r},.4);box-shadow:inset 0 0 ${sz*.2}px rgba(${col.r},.3);transform:${tf};`;
+      wrap.appendChild(f);
+    });
+    wrap.style.filter=`drop-shadow(0 0 ${sz*.5}px rgba(${col.r},.5)) drop-shadow(0 0 ${sz*1.1}px rgba(${col.r},.22))`;
+    return wrap;
+  }
+  function makeFlat(type,sz,col){
+    const el=document.createElement('div');
+    const g1=`rgba(${col.r},.55)`,g2=`rgba(${col.r},.25)`,g3=`rgba(${col.r},.1)`,gs=sz*.7;
+    if(type==='ring'){el.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;border-radius:50%;border:${Math.max(3,sz*.1)}px solid rgba(${col.r},.55);box-shadow:0 0 ${gs*.6}px ${g1},0 0 ${gs*1.2}px ${g2},inset 0 0 ${gs*.4}px ${g2};will-change:transform;background:transparent;`;return el;}
+    let ex='';
+    if(type==='circle')ex='border-radius:50%;';
+    else if(type==='square')ex='border-radius:10%;';
+    else if(type==='squoval')ex='border-radius:30%;';
+    else if(type==='triangle')ex=`clip-path:polygon(50% 0%,0% 100%,100% 100%);filter:drop-shadow(0 0 ${gs*.5}px ${g1});`;
+    else if(type==='diamond')ex='clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);';
+    else if(type==='hexagon')ex='clip-path:polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%);';
+    else if(type==='star')ex='clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);';
+    else if(type==='pentagon')ex='clip-path:polygon(50% 0%,100% 38%,82% 100%,18% 100%,0% 38%);';
+    el.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;background:${col.f};border:1px solid rgba(${col.r},.38);box-shadow:0 0 ${gs*.6}px ${g1},0 0 ${gs*1.3}px ${g2},0 0 ${gs*2.5}px ${g3},inset 0 0 ${gs*.3}px rgba(255,255,255,.12);will-change:transform;${ex}`;
+    return el;
+  }
+  class P{
+    constructor(){
+      const types=['circle','ring','square','squoval','triangle','diamond','hexagon','star','pentagon','cube'];
+      this.type=types[Math.floor(Math.random()*types.length)];
+      this.sz=22+Math.random()*58;
+      this.col=PAL[Math.floor(Math.random()*PAL.length)];
+      this.ox=Math.random()*(W()-this.sz);this.oy=Math.random()*(H()-this.sz);
+      this.x=this.ox;this.y=this.oy;
+      this.vx=(Math.random()-.5)*.35;this.vy=(Math.random()-.5)*.35;
+      this.rz=Math.random()*360;this.rx=0;this.ry=0;this.trx=0;this.try_=0;
+      this.rs=(Math.random()-.5)*.55;this.depth=.3+Math.random()*.7;
+      this.el=this.type==='cube'?makeCube(this.sz,this.col):makeFlat(this.type,this.sz,this.col);
+      this.el.style.opacity=(.18+this.depth*.38).toFixed(2);
+      C.appendChild(this.el);
+    }
+    step(){
+      const cx=this.x+this.sz/2,cy=this.y+this.sz/2;
+      const dx=MX-cx,dy=MY-cy,d=Math.sqrt(dx*dx+dy*dy)||1;
+      const R=82+this.sz*.4;
+      if(d<R){const f=Math.pow((R-d)/R,1.7)*14;this.vx-=(dx/d)*f;this.vy-=(dy/d)*f;}
+      this.vx+=(this.ox-this.x)*.013;this.vy+=(this.oy-this.y)*.013;
+      this.vx*=.905;this.vy*=.905;
+      this.x+=this.vx;this.y+=this.vy;
+      const prox=Math.max(0,1-d/480),ang=Math.atan2(dy,dx);
+      this.trx=-Math.sin(ang)*34*prox;this.try_=Math.cos(ang)*34*prox;
+      this.rx+=(this.trx-this.rx)*.08;this.ry+=(this.try_-this.ry)*.08;
+      this.rz+=this.rs;
+      const sc=(.45+this.depth*.55).toFixed(3);
+      this.el.style.transform=`translate3d(${this.x.toFixed(1)}px,${this.y.toFixed(1)}px,0) perspective(550px) rotateX(${this.rx.toFixed(1)}deg) rotateY(${this.ry.toFixed(1)}deg) rotateZ(${this.rz.toFixed(1)}deg) scale(${sc})`;
+    }
+  }
+  const ps=Array.from({length:18},()=>new P());
+  document.addEventListener('mousemove',e=>{MX=e.clientX;MY=e.clientY;},{passive:true});
+  document.addEventListener('touchmove',e=>{MX=e.touches[0].clientX;MY=e.touches[0].clientY;},{passive:true});
+  (function loop(){ps.forEach(p=>p.step());requestAnimationFrame(loop);})();
+  window.addEventListener('resize',()=>ps.forEach(p=>{p.ox=Math.random()*(W()-p.sz);p.oy=Math.random()*(H()-p.sz);}));
+})();
+</script>
+
+</body>
+</html>

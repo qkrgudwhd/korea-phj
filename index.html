@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>한국자아실현협회 | 자기계발·직업교육 전문기관</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; color: #222; background: #fff; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    :root {
+      --purple-dark:  #3b1f6e;
+      --purple-main:  #6c3eb6;
+      --purple-mid:   #8b5cf6;
+      --purple-light: #ede9fe;
+      --gold:         #d4a43a;
+      --gray-bg:      #f7f5ff;
+      --text-muted:   #6b7280;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--purple-dark);
+      color: rgba(255,255,255,.75);
+      font-size: .78rem; padding: .42rem 0;
+    }
+    .topbar .inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem;
+    }
+    .topbar .left  { display: flex; gap: 1.5rem; align-items: center; }
+    .topbar .right { display: flex; gap: 1rem; }
+    .topbar a { color: rgba(255,255,255,.75); transition: color .2s; }
+    .topbar a:hover { color: #fff; }
+    .topbar .phone { color: var(--gold); font-weight: 700; }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky; top: 0; z-index: 1000;
+      background: #fff;
+      box-shadow: 0 2px 14px rgba(108,62,182,.13);
+    }
+    .header-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; height: 72px;
+      gap: 1rem;
+    }
+    .logo { display: flex; align-items: center; gap: .85rem; flex-shrink: 0; }
+    .logo-icon {
+      width: 48px; height: 48px; background: var(--purple-main);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.25rem; font-weight: 900;
+    }
+    .logo-text .main { font-size: 1.08rem; font-weight: 900; color: var(--purple-dark); }
+    .logo-text .sub  { font-size: .67rem; color: var(--text-muted); letter-spacing: .04em; }
+
+    /* ── GNB 3D ── */
+    .gnb { display: flex; align-items: center; gap: 0; perspective: 1200px; }
+    .gnb-item { position: relative; }
+    .gnb-item > a {
+      display: flex; align-items: center; gap: .25rem;
+      padding: .55rem 1.1rem; font-size: .88rem; font-weight: 700; color: #333;
+      border-radius: 8px; white-space: nowrap; cursor: pointer;
+      transition: background .2s, color .2s, transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease;
+      transform-style: preserve-3d;
+      position: relative;
+    }
+    .gnb-item > a::after {
+      content: ''; position: absolute; bottom: 2px; left: 50%; width: 0; height: 2px;
+      background: linear-gradient(90deg, var(--purple-main), var(--purple-mid));
+      border-radius: 99px; transition: width .25s ease, left .25s ease;
+    }
+    .gnb-item > a:hover,
+    .gnb-item:hover > a {
+      background: var(--purple-light); color: var(--purple-main);
+      transform: translateY(-4px) rotateX(12deg);
+      box-shadow: 0 10px 28px rgba(108,62,182,.22), 0 2px 6px rgba(108,62,182,.1);
+    }
+    .gnb-item > a:hover::after, .gnb-item:hover > a::after { width: 60%; left: 20%; }
+    .gnb-item > a .arr { font-size: .6rem; opacity: .6; transition: transform .25s; }
+    .gnb-item:hover > a .arr { transform: rotateX(180deg) translateY(2px); }
+
+    /* ── 드롭다운 3D ── */
+    .dropdown {
+      display: none; position: absolute; top: calc(100% + 6px); left: 0;
+      background: rgba(255,255,255,.97); border-radius: 16px; min-width: 210px;
+      box-shadow: 0 24px 60px rgba(108,62,182,.22), 0 6px 16px rgba(108,62,182,.1), 0 0 0 1px rgba(108,62,182,.08);
+      border: 1px solid rgba(108,62,182,.1); padding: .6rem 0; z-index: 200;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      transform-origin: top center;
+    }
+    .gnb-item:hover .dropdown { display: block; animation: drop3D .32s cubic-bezier(.34,1.15,.64,1) forwards; }
+    @keyframes drop3D {
+      from { opacity:0; transform: perspective(600px) rotateX(-22deg) translateY(-12px) scale(.96); }
+      to   { opacity:1; transform: perspective(600px) rotateX(0deg)   translateY(0)      scale(1);   }
+    }
+    .dropdown a {
+      display: block; padding: .65rem 1.3rem;
+      font-size: .84rem; color: #444;
+      transition: background .18s, color .18s, transform .22s ease, border-left-color .18s;
+      border-left: 3px solid transparent; position: relative; overflow: hidden;
+    }
+    .dropdown a::before {
+      content: ''; position: absolute; left: 0; top: 0; width: 0; height: 100%;
+      background: linear-gradient(90deg, rgba(108,62,182,.07), transparent);
+      transition: width .22s ease;
+    }
+    .dropdown a:hover::before, .dropdown a.on::before { width: 100%; }
+    .dropdown a:hover, .dropdown a.on {
+      background: var(--purple-light); color: var(--purple-main);
+      transform: translateX(7px); border-left-color: var(--purple-main);
+    }
+    .dropdown .sep { height: 1px; background: linear-gradient(90deg,transparent,#e8e0ff,transparent); margin: .35rem .8rem; }
+
+    /* ── HEADER ACTIONS 3D ── */
+    .header-actions { display: flex; gap: .7rem; align-items: center; flex-shrink: 0; }
+    .btn-login {
+      border: 1.5px solid var(--purple-main); color: var(--purple-main);
+      padding: .48rem 1.1rem; border-radius: 99px; font-size: .83rem; font-weight: 700;
+      transition: background .2s, color .2s, transform .25s cubic-bezier(.34,1.4,.64,1), box-shadow .25s;
+    }
+    .btn-login:hover { background: var(--purple-main); color: #fff; transform: translateY(-3px) scale(1.04); box-shadow: 0 8px 22px rgba(108,62,182,.28); }
+    .btn-login:active { transform: translateY(1px) scale(.98); box-shadow: 0 2px 8px rgba(108,62,182,.15); }
+    .btn-apply {
+      background: linear-gradient(135deg, var(--purple-main), var(--purple-dark)); color: #fff;
+      padding: .48rem 1.3rem; border-radius: 99px; font-size: .83rem; font-weight: 800;
+      transition: transform .25s cubic-bezier(.34,1.4,.64,1), box-shadow .25s;
+      box-shadow: 0 4px 16px rgba(108,62,182,.3), 0 0 0 0 rgba(108,62,182,.2);
+    }
+    .btn-apply:hover { background: linear-gradient(135deg, var(--purple-dark), #220b4a); transform: translateY(-3px) scale(1.05); box-shadow: 0 10px 28px rgba(108,62,182,.4), 0 0 0 4px rgba(108,62,182,.1); }
+    .btn-apply:active { transform: translateY(1px) scale(.98); }
+
+    /* ── HERO SLIDER 3D ── */
+    .hero { position: relative; overflow: hidden; height: 560px; }
+    .slides { display: flex; height: 100%; transition: transform .8s cubic-bezier(.4,0,.2,1); }
+    .slide { min-width: 100%; height: 100%; display: flex; align-items: center; position: relative; }
+    .slide-bg { position: absolute; inset: 0; }
+    .s1 .slide-bg { background: linear-gradient(-45deg, #0d0020, #1a0a33, #3b1f6e, #5b1fa8, #1a0a33); background-size:400% 400%; animation: gradShift 14s ease infinite; }
+    .s2 .slide-bg { background: linear-gradient(-45deg, #050a1a, #0f172a, #1e1b4b, #4c1d95, #0f172a); background-size:400% 400%; animation: gradShift 14s ease infinite 2s; }
+    .s3 .slide-bg { background: linear-gradient(-45deg, #160830, #1e1035, #5b21b6, #7c3aed, #1e1035); background-size:400% 400%; animation: gradShift 14s ease infinite 4s; }
+    @keyframes gradShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+    .slide-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 55% 75% at 78% 48%, rgba(212,164,58,.18) 0%, transparent 65%),
+                  radial-gradient(ellipse 30% 40% at 20% 80%, rgba(108,62,182,.2) 0%, transparent 60%);
+    }
+    /* 별 파티클 */
+    .slide-bg::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.4) 0%, transparent 100%),
+                        radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,.3) 0%, transparent 100%),
+                        radial-gradient(2px 2px at 60% 20%, rgba(255,255,255,.25) 0%, transparent 100%),
+                        radial-gradient(1px 1px at 80% 60%, rgba(255,255,255,.35) 0%, transparent 100%),
+                        radial-gradient(1px 1px at 15% 55%, rgba(255,255,255,.2) 0%, transparent 100%),
+                        radial-gradient(2px 2px at 90% 10%, rgba(255,255,255,.3) 0%, transparent 100%),
+                        radial-gradient(1px 1px at 50% 90%, rgba(255,255,255,.25) 0%, transparent 100%);
+      animation: twinkle 6s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle { from{opacity:.7} to{opacity:1} }
+    .slide-content {
+      position: relative; z-index: 2;
+      max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; width: 100%;
+    }
+    .s-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), #f59e0b); color: #fff;
+      font-size: .74rem; font-weight: 700; letter-spacing: .1em;
+      padding: .3rem 1rem; border-radius: 99px; margin-bottom: 1.3rem;
+      box-shadow: 0 4px 16px rgba(212,164,58,.45);
+      animation: fadeSlideUp .6s ease forwards;
+    }
+    .slide-content h1 {
+      font-size: 2.75rem; font-weight: 900; color: #fff; line-height: 1.24;
+      margin-bottom: 1.1rem;
+      text-shadow: 0 2px 20px rgba(0,0,0,.35), 0 0 40px rgba(108,62,182,.3);
+      animation: fadeSlideUp .7s .1s ease both;
+    }
+    .slide-content h1 em { color: var(--gold); font-style: normal; text-shadow: 0 0 20px rgba(212,164,58,.5); }
+    .slide-content p { font-size: 1rem; color: rgba(255,255,255,.88); line-height: 1.82; max-width: 540px; margin-bottom: 2.2rem; animation: fadeSlideUp .7s .2s ease both; }
+    @keyframes fadeSlideUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    .s-btns { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeSlideUp .7s .3s ease both; }
+    .s-btn1 {
+      background: linear-gradient(135deg, var(--gold), #e8950e); color: #fff; font-weight: 800;
+      padding: .85rem 2.2rem; border-radius: 99px; font-size: .94rem;
+      box-shadow: 0 6px 22px rgba(212,164,58,.5), 0 2px 6px rgba(0,0,0,.15);
+      transition: transform .28s cubic-bezier(.34,1.4,.64,1), box-shadow .28s;
+    }
+    .s-btn1:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 14px 32px rgba(212,164,58,.55); color: #fff; }
+    .s-btn1:active { transform: translateY(1px) scale(.98); }
+    .s-btn2 {
+      border: 2px solid rgba(255,255,255,.55); color: #fff; font-weight: 700;
+      padding: .85rem 2.2rem; border-radius: 99px; font-size: .94rem;
+      backdrop-filter: blur(6px); background: rgba(255,255,255,.08);
+      transition: background .25s, transform .28s cubic-bezier(.34,1.4,.64,1), box-shadow .28s;
+    }
+    .s-btn2:hover { background: rgba(255,255,255,.2); transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,.2); }
+
+    .hero-prev, .hero-next {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 10;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); color: #fff;
+      width: 50px; height: 50px; border-radius: 50%; font-size: 1.35rem;
+      cursor: pointer; backdrop-filter: blur(8px);
+      transition: background .2s, transform .28s cubic-bezier(.34,1.4,.64,1), box-shadow .25s;
+    }
+    .hero-prev { left: 1.4rem; } .hero-next { right: 1.4rem; }
+    .hero-prev:hover { background: rgba(255,255,255,.25); transform: translateY(-50%) translateX(-3px) scale(1.12); box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+    .hero-next:hover { background: rgba(255,255,255,.25); transform: translateY(-50%) translateX(3px) scale(1.12); box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+    .hero-dots {
+      position: absolute; bottom: 1.6rem; left: 50%; transform: translateX(-50%);
+      display: flex; gap: .6rem; z-index: 10;
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.35); cursor: pointer; transition: background .3s, width .3s, box-shadow .3s; }
+    .dot.active { background: var(--gold); width: 28px; border-radius: 5px; box-shadow: 0 2px 10px rgba(212,164,58,.6); }
+
+    /* ── STATS ── */
+    .stats { background: var(--purple-main); padding: 1.4rem 0; }
+    .stats-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;
+      display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1rem;
+    }
+    .stat-item { text-align: center; color: #fff; }
+    .stat-num { font-size: 1.9rem; font-weight: 900; }
+    .stat-num sup { font-size: 1.1rem; }
+    .stat-label { font-size: .73rem; opacity: .8; margin-top: .28rem; }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 5rem 0; }
+    .section-inner { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .section-header { text-align: center; margin-bottom: 3rem; }
+    .s-badge {
+      display: inline-block; background: var(--purple-light); color: var(--purple-main);
+      font-size: .74rem; font-weight: 700; letter-spacing: .08em;
+      padding: .28rem .85rem; border-radius: 99px; margin-bottom: .8rem;
+    }
+    .section-header h2 { font-size: 1.9rem; font-weight: 900; color: var(--purple-dark); margin-bottom: .65rem; }
+    .section-header p { font-size: .93rem; color: var(--text-muted); line-height: 1.7; }
+    .bar { width: 48px; height: 4px; background: var(--purple-main); border-radius: 2px; margin: .9rem auto 0; }
+
+    /* ── COURSES ── */
+    #courses { background: var(--gray-bg); }
+    .tab-bar {
+      display: flex; gap: .5rem; margin-bottom: 2rem; flex-wrap: wrap; justify-content: center;
+    }
+    .tab-btn {
+      background: #fff; color: #555; border: 1.5px solid #ddd6fe;
+      padding: .45rem 1.1rem; border-radius: 99px; font-size: .83rem; font-weight: 700;
+      cursor: pointer; transition: background .2s, color .2s, border-color .2s;
+    }
+    .tab-btn:hover, .tab-btn.active {
+      background: var(--purple-main); color: #fff; border-color: var(--purple-main);
+    }
+
+    .courses-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.3rem;
+    }
+    .c-card {
+      background: #fff; border-radius: 18px; padding: 1.6rem 1.1rem; text-align: center;
+      box-shadow: 0 4px 18px rgba(108,62,182,.09), 0 1px 4px rgba(108,62,182,.05);
+      transition: box-shadow .35s ease; cursor: pointer;
+      border: 2px solid transparent;
+      will-change: transform;
+      position: relative; overflow: hidden;
+    }
+    .c-card::after {
+      content: ''; position: absolute; inset: 0; border-radius: 18px;
+      background: linear-gradient(135deg, rgba(108,62,182,.06), transparent);
+      opacity: 0; transition: opacity .3s;
+    }
+    .c-card:hover::after { opacity: 1; }
+    .c-icon { font-size: 2.6rem; margin-bottom: .75rem; display: block; transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+    .c-card:hover .c-icon { transform: translateY(-3px) scale(1.15) rotate(-3deg); }
+    .c-card h3 { font-size: .88rem; font-weight: 800; color: var(--purple-dark); margin-bottom: .35rem; }
+    .c-card p  { font-size: .73rem; color: var(--text-muted); line-height: 1.5; }
+    .c-tag {
+      display: inline-block; margin-top: .65rem;
+      background: var(--purple-light); color: var(--purple-main);
+      font-size: .67rem; font-weight: 700; padding: .2rem .65rem; border-radius: 99px;
+      transition: background .2s, color .2s;
+    }
+    .c-card:hover .c-tag { background: var(--purple-main); color: #fff; }
+    /* AI 카드 3D */
+    .c-card.ai {
+      background: linear-gradient(135deg, #1a0a33 0%, #3b1f6e 60%, #5b21b6 100%);
+    }
+    .c-card.ai h3 { color: #fff; }
+    .c-card.ai p  { color: rgba(255,255,255,.7); }
+    .c-card.ai .c-tag { background: var(--gold); color: #fff; }
+    .c-card.ai:hover { border-color: var(--gold); }
+
+    /* 탭 패널 */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ── NOTICE ── */
+    .notice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    .n-col h3 {
+      font-size: 1.05rem; font-weight: 800; color: var(--purple-dark);
+      padding-bottom: .8rem; border-bottom: 2.5px solid var(--purple-main);
+      margin-bottom: 1.1rem; display: flex; align-items: center; justify-content: space-between;
+    }
+    .n-col h3 a { font-size: .75rem; font-weight: 600; color: var(--text-muted); }
+    .n-col h3 a:hover { color: var(--purple-main); }
+    .n-list li {
+      border-bottom: 1px solid #ede9fe; padding: .78rem 0;
+      display: flex; align-items: center; gap: .65rem;
+    }
+    .n-list li a {
+      font-size: .87rem; color: #333; flex: 1; line-height: 1.5;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      transition: color .2s;
+    }
+    .n-list li a:hover { color: var(--purple-main); }
+    .n-date { font-size: .74rem; color: #bbb; white-space: nowrap; }
+    .n-new {
+      background: var(--purple-main); color: #fff;
+      font-size: .62rem; padding: .1rem .4rem; border-radius: 3px; font-weight: 700; flex-shrink: 0;
+    }
+
+    /* ── WHY US ── */
+    .why { background: var(--gray-bg); }
+    .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+    .why-card {
+      background: #fff; border-radius: 16px; padding: 2rem 1.4rem; text-align: center;
+      box-shadow: 0 3px 14px rgba(108,62,182,.08);
+    }
+    .why-icon { font-size: 2.8rem; margin-bottom: .9rem; display: block; }
+    .why-card h4 { font-size: 1rem; font-weight: 800; color: var(--purple-dark); margin-bottom: .5rem; }
+    .why-card p  { font-size: .82rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ── CTA ── */
+    .cta {
+      background: linear-gradient(135deg, var(--purple-main), var(--purple-dark));
+      padding: 4.5rem 0; text-align: center;
+    }
+    .cta h2 { font-size: 1.95rem; font-weight: 900; color: #fff; margin-bottom: .8rem; }
+    .cta p  { font-size: .97rem; color: rgba(255,255,255,.82); margin-bottom: 2rem; line-height: 1.7; }
+    .cta-btns { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .cw { background: #fff; color: var(--purple-main); font-weight: 800; padding: .85rem 2.2rem; border-radius: 99px; font-size: .95rem; box-shadow: 0 4px 16px rgba(0,0,0,.18); transition: box-shadow .2s; }
+    .cw:hover { box-shadow: 0 8px 24px rgba(0,0,0,.28); color: var(--purple-dark); }
+    .cg { background: var(--gold); color: #fff; font-weight: 800; padding: .85rem 2.2rem; border-radius: 99px; font-size: .95rem; box-shadow: 0 4px 16px rgba(212,164,58,.4); transition: box-shadow .2s; }
+    .cg:hover { box-shadow: 0 8px 24px rgba(212,164,58,.55); }
+
+    /* ── CONTACT ── */
+    #contact { }
+    .contact-wrap {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;
+    }
+    .c-info h3 { font-size: 1.35rem; font-weight: 900; color: var(--purple-dark); margin-bottom: 1.8rem; }
+    .c-row { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.3rem; }
+    .c-ico {
+      width: 44px; height: 44px; border-radius: 12px; background: var(--purple-light);
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+    }
+    .c-row .lbl { font-size: .73rem; color: var(--text-muted); margin-bottom: .18rem; font-weight: 600; }
+    .c-row .val { font-size: .96rem; font-weight: 700; color: #222; line-height: 1.5; }
+    .c-row .val a { color: var(--purple-main); }
+    .c-row .val a:hover { text-decoration: underline; }
+    .map-box {
+      border-radius: 16px; height: 300px; overflow: hidden;
+      background: linear-gradient(135deg, var(--purple-light), #c4b5fd);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; font-size: .95rem; color: var(--purple-main);
+      border: 2px solid #ddd6fe; line-height: 1.6; font-weight: 600;
+    }
+    .map-box span { font-size: 3rem; display: block; margin-bottom: .5rem; }
+
+    /* ── FOOTER ── */
+    footer { background: #1a0a33; color: rgba(255,255,255,.58); padding: 3.5rem 0 1.5rem; }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;
+      display: grid; grid-template-columns: 2.2fr 1fr 1fr 1.3fr; gap: 2.5rem;
+    }
+    .f-brand .logo-text .main { color: #fff; }
+    .f-brand .logo-text .sub  { color: rgba(255,255,255,.42); }
+    .f-brand p { font-size: .79rem; line-height: 1.85; margin-top: 1rem; color: rgba(255,255,255,.48); }
+    .f-brand .f-tel { margin-top: 1.1rem; }
+    .f-brand .f-tel a { color: var(--gold); font-weight: 700; font-size: .92rem; }
+    .f-col h4 { font-size: .87rem; font-weight: 800; color: #fff; margin-bottom: 1rem; }
+    .f-col li { margin-bottom: .48rem; }
+    .f-col li a { font-size: .79rem; color: rgba(255,255,255,.5); transition: color .2s; }
+    .f-col li a:hover { color: var(--gold); }
+    .footer-bottom {
+      max-width: 1200px; margin: 2.5rem auto 0; padding: 1.2rem 1.5rem 0;
+      border-top: 1px solid rgba(255,255,255,.1);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: .5rem; font-size: .75rem; color: rgba(255,255,255,.3);
+    }
+
+    /* ── FLOATING CALL ── */
+    .float-call {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 9999;
+      background: var(--gold); color: #fff;
+      border-radius: 99px; padding: .85rem 1.6rem;
+      font-size: .88rem; font-weight: 800;
+      box-shadow: 0 6px 24px rgba(212,164,58,.5);
+      display: flex; align-items: center; gap: .5rem;
+      animation: pulse 2.8s infinite;
+    }
+    .float-call:hover { background: #b8892e; color: #fff; }
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 6px 24px rgba(212,164,58,.5); }
+      50%      { box-shadow: 0 8px 34px rgba(212,164,58,.75); }
+    }
+
+    /* ── HAMBURGER (mobile) ── */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: .4rem;
+    }
+    .hamburger span { display: block; width: 24px; height: 2.5px; background: var(--purple-dark); border-radius: 2px; }
+
+    /* ── MOBILE NAV ── */
+    .mobile-nav {
+      display: none; position: fixed; inset: 0; background: rgba(30,10,60,.96);
+      z-index: 2000; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { color: #fff; font-size: 1.2rem; font-weight: 700; }
+    .mobile-nav a:hover { color: var(--gold); }
+    .mobile-close {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      background: none; border: none; color: #fff; font-size: 2rem; cursor: pointer;
+    }
+
+    /* ── QUICK FORM GRID ── */
+    .quick-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) { .courses-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 960px) {
+      .gnb { display: none; }
+      .hamburger { display: flex; }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .notice-grid { grid-template-columns: 1fr; }
+      .contact-wrap { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .courses-grid { grid-template-columns: repeat(3, 1fr); }
+      .slide-content h1 { font-size: 2rem; }
+      .hero { height: auto; min-height: 420px; }
+      .slides { height: 420px; }
+    }
+    @media (max-width: 640px) {
+      .quick-form-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .courses-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-inner { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .slide-content h1 { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="closeMobileNav()">✕</button>
+  <a href="index.html">홈</a>
+  <a href="#courses" onclick="closeMobileNav()">교육과정</a>
+  <a href="#notice" onclick="closeMobileNav()">공지사항</a>
+  <a href="#contact" onclick="closeMobileNav()">오시는 길</a>
+  <a href="login.html" style="color:var(--gold);">로그인</a>
+  <a href="admin.html" style="color:var(--gold);font-weight:800;">🔐 관리자</a>
+</nav>
+
+<!-- FLOATING CALL -->
+<a href="tel:0559021356" class="float-call">📞 전화 상담</a>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="inner">
+    <div class="left">
+      <span>대표: 박형종</span>
+      <a href="tel:0559021356" class="phone">☎ 055-902-1356</a>
+      <a href="tel:01045549110" class="phone">📱 010-4554-9110</a>
+    </div>
+    <div class="right">
+      <a href="login.html">로그인</a>
+      <a href="login.html">회원가입</a>
+      <a href="#contact">오시는 길</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">자</div>
+      <div class="logo-text">
+        <div class="main">한국자아실현협회</div>
+        <div class="sub">Korea Self-Actualization Association</div>
+      </div>
+    </a>
+
+    <!-- GNB -->
+    <div class="gnb">
+      <div class="gnb-item">
+        <a href="greeting.html">협회소개 <span class="arr">▼</span></a>
+        <div class="dropdown">
+          <a href="greeting.html">인사말</a>
+          <a href="history.html">설립 목적 &amp; 연혁</a>
+          <a href="organization.html">조직 구성</a>
+          <a href="#contact">오시는 길</a>
+        </div>
+      </div>
+      <div class="gnb-item">
+        <a href="course.html">교육과정 <span class="arr">▼</span></a>
+        <div class="dropdown">
+          <a href="course.html">전체 과정</a>
+          <div class="sep"></div>
+          <a href="course-clean.html">🧹 청소·방역과정</a>
+          <a href="course-silver.html">👴 실버·요양과정</a>
+          <a href="course-psy.html">🧠 심리상담과정</a>
+          <a href="course-it.html">💻 IT·컴퓨터과정</a>
+          <a href="course-ai.html">🤖 AI자동화과정</a>
+        </div>
+      </div>
+      <div class="gnb-item">
+        <a href="#notice">공지사항</a>
+      </div>
+      <div class="gnb-item">
+        <a href="#contact">오시는 길</a>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <a href="login.html" class="btn-login">로그인</a>
+      <a href="tel:0559021356" class="btn-apply">📞 수강 문의</a>
+      <button class="hamburger" onclick="openMobileNav()" aria-label="메뉴">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO SLIDER -->
+<div class="hero">
+  <div class="slides" id="slides">
+    <div class="slide s1">
+      <div class="slide-bg"></div>
+      <div class="slide-content">
+        <span class="s-tag">✦ 자격증 · 직업교육 · AI 자동화 전문기관</span>
+        <h1>당신의 잠재력을<br/>현실로 만드는<br/><em>한국자아실현협회</em></h1>
+        <p>청소·방역부터 AI 자동화까지, 25개 전문 과정으로<br/>새로운 삶을 시작하세요.</p>
+        <div class="s-btns">
+          <a href="#courses" class="s-btn1">과정 전체 보기</a>
+          <a href="login.html" class="s-btn2">무료 수강 신청</a>
+        </div>
+      </div>
+    </div>
+    <div class="slide s2">
+      <div class="slide-bg"></div>
+      <div class="slide-content">
+        <span class="s-tag">✦ AI 자동화 수익화 과정 오픈</span>
+        <h1>블로그·유튜브·인스타<br/><em>AI로 자동화</em>하고<br/>수익을 만드세요</h1>
+        <p>ChatGPT·AI 도구를 활용한 콘텐츠 자동화로<br/>부업·부수입을 실현하는 실전 과정입니다.</p>
+        <div class="s-btns">
+          <a href="#ai-courses" class="s-btn1">AI 과정 보기</a>
+          <a href="login.html" class="s-btn2">로그인 / 회원가입</a>
+        </div>
+      </div>
+    </div>
+    <div class="slide s3">
+      <div class="slide-bg"></div>
+      <div class="slide-content">
+        <span class="s-tag">✦ 경남 김해 대표 교육기관</span>
+        <h1>자격증 취득부터<br/><em>취업 연계</em>까지<br/>한번에 해결!</h1>
+        <p>국가공인 자격증 취득 지원 100%,<br/>취업 연계 전문 상담 무료 제공합니다.</p>
+        <div class="s-btns">
+          <a href="tel:0559021356" class="s-btn1">☎ 055-902-1356</a>
+          <a href="#contact" class="s-btn2">오시는 길</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="hero-prev" onclick="moveSlide(-1)">&#8249;</button>
+  <button class="hero-next" onclick="moveSlide(1)">&#8250;</button>
+  <div class="hero-dots">
+    <span class="dot active" onclick="goSlide(0)"></span>
+    <span class="dot" onclick="goSlide(1)"></span>
+    <span class="dot" onclick="goSlide(2)"></span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="stat-num">25<sup>개</sup></div><div class="stat-label">전문 교육 과정</div></div>
+    <div class="stat-item"><div class="stat-num">10,000<sup>+</sup></div><div class="stat-label">누적 수강생</div></div>
+    <div class="stat-item"><div class="stat-num">98<sup>%</sup></div><div class="stat-label">수강생 만족도</div></div>
+    <div class="stat-item"><div class="stat-num">100<sup>%</sup></div><div class="stat-label">자격증 취득 지원</div></div>
+    <div class="stat-item"><div class="stat-num">15<sup>년</sup></div><div class="stat-label">교육 전문 경력</div></div>
+  </div>
+</div>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="s-badge">EDUCATION PROGRAMS</span>
+      <h2>전체 교육 과정</h2>
+      <p>자격증 취득부터 창업·취업·AI 수익화까지, 25개 전문 과정</p>
+      <div class="bar"></div>
+    </div>
+
+    <!-- 탭 -->
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('all', this)">전체보기</button>
+      <button class="tab-btn" onclick="switchTab('job', this)">직업·자격증</button>
+      <button class="tab-btn" onclick="switchTab('ai', this)">AI 자동화</button>
+    </div>
+
+    <!-- 전체 / 직업 -->
+    <div class="tab-panel active" id="tab-all">
+      <h4 style="font-size:.95rem;font-weight:800;color:var(--purple-dark);margin-bottom:1.1rem;">🎓 전문 자격·직업 교육 (19개)</h4>
+      <div class="courses-grid" style="margin-bottom:2rem;">
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">🧹</span><h3>청소·방역과정</h3><p>전문 청소·방역 기술 취득</p><span class="c-tag">자격증</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">🌿</span><h3>환경과정</h3><p>환경 관리·자원순환 실무</p><span class="c-tag">전문 자격</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">⛑️</span><h3>안전과정</h3><p>산업 안전·응급처치 자격</p><span class="c-tag">국가 자격</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">👴</span><h3>실버과정</h3><p>노인 돌봄·요양보호 교육</p><span class="c-tag">취업 연계</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">🧠</span><h3>심리과정</h3><p>심리상담사 자격증 교육</p><span class="c-tag">상담사</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">🍽️</span><h3>식음료과정</h3><p>바리스타·조리·제빵 교육</p><span class="c-tag">자격증</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">🛍️</span><h3>매장서비스과정</h3><p>고객 응대·판매 실무</p><span class="c-tag">실무</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">💻</span><h3>IT과정</h3><p>컴퓨터 활용·디지털 역량</p><span class="c-tag">자격증</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">👶</span><h3>아동과정</h3><p>보육교사·아동심리 교육</p><span class="c-tag">보육 자격</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">🏠</span><h3>부동산과정</h3><p>공인중개사 시험 대비</p><span class="c-tag">국가 자격</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">🏆</span><h3>전문가과정</h3><p>각 분야 심화 전문가 양성</p><span class="c-tag">심화</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">🏃</span><h3>운동과정</h3><p>스포츠지도사·피트니스</p><span class="c-tag">자격증</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">🌾</span><h3>동식물/농축산과정</h3><p>반려동물·농업 전문 자격</p><span class="c-tag">전문</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">🤝</span><h3>사회복지과정</h3><p>사회복지사 자격증 교육</p><span class="c-tag">국가 자격</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">📣</span><h3>마케팅과정</h3><p>디지털 마케팅·광고 기획</p><span class="c-tag">실무</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">💄</span><h3>뷰티과정</h3><p>미용사·피부관리 자격증</p><span class="c-tag">미용 자격</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">📚</span><h3>공부과정</h3><p>자기주도 학습 능력 향상</p><span class="c-tag">자기계발</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">💼</span><h3>취업과정</h3><p>이력서·면접·취업 전략</p><span class="c-tag">취업 연계</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">🎨</span><h3>공예과정</h3><p>도자기·가죽·꽃꽂이 교육</p><span class="c-tag">창업</span></div>
+      </div>
+
+      <h4 id="ai-courses" style="font-size:.95rem;font-weight:800;color:var(--purple-dark);margin-bottom:1.1rem;">🤖 AI 자동화 수익화 과정 (6개)</h4>
+      <div class="courses-grid">
+        <div class="c-card ai" onclick="location.href='course.html'"><span class="c-icon">📝</span><h3>AI자동화블로그</h3><p>AI로 블로그 자동 운영·수익화</p><span class="c-tag">수익 창출</span></div>
+        <div class="c-card ai" onclick="location.href='course.html'"><span class="c-icon">▶️</span><h3>AI자동화유튜브</h3><p>유튜브 자동화 채널 수익화</p><span class="c-tag">수익 창출</span></div>
+        <div class="c-card ai" onclick="location.href='course.html'"><span class="c-icon">📸</span><h3>AI자동화인스타</h3><p>인스타 콘텐츠 자동 생성</p><span class="c-tag">SNS 성장</span></div>
+        <div class="c-card ai" onclick="location.href='course.html'"><span class="c-icon">🎬</span><h3>AI자동화쇼츠</h3><p>AI 숏폼 영상 자동 제작</p><span class="c-tag">숏폼 수익</span></div>
+        <div class="c-card ai" onclick="location.href='course.html'"><span class="c-icon">🟢</span><h3>AI자동화네이버</h3><p>네이버 블로그·스마트스토어</p><span class="c-tag">수익 창출</span></div>
+        <div class="c-card ai" onclick="location.href='course.html'"><span class="c-icon">🟠</span><h3>AI자동화티스토리</h3><p>티스토리 AI 자동 포스팅</p><span class="c-tag">애드센스</span></div>
+      </div>
+    </div>
+
+    <!-- 직업 탭 -->
+    <div class="tab-panel" id="tab-job">
+      <div class="courses-grid">
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">🧹</span><h3>청소·방역과정</h3><p>전문 청소·방역 기술 취득</p><span class="c-tag">자격증</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">🌿</span><h3>환경과정</h3><p>환경 관리·자원순환 실무</p><span class="c-tag">전문 자격</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">⛑️</span><h3>안전과정</h3><p>산업 안전·응급처치 자격</p><span class="c-tag">국가 자격</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">👴</span><h3>실버과정</h3><p>노인 돌봄·요양보호 교육</p><span class="c-tag">취업 연계</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">🧠</span><h3>심리과정</h3><p>심리상담사 자격증 교육</p><span class="c-tag">상담사</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">🍽️</span><h3>식음료과정</h3><p>바리스타·조리·제빵 교육</p><span class="c-tag">자격증</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">🤝</span><h3>사회복지과정</h3><p>사회복지사 자격증 교육</p><span class="c-tag">국가 자격</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">💄</span><h3>뷰티과정</h3><p>미용사·피부관리 자격증</p><span class="c-tag">미용 자격</span></div>
+        <div class="c-card" onclick="location.href='course.html'"><span class="c-icon">💼</span><h3>취업과정</h3><p>이력서·면접·취업 전략</p><span class="c-tag">취업 연계</span></div>
+      </div>
+    </div>
+
+    <!-- AI 탭 -->
+    <div class="tab-panel" id="tab-ai">
+      <div class="courses-grid">
+        <div class="c-card ai" onclick="location.href='course.html'"><span class="c-icon">📝</span><h3>AI자동화블로그</h3><p>AI로 블로그 자동 운영·수익화</p><span class="c-tag">수익 창출</span></div>
+        <div class="c-card ai" onclick="location.href='course.html'"><span class="c-icon">▶️</span><h3>AI자동화유튜브</h3><p>유튜브 자동화 채널 수익화</p><span class="c-tag">수익 창출</span></div>
+        <div class="c-card ai" onclick="location.href='course.html'"><span class="c-icon">📸</span><h3>AI자동화인스타</h3><p>인스타 콘텐츠 자동 생성</p><span class="c-tag">SNS 성장</span></div>
+        <div class="c-card ai" onclick="location.href='course.html'"><span class="c-icon">🎬</span><h3>AI자동화쇼츠</h3><p>AI 숏폼 영상 자동 제작</p><span class="c-tag">숏폼 수익</span></div>
+        <div class="c-card ai" onclick="location.href='course.html'"><span class="c-icon">🟢</span><h3>AI자동화네이버</h3><p>네이버 블로그·스마트스토어</p><span class="c-tag">수익 창출</span></div>
+        <div class="c-card ai" onclick="location.href='course.html'"><span class="c-icon">🟠</span><h3>AI자동화티스토리</h3><p>티스토리 AI 자동 포스팅</p><span class="c-tag">애드센스</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- NOTICE -->
+<section id="notice" style="background:var(--gray-bg);">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="s-badge">NOTICE & NEWS</span>
+      <h2>공지사항 & 협회 소식</h2>
+      <p>한국자아실현협회의 최신 소식을 확인하세요</p>
+      <div class="bar"></div>
+    </div>
+    <div class="notice-grid">
+      <div class="n-col">
+        <h3>📢 공지사항 <a href="notice.html">더보기 +</a></h3>
+        <ul class="n-list">
+          <li><a href="notice.html">2026년 상반기 신규 과정 수강 신청 안내</a><span class="n-new">NEW</span><span class="n-date">2026.04.10</span></li>
+          <li><a href="notice.html">AI 자동화 블로그·유튜브 과정 신규 오픈</a><span class="n-new">NEW</span><span class="n-date">2026.04.08</span></li>
+          <li><a href="notice.html">청소·방역 전문가 과정 3기 모집</a><span class="n-date">2026.03.25</span></li>
+          <li><a href="notice.html">2026 취업 연계 특별 프로그램 안내</a><span class="n-date">2026.03.15</span></li>
+          <li><a href="notice.html">실버·요양보호사 봄 학기 모집 안내</a><span class="n-date">2026.03.05</span></li>
+        </ul>
+      </div>
+      <div class="n-col">
+        <h3>📰 협회 소식 <a href="notice.html">더보기 +</a></h3>
+        <ul class="n-list">
+          <li><a href="notice.html">박형종 대표, AI 교육의 미래를 말하다</a><span class="n-new">NEW</span><span class="n-date">2026.04.09</span></li>
+          <li><a href="notice.html">2026 대한민국 우수 교육기관 대상 수상</a><span class="n-date">2026.04.01</span></li>
+          <li><a href="notice.html">누적 수강생 1만 명 돌파 기념 이벤트</a><span class="n-date">2026.03.20</span></li>
+          <li><a href="notice.html">사회복지사 과정 취업률 95% 달성</a><span class="n-date">2026.03.10</span></li>
+          <li><a href="notice.html">경남 김해시 우수 직업교육기관 선정</a><span class="n-date">2026.02.28</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="s-badge">WHY CHOOSE US</span>
+      <h2>왜 한국자아실현협회인가?</h2>
+      <p>15년 교육 노하우, 검증된 결과로 말합니다</p>
+      <div class="bar"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><span class="why-icon">🏅</span><h4>자격증 취득 100% 지원</h4><p>국가공인 자격증 취득까지 끝까지 지원하며, 불합격 시 재수강 혜택을 제공합니다.</p></div>
+      <div class="why-card"><span class="why-icon">💼</span><h4>취업·창업 연계</h4><p>수료 후 취업 연계 상담, 창업 멘토링, 파트너 기업 네트워크를 무료 지원합니다.</p></div>
+      <div class="why-card"><span class="why-icon">🤖</span><h4>AI 자동화 수익화</h4><p>AI 도구를 활용한 블로그·유튜브 자동화로 실질적인 부수입을 만들 수 있습니다.</p></div>
+      <div class="why-card"><span class="why-icon">📞</span><h4>1:1 전담 상담</h4><p>대표 박형종이 직접 상담하며, 내 상황에 맞는 최적의 과정을 추천해 드립니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 빠른 수강신청 CTA -->
+<section style="background:linear-gradient(-45deg,#0d0020,#1a0a33,#3b1f6e,#5b1fa8);background-size:400% 400%;animation:gradShift 14s ease infinite;padding:5rem 1.5rem;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 55% 70% at 78% 48%,rgba(212,164,58,.18) 0%,transparent 65%);pointer-events:none;"></div>
+  <div style="max-width:1000px;margin:0 auto;position:relative;z-index:1;">
+    <div style="text-align:center;margin-bottom:2.5rem;">
+      <span style="display:inline-block;background:var(--gold);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.1em;padding:.28rem .85rem;border-radius:99px;margin-bottom:.9rem;">📋 빠른 수강신청</span>
+      <h2 style="font-size:2rem;font-weight:900;color:#fff;margin-bottom:.6rem;">지금 바로 신청하세요!</h2>
+      <p style="color:rgba(255,255,255,.82);font-size:.95rem;">궁금한 과정, 수강료, 일정 — 모두 한 번에 문의하세요.<br/>대표 박형종이 직접 상담해 드립니다.</p>
+    </div>
+    <div style="background:rgba(255,255,255,.97);border-radius:24px;padding:2.5rem;box-shadow:0 24px 60px rgba(0,0,0,.3);backdrop-filter:blur(12px);">
+      <div id="quickFormMsg" style="display:none;text-align:center;padding:1.5rem;background:#f0fdf4;border-radius:14px;margin-bottom:1.5rem;">
+        <div style="font-size:2rem;margin-bottom:.5rem;">🎉</div>
+        <div style="font-weight:900;color:#065f46;font-size:1rem;">신청이 접수되었습니다!</div>
+        <div style="font-size:.85rem;color:#555;margin-top:.3rem;">담당자가 빠른 시일 내에 연락드립니다. ☎ 055-902-1356</div>
+        <a href="https://open.kakao.com/o/gjHVquqi" target="_blank" style="display:inline-block;margin-top:1rem;background:#ffe812;color:#391b1b;padding:.5rem 1.4rem;border-radius:99px;font-size:.85rem;font-weight:800;text-decoration:none;">💬 카카오톡 채팅방 참여</a>
+      </div>
+      <div id="quickFormBody">
+        <div class="quick-form-grid">
+          <input id="qf-name" placeholder="이름 *" style="padding:.82rem 1rem;border-radius:12px;border:1.5px solid #e8e3f5;font-size:.92rem;outline:none;font-family:inherit;transition:border-color .2s;" onfocus="this.style.borderColor='#6c3eb6'" onblur="this.style.borderColor='#e8e3f5'"/>
+          <input id="qf-phone" placeholder="연락처 * (010-0000-0000)" style="padding:.82rem 1rem;border-radius:12px;border:1.5px solid #e8e3f5;font-size:.92rem;outline:none;font-family:inherit;transition:border-color .2s;" onfocus="this.style.borderColor='#6c3eb6'" onblur="this.style.borderColor='#e8e3f5'"/>
+        </div>
+        <div class="quick-form-grid">
+          <select id="qf-course" style="padding:.82rem 1rem;border-radius:12px;border:1.5px solid #e8e3f5;font-size:.92rem;outline:none;font-family:inherit;background:#fff;cursor:pointer;">
+            <option value="">관심 과정 선택 (선택)</option>
+            <option>청소·방역과정</option><option>실버·요양보호사과정</option>
+            <option>심리상담사과정</option><option>IT·컴퓨터과정</option>
+            <option>AI자동화 블로그</option><option>AI자동화 유튜브</option>
+            <option>AI자동화 인스타그램</option><option>AI자동화 쇼츠·릴스</option>
+            <option>AI자동화 네이버</option><option>AI자동화 티스토리</option>
+            <option>사회복지사과정</option><option>뷰티과정</option><option>기타 (상담 후 결정)</option>
+          </select>
+          <input id="qf-email" placeholder="이메일 (선택)" style="padding:.82rem 1rem;border-radius:12px;border:1.5px solid #e8e3f5;font-size:.92rem;outline:none;font-family:inherit;transition:border-color .2s;" onfocus="this.style.borderColor='#6c3eb6'" onblur="this.style.borderColor='#e8e3f5'"/>
+        </div>
+        <textarea id="qf-msg" placeholder="문의 내용 (선택) — 궁금한 사항을 자유롭게 입력하세요" rows="2" style="width:100%;padding:.82rem 1rem;border-radius:12px;border:1.5px solid #e8e3f5;font-size:.92rem;outline:none;font-family:inherit;resize:vertical;margin-bottom:1rem;transition:border-color .2s;" onfocus="this.style.borderColor='#6c3eb6'" onblur="this.style.borderColor='#e8e3f5'"></textarea>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <button onclick="submitQuickForm()" style="flex:1;min-width:200px;padding:.95rem;border-radius:14px;background:linear-gradient(135deg,#6c3eb6,#3b1f6e);color:#fff;font-size:1rem;font-weight:800;border:none;cursor:pointer;font-family:inherit;box-shadow:0 6px 20px rgba(108,62,182,.4);transition:transform .25s cubic-bezier(.34,1.4,.64,1),box-shadow .25s;" onmouseover="this.style.transform='translateY(-3px) scale(1.02)';this.style.boxShadow='0 12px 30px rgba(108,62,182,.5)'" onmouseout="this.style.transform='';this.style.boxShadow='0 6px 20px rgba(108,62,182,.4)'">✅ 수강 신청 / 문의하기</button>
+          <a href="tel:0559021356" style="display:flex;align-items:center;gap:.5rem;padding:.95rem 1.5rem;border-radius:14px;background:var(--gold);color:#fff;font-size:1rem;font-weight:800;text-decoration:none;box-shadow:0 6px 20px rgba(212,164,58,.4);transition:transform .25s cubic-bezier(.34,1.4,.64,1);" onmouseover="this.style.transform='translateY(-3px) scale(1.02)'" onmouseout="this.style.transform=''">☎ 055-902-1356</a>
+        </div>
+      </div>
+    </div>
+    <!-- 카카오톡 배너 -->
+    <div style="margin-top:1.5rem;background:rgba(255,235,18,.15);border:1px solid rgba(255,235,18,.3);border-radius:16px;padding:1.1rem 1.5rem;display:flex;align-items:center;gap:1rem;cursor:pointer;transition:background .2s;" onclick="window.open('https://open.kakao.com/o/gjHVquqi','_blank')" onmouseover="this.style.background='rgba(255,235,18,.25)'" onmouseout="this.style.background='rgba(255,235,18,.15)'">
+      <div style="width:40px;height:40px;background:#ffe812;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;">💬</div>
+      <div>
+        <div style="font-weight:800;color:#fff;font-size:.9rem;">카카오톡 오픈채팅방에서 실시간 상담</div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.7);">https://open.kakao.com/o/gjHVquqi</div>
+      </div>
+      <div style="margin-left:auto;background:#ffe812;color:#391b1b;padding:.4rem 1rem;border-radius:99px;font-size:.8rem;font-weight:800;">채팅 →</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+  <div style="max-width:1200px;margin:0 auto;padding:0 1.5rem;text-align:center;">
+    <h2>지금 바로 문의하세요!</h2>
+    <p>궁금한 과정, 수강료, 일정 등 무엇이든 편하게 물어보세요.<br/>대표 박형종이 직접 상담해 드립니다.</p>
+    <div class="cta-btns">
+      <a href="tel:0559021356" class="cw">☎ 055-902-1356</a>
+      <a href="login.html" class="cg">🔑 로그인 / 수강신청</a>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="s-badge">CONTACT</span>
+      <h2>오시는 길 & 연락처</h2>
+      <p>방문 상담도 환영합니다</p>
+      <div class="bar"></div>
+    </div>
+    <div class="contact-wrap">
+      <div class="c-info">
+        <h3>한국자아실현협회</h3>
+        <div class="c-row"><div class="c-ico">📍</div><div><div class="lbl">주소</div><div class="val">경남 김해시 선지로85<br/>센텀큐시티아파트상가 101호</div></div></div>
+        <div class="c-row"><div class="c-ico">☎</div><div><div class="lbl">전화번호</div><div class="val"><a href="tel:0559021356">055-902-1356</a></div></div></div>
+        <div class="c-row"><div class="c-ico">📱</div><div><div class="lbl">휴대전화</div><div class="val"><a href="tel:01045549110">010-4554-9110</a></div></div></div>
+        <div class="c-row"><div class="c-ico">👤</div><div><div class="lbl">대표</div><div class="val">박형종</div></div></div>
+        <div class="c-row"><div class="c-ico">🕐</div><div><div class="lbl">운영시간</div><div class="val">평일 09:00 ~ 18:00<br/><span style="font-size:.82rem;color:var(--text-muted);">주말·공휴일 휴무 (사전 예약 가능)</span></div></div></div>
+      </div>
+      <div class="map-box">
+        <div>
+          <span>📍</span>
+          <strong>경남 김해시 선지로85</strong><br/>
+          센텀큐시티아파트상가 101호<br/><br/>
+          <span style="font-size:.85rem;">☎ 055-902-1356으로 문의하시면<br/>자세한 안내를 드립니다.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="f-brand">
+      <div class="logo">
+        <div class="logo-icon" style="width:40px;height:40px;font-size:1.1rem;background:var(--purple-mid);">자</div>
+        <div class="logo-text">
+          <div class="main">한국자아실현협회</div>
+          <div class="sub">Korea Self-Actualization Association</div>
+        </div>
+      </div>
+      <p>경남 김해시 선지로85 센텀큐시티아파트상가 101호<br/>대표: 박형종 &nbsp;|&nbsp; TEL: 055-902-1356 &nbsp;|&nbsp; HP: 010-4554-9110</p>
+      <div class="f-tel"><a href="tel:0559021356">☎ 055-902-1356</a></div>
+    </div>
+    <div class="f-col">
+      <h4>교육 과정</h4>
+      <ul>
+        <li><a href="#">청소·방역과정</a></li>
+        <li><a href="#">실버과정</a></li>
+        <li><a href="#">심리과정</a></li>
+        <li><a href="#">IT과정</a></li>
+        <li><a href="#">사회복지과정</a></li>
+        <li><a href="#">뷰티과정</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>AI 자동화</h4>
+      <ul>
+        <li><a href="#">AI자동화블로그</a></li>
+        <li><a href="#">AI자동화유튜브</a></li>
+        <li><a href="#">AI자동화인스타</a></li>
+        <li><a href="#">AI자동화쇼츠</a></li>
+        <li><a href="#">AI자동화네이버</a></li>
+        <li><a href="#">AI자동화티스토리</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>협회 안내</h4>
+      <ul>
+        <li><a href="#">협회 소개</a></li>
+        <li><a href="notice.html">공지사항</a></li>
+        <li><a href="login.html">로그인</a></li>
+        <li><a href="login.html">회원가입</a></li>
+        <li><a href="#contact">오시는 길</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 한국자아실현협회. All rights reserved. | 대표 박형종</span>
+    <span>
+      <a href="privacy.html" style="color:rgba(255,255,255,.65);margin-right:.5rem;">개인정보처리방침</a>
+      |<a href="terms.html" style="color:rgba(255,255,255,.65);margin-left:.5rem;margin-right:.5rem;">이용약관</a>
+      |<a href="admin.html" style="color:rgba(255,255,255,.25);margin-left:.5rem;font-size:.7rem;" title="관리자">관리자</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  /* ── SLIDER ── */
+  let cur = 0, total = 3, timer;
+  const sl = document.getElementById('slides');
+  const dots = document.querySelectorAll('.dot');
+  function updateSlider() {
+    sl.style.transform = `translateX(-${cur * 100}%)`;
+    dots.forEach((d,i) => d.classList.toggle('active', i === cur));
+  }
+  function moveSlide(d) { cur = (cur + d + total) % total; updateSlider(); resetTimer(); }
+  function goSlide(i)   { cur = i; updateSlider(); resetTimer(); }
+  function resetTimer() { clearInterval(timer); timer = setInterval(() => moveSlide(1), 5000); }
+  timer = setInterval(() => moveSlide(1), 5000);
+
+  /* ── TABS ── */
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  /* ── MOBILE NAV ── */
+  function openMobileNav()  { document.getElementById('mobileNav').classList.add('open'); }
+  function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+
+  /* ── 빠른 수강신청 폼 ── */
+  async function submitQuickForm() {
+    const n  = document.getElementById('qf-name').value.trim();
+    const ph = document.getElementById('qf-phone').value.trim();
+    if (!n || !ph) { alert('이름과 연락처는 필수입니다.'); return; }
+    const course = document.getElementById('qf-course').value;
+    const em  = document.getElementById('qf-email').value.trim();
+    const msg = document.getElementById('qf-msg').value.trim();
+    const d = new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'2-digit',day:'2-digit'}).replace(/\./g,'-').replace(/ /g,'').replace(/-$/,'');
+    /* localStorage 저장 */
+    const arr = JSON.parse(localStorage.getItem('ksa_enrollments')||'[]');
+    arr.unshift({id:Date.now(),name:n,phone:ph,email:em,course:course||'상담 후 결정',price:'',msg,date:d,status:'접수완료'});
+    localStorage.setItem('ksa_enrollments', JSON.stringify(arr));
+    /* 이메일 알림 */
+    try {
+      await fetch('https://formsubmit.co/ajax/phjcom3@gmail.com', {
+        method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({_subject:`[한국자아실현협회] 빠른신청: ${n}${course?' - '+course:''}`,name:n,email:em||'phjcom3@gmail.com',message:`이름:${n}\n연락처:${ph}\n관심과정:${course||'-'}\n이메일:${em||'-'}\n문의:${msg||'-'}\n일자:${d}\n\n카카오톡: https://open.kakao.com/o/gjHVquqi`})
+      });
+    } catch(e) {}
+    /* 완료 표시 */
+    document.getElementById('quickFormBody').style.display = 'none';
+    document.getElementById('quickFormMsg').style.display = 'block';
+  }
+
+  /* ── 3D CARD TILT (마우스 추적 3D 기울기) ── */
+  (function(){
+    const cards = document.querySelectorAll('.c-card');
+    cards.forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        const rotY = x * 18, rotX = -y * 18;
+        card.style.transform = `perspective(700px) rotateY(${rotY}deg) rotateX(${rotX}deg) translateZ(14px) scale(1.03)`;
+        card.style.boxShadow = `${-x*18}px ${-y*18}px 36px rgba(108,62,182,.2), 0 4px 12px rgba(108,62,182,.1)`;
+        card.style.borderColor = card.classList.contains('ai') ? 'var(--gold)' : 'var(--purple-mid)';
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+        card.style.boxShadow = '';
+        card.style.borderColor = '';
+      });
+    });
+
+    /* 로고 3D 호버 */
+    const logoIcon = document.querySelector('.logo-icon');
+    if (logoIcon) {
+      const logoEl = document.querySelector('.logo');
+      logoEl.addEventListener('mousemove', e => {
+        const r = logoIcon.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        logoIcon.style.transform = `perspective(300px) rotateY(${x*25}deg) rotateX(${-y*25}deg) scale(1.08)`;
+        logoIcon.style.transition = 'none';
+      });
+      logoEl.addEventListener('mouseleave', () => {
+        logoIcon.style.transform = '';
+        logoIcon.style.transition = 'transform .4s ease';
+      });
+    }
+
+    /* 플로팅 버튼 3D */
+    const floatCall = document.querySelector('.float-call');
+    if (floatCall) {
+      floatCall.addEventListener('mousemove', e => {
+        const r = floatCall.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        floatCall.style.transform = `perspective(200px) rotateY(${x*20}deg) rotateX(${-y*20}deg) scale(1.06)`;
+      });
+      floatCall.addEventListener('mouseleave', () => { floatCall.style.transform = ''; });
+    }
+  })();
+
+  /* ── 스마트 헤더: 로그인 상태에 따라 버튼 전환 ── */
+  (function() {
+    const stored = sessionStorage.getItem('user');
+    if (!stored) return;
+    try {
+      const u = JSON.parse(stored);
+      /* 헤더 로그인 버튼 → 마이페이지 */
+      const loginBtn = document.querySelector('.btn-login');
+      if (loginBtn) {
+        loginBtn.textContent = '👤 ' + (u.name || '마이페이지');
+        loginBtn.href = 'mypage.html';
+        loginBtn.style.background = 'var(--purple-light)';
+        loginBtn.style.color = 'var(--purple-dark)';
+      }
+      /* 모바일 nav 로그인 → 마이페이지 */
+      const mobileLogin = document.querySelector('nav a[href="login.html"]');
+      if (mobileLogin) { mobileLogin.textContent = '마이페이지'; mobileLogin.href = 'mypage.html'; }
+    } catch(e) {}
+  })();
+
+/* ═══════════════════════════════════════════════════
+   ✦ 3D 파스텔 도형 물리 배경 (마우스 충돌·추적)
+═══════════════════════════════════════════════════ */
+(function(){
+  'use strict';
+  const W = () => window.innerWidth, H = () => window.innerHeight;
+  let MX = W()/2, MY = H()/2;
+
+  /* 컨테이너 */
+  const C = document.createElement('div');
+  C.id = 'bgShapes';
+  C.style.cssText = 'position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;';
+  document.body.insertBefore(C, document.body.firstChild);
+
+  /* 파스텔 글로우 색상 팔레트 */
+  const PAL = [
+    {f:'rgba(200,150,255,.18)',r:'180,110,255'}, // 라벤더
+    {f:'rgba(130,195,255,.18)',r:'100,170,255'}, // 스카이
+    {f:'rgba(255,180,140,.18)',r:'255,140,90'},  // 피치
+    {f:'rgba(120,255,210,.18)',r:'80,220,170'},  // 민트
+    {f:'rgba(255,160,200,.18)',r:'255,110,180'}, // 핑크
+    {f:'rgba(255,235,130,.18)',r:'255,200,60'},  // 샴페인
+    {f:'rgba(160,255,240,.18)',r:'100,240,210'}, // 아쿠아
+    {f:'rgba(220,180,255,.18)',r:'190,130,255'}, // 퍼플
+  ];
+
+  /* CSS 3D 큐브 생성 */
+  function makeCube(sz, col) {
+    const wrap = document.createElement('div');
+    wrap.style.cssText = `position:absolute;width:${sz}px;height:${sz}px;transform-style:preserve-3d;will-change:transform;`;
+    const h = sz/2;
+    const faces = [
+      `translateZ(${h}px)`,
+      `translateZ(-${h}px) rotateY(180deg)`,
+      `translateX(-${h}px) rotateY(-90deg)`,
+      `translateX(${h}px) rotateY(90deg)`,
+      `translateY(-${h}px) rotateX(90deg)`,
+      `translateY(${h}px) rotateX(-90deg)`,
+    ];
+    const bright = [.38,.22,.30,.30,.26,.26];
+    faces.forEach((tf,i) => {
+      const f = document.createElement('div');
+      f.style.cssText = `position:absolute;width:${sz}px;height:${sz}px;background:rgba(${col.r},${bright[i]});border:1px solid rgba(${col.r},.45);box-shadow:inset 0 0 ${sz*.25}px rgba(${col.r},.35);transform:${tf};`;
+      wrap.appendChild(f);
+    });
+    wrap.style.filter = `drop-shadow(0 0 ${sz*.5}px rgba(${col.r},.5)) drop-shadow(0 0 ${sz*1.2}px rgba(${col.r},.25))`;
+    return wrap;
+  }
+
+  /* 일반 도형 생성 */
+  function makeFlat(type, sz, col) {
+    const el = document.createElement('div');
+    const g1=`rgba(${col.r},.55)`, g2=`rgba(${col.r},.25)`, g3=`rgba(${col.r},.1)`;
+    const glowSz = sz*.7;
+    let extra = '';
+    if (type==='circle')   extra = 'border-radius:50%;';
+    if (type==='square')   extra = 'border-radius:10%;';
+    if (type==='squoval')  extra = 'border-radius:30%;';
+    if (type==='triangle') extra = `clip-path:polygon(50% 0%,0% 100%,100% 100%);box-shadow:none !important;filter:drop-shadow(0 0 ${glowSz*.5}px ${g1}) drop-shadow(0 0 ${glowSz}px ${g2});`;
+    if (type==='diamond')  extra = `clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);`;
+    if (type==='hexagon')  extra = `clip-path:polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%);`;
+    if (type==='star')     extra = `clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);`;
+    if (type==='pentagon') extra = `clip-path:polygon(50% 0%,100% 38%,82% 100%,18% 100%,0% 38%);`;
+    if (type==='ring') {
+      el.style.cssText = `position:absolute;width:${sz}px;height:${sz}px;border-radius:50%;border:${Math.max(3,sz*.1)}px solid rgba(${col.r},.55);box-shadow:0 0 ${glowSz*.6}px ${g1},0 0 ${glowSz*1.2}px ${g2},inset 0 0 ${glowSz*.4}px ${g2};will-change:transform;background:transparent;`;
+      return el;
+    }
+    el.style.cssText = `position:absolute;width:${sz}px;height:${sz}px;background:${col.f};border:1px solid rgba(${col.r},.4);box-shadow:0 0 ${glowSz*.6}px ${g1},0 0 ${glowSz*1.3}px ${g2},0 0 ${glowSz*2.5}px ${g3},inset 0 0 ${glowSz*.3}px rgba(255,255,255,.15);will-change:transform;${extra}`;
+    return el;
+  }
+
+  /* Particle 클래스 */
+  class P {
+    constructor() {
+      const types = ['circle','ring','square','squoval','triangle','diamond','hexagon','star','pentagon','cube'];
+      this.type = types[Math.floor(Math.random()*types.length)];
+      this.sz   = 24 + Math.random()*60;
+      this.col  = PAL[Math.floor(Math.random()*PAL.length)];
+      this.ox   = Math.random()*(W()-this.sz);
+      this.oy   = Math.random()*(H()-this.sz);
+      this.x=this.ox; this.y=this.oy;
+      this.vx=(Math.random()-.5)*.35; this.vy=(Math.random()-.5)*.35;
+      this.rz=Math.random()*360; this.rx=0; this.ry=0;
+      this.trx=0; this.try_=0;
+      this.rs=(Math.random()-.5)*.55;
+      this.depth=.3+Math.random()*.7;
+      this.el = this.type==='cube' ? makeCube(this.sz,this.col) : makeFlat(this.type,this.sz,this.col);
+      this.el.style.opacity = (.2+this.depth*.4).toFixed(2);
+      C.appendChild(this.el);
+    }
+    step(){
+      const cx=this.x+this.sz/2, cy=this.y+this.sz/2;
+      const dx=MX-cx, dy=MY-cy;
+      const d=Math.sqrt(dx*dx+dy*dy)||1;
+      const R=85+this.sz*.45;
+
+      /* 충돌 반발 */
+      if(d<R){
+        const f=Math.pow((R-d)/R,1.7)*15;
+        this.vx-=(dx/d)*f; this.vy-=(dy/d)*f;
+      }
+      /* 원점 스프링 */
+      this.vx+=(this.ox-this.x)*.013; this.vy+=(this.oy-this.y)*.013;
+      /* 마찰 */
+      this.vx*=.905; this.vy*=.905;
+      /* 이동 */
+      this.x+=this.vx; this.y+=this.vy;
+
+      /* 시선 추적 (Look-At) */
+      const prox=Math.max(0,1-d/480);
+      const ang=Math.atan2(dy,dx);
+      this.trx=-Math.sin(ang)*34*prox;
+      this.try_=Math.cos(ang)*34*prox;
+      this.rx+=(this.trx-this.rx)*.08;
+      this.ry+=(this.try_-this.ry)*.08;
+      this.rz+=this.rs;
+
+      const sc=(.45+this.depth*.55).toFixed(3);
+      this.el.style.transform=
+        `translate3d(${this.x.toFixed(1)}px,${this.y.toFixed(1)}px,0) `+
+        `perspective(550px) `+
+        `rotateX(${this.rx.toFixed(1)}deg) `+
+        `rotateY(${this.ry.toFixed(1)}deg) `+
+        `rotateZ(${this.rz.toFixed(1)}deg) `+
+        `scale(${sc})`;
+    }
+  }
+
+  /* 도형 22개 생성 */
+  const particles = Array.from({length:22},()=>new P());
+
+  /* 마우스/터치 추적 */
+  document.addEventListener('mousemove',e=>{MX=e.clientX;MY=e.clientY;},{passive:true});
+  document.addEventListener('touchmove',e=>{MX=e.touches[0].clientX;MY=e.touches[0].clientY;},{passive:true});
+
+  /* 애니메이션 루프 */
+  (function loop(){particles.forEach(p=>p.step());requestAnimationFrame(loop);})();
+
+  /* 리사이즈 재배치 */
+  window.addEventListener('resize',()=>particles.forEach(p=>{
+    p.ox=Math.random()*(W()-p.sz); p.oy=Math.random()*(H()-p.sz);
+  }));
+})();
+</script>
+
+</body>
+</html>

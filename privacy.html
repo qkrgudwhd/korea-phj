@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>개인정보처리방침 | 한국자아실현협회</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; color: #222; background: #fff; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    :root {
+      --purple-dark:#3b1f6e; --purple-main:#6c3eb6; --purple-mid:#8b5cf6;
+      --purple-light:#ede9fe; --gold:#d4a43a; --gray-bg:#f7f5ff; --text-muted:#6b7280;
+    }
+
+    /* TOPBAR */
+    .topbar { background:var(--purple-dark); color:rgba(255,255,255,.75); font-size:.78rem; padding:.42rem 0; }
+    .topbar .inner { max-width:1200px; margin:0 auto; padding:0 1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem; }
+    .topbar .left { display:flex; gap:1.5rem; align-items:center; }
+    .topbar .right { display:flex; gap:1rem; }
+    .topbar a { color:rgba(255,255,255,.75); } .topbar a:hover { color:#fff; }
+    .topbar .phone { color:var(--gold); font-weight:700; }
+
+    /* HEADER */
+    header { position:sticky; top:0; z-index:1000; background:#fff; box-shadow:0 2px 14px rgba(108,62,182,.13); }
+    .header-inner { max-width:1200px; margin:0 auto; padding:0 1.5rem; display:flex; align-items:center; justify-content:space-between; height:72px; gap:1rem; }
+    .logo { display:flex; align-items:center; gap:.85rem; flex-shrink:0; }
+    .logo-icon { width:48px; height:48px; background:var(--purple-main); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.25rem; font-weight:900; transition:transform .3s ease; }
+    .logo:hover .logo-icon { transform:perspective(200px) rotateY(20deg) scale(1.08); }
+    .logo-text .main { font-size:1.08rem; font-weight:900; color:var(--purple-dark); }
+    .logo-text .sub { font-size:.67rem; color:var(--text-muted); letter-spacing:.04em; }
+    .header-nav { display:flex; gap:.5rem; }
+    .header-nav a { padding:.5rem 1rem; border-radius:8px; font-size:.85rem; font-weight:700; color:#555; transition:background .2s,color .2s,transform .25s cubic-bezier(.34,1.4,.64,1); }
+    .header-nav a:hover { background:var(--purple-light); color:var(--purple-main); transform:translateY(-2px); }
+    .btn-home { background:linear-gradient(135deg,var(--purple-main),var(--purple-dark)); color:#fff !important; padding:.48rem 1.2rem !important; border-radius:99px !important; box-shadow:0 3px 12px rgba(108,62,182,.3); }
+    .btn-home:hover { transform:translateY(-3px) scale(1.04) !important; box-shadow:0 8px 22px rgba(108,62,182,.4) !important; }
+    .hamburger { display:none; background:none; border:none; font-size:1.5rem; cursor:pointer; }
+    .mobile-nav { display:none; position:fixed; inset:0; background:var(--purple-dark); z-index:2000; flex-direction:column; padding:2rem 1.5rem; gap:1rem; }
+    .mobile-nav.open { display:flex; }
+    .mobile-nav a { color:#fff; font-size:1.1rem; font-weight:700; padding:.6rem 0; border-bottom:1px solid rgba(255,255,255,.1); }
+    .mobile-close { background:none; border:none; color:#fff; font-size:1.6rem; cursor:pointer; align-self:flex-end; margin-bottom:1rem; }
+
+    /* PAGE HERO */
+    .page-hero { background:linear-gradient(-45deg,#0d0020,#1a0a33,#3b1f6e,#5b1fa8,#1a0a33); background-size:400% 400%; animation:heroGrad 14s ease infinite; padding:4rem 1.5rem; text-align:center; color:#fff; position:relative; overflow:hidden; }
+    @keyframes heroGrad { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+    .page-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 55% 70% at 78% 48%,rgba(212,164,58,.18) 0%,transparent 65%); }
+    .page-hero::after { content:''; position:absolute; inset:0; background-image:radial-gradient(1px 1px at 20% 30%,rgba(255,255,255,.35) 0%,transparent 100%),radial-gradient(2px 2px at 65% 20%,rgba(255,255,255,.25) 0%,transparent 100%),radial-gradient(1px 1px at 85% 60%,rgba(255,255,255,.3) 0%,transparent 100%); animation:twinkle 6s ease-in-out infinite alternate; pointer-events:none; }
+    @keyframes twinkle { from{opacity:.6} to{opacity:1} }
+    .page-hero .inner { position:relative; z-index:1; }
+    .page-hero .badge { display:inline-block; background:var(--gold); color:#fff; font-size:.72rem; font-weight:700; letter-spacing:.1em; padding:.28rem .85rem; border-radius:99px; margin-bottom:.9rem; }
+    .page-hero h1 { font-size:2.2rem; font-weight:900; margin-bottom:.6rem; }
+    .page-hero p { font-size:.95rem; opacity:.82; }
+
+    /* BREADCRUMB */
+    .breadcrumb { background:var(--gray-bg); border-bottom:1px solid #e8e0ff; }
+    .breadcrumb .inner { max-width:1200px; margin:0 auto; padding:.7rem 1.5rem; display:flex; align-items:center; gap:.5rem; font-size:.82rem; color:var(--text-muted); }
+    .breadcrumb a:hover { color:var(--purple-main); }
+    .breadcrumb .current { color:var(--purple-main); font-weight:700; }
+
+    /* NAV TABS */
+    .policy-tabs { background:#fff; border-bottom:2px solid var(--purple-light); position:sticky; top:72px; z-index:100; }
+    .policy-tabs .inner { max-width:1200px; margin:0 auto; padding:0 1.5rem; display:flex; gap:.3rem; }
+    .policy-tab { display:inline-block; padding:.75rem 1.4rem; font-size:.88rem; font-weight:700; color:#666; border-bottom:3px solid transparent; margin-bottom:-2px; transition:color .2s,border-color .2s,transform .25s cubic-bezier(.34,1.4,.64,1); cursor:pointer; }
+    .policy-tab:hover { color:var(--purple-main); transform:translateY(-2px); }
+    .policy-tab.active { color:var(--purple-main); border-bottom-color:var(--purple-main); }
+
+    /* CONTENT */
+    .content-wrap { max-width:860px; margin:0 auto; padding:3.5rem 1.5rem 6rem; }
+    .eff-date { background:var(--gray-bg); border-left:4px solid var(--purple-main); padding:1rem 1.5rem; border-radius:0 12px 12px 0; margin-bottom:2.5rem; font-size:.88rem; color:#555; }
+    .eff-date strong { color:var(--purple-dark); }
+
+    /* 조 섹션 */
+    .article { margin-bottom:2.8rem; }
+    .article-title { display:flex; align-items:center; gap:.75rem; font-size:1.1rem; font-weight:900; color:var(--purple-dark); margin-bottom:1.2rem; padding-bottom:.7rem; border-bottom:2px solid var(--purple-light); }
+    .article-num { background:var(--purple-main); color:#fff; font-size:.8rem; font-weight:800; padding:.22rem .75rem; border-radius:99px; flex-shrink:0; }
+    .article-body { font-size:.9rem; line-height:2; color:#444; }
+    .article-body p { margin-bottom:.9rem; }
+    .article-body ul { padding-left:1.2rem; margin-bottom:.9rem; }
+    .article-body ul li { list-style:disc; margin-bottom:.4rem; }
+    .article-body ol { padding-left:1.4rem; margin-bottom:.9rem; }
+    .article-body ol li { list-style:decimal; margin-bottom:.4rem; }
+    .article-body .hl { color:var(--purple-main); font-weight:700; }
+    .article-body table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:.85rem; }
+    .article-body table th { background:var(--purple-dark); color:#fff; padding:.7rem 1rem; text-align:left; font-weight:700; }
+    .article-body table td { padding:.65rem 1rem; border-bottom:1px solid #e8e3f5; vertical-align:top; }
+    .article-body table tr:nth-child(even) td { background:var(--gray-bg); }
+    .article-body .notice-box { background:#fff8f0; border:1.5px solid #fde68a; border-radius:10px; padding:1rem 1.2rem; margin:.8rem 0; }
+    .article-body .notice-box strong { color:#b45309; }
+
+    /* 연락처 카드 */
+    .contact-card { background:linear-gradient(135deg,var(--purple-dark),var(--purple-main)); border-radius:20px; padding:2rem 2.2rem; color:#fff; margin-top:3rem; }
+    .contact-card h3 { font-size:1.1rem; font-weight:900; margin-bottom:1.2rem; color:var(--gold); }
+    .contact-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:.8rem 1.5rem; }
+    .contact-item .lbl { font-size:.75rem; opacity:.7; margin-bottom:.2rem; }
+    .contact-item .val { font-size:.92rem; font-weight:700; }
+    .contact-item a { color:#fff; }
+    .contact-item a:hover { text-decoration:underline; }
+
+    /* FOOTER */
+    footer { background:var(--purple-dark); color:rgba(255,255,255,.75); padding:3rem 1.5rem 1.5rem; }
+    .footer-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:2rem; margin-bottom:2rem; }
+    .f-logo { font-size:1.1rem; font-weight:900; color:#fff; margin-bottom:.5rem; }
+    footer p, footer li a { font-size:.82rem; line-height:1.7; color:rgba(255,255,255,.65); }
+    footer h4 { font-size:.88rem; font-weight:800; color:#fff; margin-bottom:.8rem; }
+    footer li { margin-bottom:.4rem; }
+    footer li a:hover { color:#fff; }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,.12); padding-top:1.2rem; display:flex; justify-content:space-between; font-size:.76rem; flex-wrap:wrap; gap:.5rem; }
+    .footer-bottom a { color:rgba(255,255,255,.6); margin-left:.8rem; }
+    .footer-bottom a:hover { color:#fff; }
+    .footer-bottom a.active { color:var(--gold); font-weight:700; }
+
+    @media(max-width:768px){ .header-nav{display:none;} .hamburger{display:block;} .footer-inner{grid-template-columns:1fr;} .page-hero h1{font-size:1.6rem;} .contact-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+
+<nav class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="closeMobileNav()">✕</button>
+  <a href="index.html">홈</a>
+  <a href="greeting.html">협회소개</a>
+  <a href="course.html">교육과정</a>
+  <a href="notice.html">공지사항</a>
+  <a href="login.html" style="color:var(--gold);">로그인</a>
+  <a href="admin.html" style="color:var(--gold);font-weight:800;">🔐 관리자</a>
+</nav>
+
+<div class="topbar"><div class="inner">
+  <div class="left"><span>대표: 박형종</span><a href="tel:0559021356" class="phone">☎ 055-902-1356</a><a href="tel:01045549110" class="phone">📱 010-4554-9110</a></div>
+  <div class="right"><a href="login.html">로그인</a><a href="login.html">회원가입</a><a href="index.html#contact">오시는 길</a><a href="admin.html" style="color:#d4a43a;font-weight:800;">🔐 관리자</a></div>
+</div></div>
+
+<header><div class="header-inner">
+  <a href="index.html" class="logo">
+    <div class="logo-icon">자</div>
+    <div class="logo-text"><div class="main">한국자아실현협회</div><div class="sub">Korea Self-Actualization Association</div></div>
+  </a>
+  <div class="header-nav">
+    <a href="greeting.html">협회소개</a>
+    <a href="course.html">교육과정</a>
+    <a href="notice.html">공지사항</a>
+    <a href="login.html">로그인</a>
+    <a href="index.html" class="btn-home">🏠 홈으로</a>
+  </div>
+  <button class="hamburger" onclick="openMobileNav()">☰</button>
+</div></header>
+
+<section class="page-hero"><div class="inner">
+  <div class="badge">법적 고지</div>
+  <h1>🔒 개인정보처리방침</h1>
+  <p>한국자아실현협회는 개인정보 보호를 최우선으로 생각합니다</p>
+</div></section>
+
+<div class="breadcrumb"><div class="inner">
+  <a href="index.html">🏠 홈</a> <span>›</span> <span class="current">개인정보처리방침</span>
+</div></div>
+
+<div class="policy-tabs"><div class="inner">
+  <a href="privacy.html" class="policy-tab active">🔒 개인정보처리방침</a>
+  <a href="terms.html" class="policy-tab">📋 이용약관</a>
+</div></div>
+
+<main class="content-wrap">
+
+  <div class="eff-date">
+    <strong>시행일자: 2026년 04월 15일</strong> &nbsp;|&nbsp; 최종 개정일: 2026년 04월 15일
+  </div>
+
+  <div class="article">
+    <div class="article-title"><span class="article-num">제 1 조</span> 개인정보 수집·이용 목적</div>
+    <div class="article-body">
+      <p>한국자아실현협회(이하 "협회")는 다음의 목적을 위하여 개인정보를 처리합니다. 처리하고 있는 개인정보는 다음의 목적 이외의 용도로는 이용되지 않으며, 이용 목적이 변경되는 경우에는 「개인정보 보호법」 제18조에 따라 별도의 동의를 받는 등 필요한 조치를 이행할 예정입니다.</p>
+      <ul>
+        <li><span class="hl">회원 가입 및 관리</span>: 회원 가입 의사 확인, 회원제 서비스 제공, 회원 자격 유지·관리, 서비스 부정 이용 방지, 각종 고지·통지 목적</li>
+        <li><span class="hl">교육 과정 수강 신청 및 관리</span>: 수강 신청 접수, 수강료 결제, 수료증 발급, 출석 관리</li>
+        <li><span class="hl">상담 서비스 제공</span>: 1:1 상담 예약, 문의 답변, 불만 처리</li>
+        <li><span class="hl">마케팅 및 광고</span>: 신규 과정 안내, 이벤트 및 할인 정보 제공 (동의한 경우에 한함)</li>
+        <li><span class="hl">소셜 로그인</span>: 구글(Google) 및 네이버(Naver) OAuth 인증을 통한 간편 로그인</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="article">
+    <div class="article-title"><span class="article-num">제 2 조</span> 수집하는 개인정보 항목</div>
+    <div class="article-body">
+      <table>
+        <thead>
+          <tr><th>구분</th><th>수집 항목</th><th>수집 방법</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>회원 가입 (이메일)</td><td>이름, 이메일, 비밀번호(암호화), 휴대폰 번호</td><td>홈페이지 직접 입력</td></tr>
+          <tr><td>구글 소셜 로그인</td><td>이름, 이메일 주소, 프로필 사진</td><td>Google OAuth 인증</td></tr>
+          <tr><td>네이버 소셜 로그인</td><td>이름, 이메일 주소, 프로필 사진</td><td>Naver OAuth 인증</td></tr>
+          <tr><td>수강 신청</td><td>이름, 연락처, 주소(수료증 발송 시), 결제 정보</td><td>수강 신청서 작성</td></tr>
+          <tr><td>상담 예약</td><td>이름, 연락처, 상담 희망 일시·내용</td><td>상담 예약 폼</td></tr>
+          <tr><td>자동 수집</td><td>접속 IP, 쿠키, 접속 로그, 서비스 이용 기록</td><td>자동 수집</td></tr>
+        </tbody>
+      </table>
+      <div class="notice-box">
+        <strong>⚠️ 중요:</strong> 협회는 만 14세 미만 아동의 개인정보를 수집하지 않습니다. 만 14세 미만인 경우 서비스 이용이 제한됩니다.
+      </div>
+    </div>
+  </div>
+
+  <div class="article">
+    <div class="article-title"><span class="article-num">제 3 조</span> 개인정보 보유 및 이용 기간</div>
+    <div class="article-body">
+      <p>협회는 개인정보 수집·이용 목적이 달성된 후에는 해당 정보를 지체 없이 파기합니다. 단, 관련 법령에 의해 보존할 필요가 있는 경우 아래와 같이 보존합니다.</p>
+      <table>
+        <thead>
+          <tr><th>보유 항목</th><th>보유 기간</th><th>관련 법령</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>회원 정보</td><td>회원 탈퇴 시까지</td><td>-</td></tr>
+          <tr><td>계약 또는 청약 철회에 관한 기록</td><td>5년</td><td>전자상거래 등에서의 소비자보호에 관한 법률</td></tr>
+          <tr><td>대금 결제 및 재화 공급에 관한 기록</td><td>5년</td><td>전자상거래 등에서의 소비자보호에 관한 법률</td></tr>
+          <tr><td>소비자 불만 또는 분쟁 처리에 관한 기록</td><td>3년</td><td>전자상거래 등에서의 소비자보호에 관한 법률</td></tr>
+          <tr><td>접속 로그, 접속 IP 정보</td><td>3개월</td><td>통신비밀보호법</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="article">
+    <div class="article-title"><span class="article-num">제 4 조</span> 개인정보의 제3자 제공</div>
+    <div class="article-body">
+      <p>협회는 원칙적으로 이용자의 개인정보를 외부에 제공하지 않습니다. 다만, 아래의 경우에는 예외로 합니다.</p>
+      <ul>
+        <li>이용자가 사전에 동의한 경우</li>
+        <li>법령의 규정에 의거하거나, 수사 목적으로 법령에 정해진 절차와 방법에 따라 수사기관의 요구가 있는 경우</li>
+        <li>수료증 발급 및 자격증 신청을 위해 관련 기관에 필요 최소 정보를 제공하는 경우 (사전 고지 및 동의)</li>
+      </ul>
+      <p>현재 협회는 아래와 같이 소셜 로그인 제공업체를 활용합니다.</p>
+      <table>
+        <thead>
+          <tr><th>제공 업체</th><th>제공 목적</th><th>제공 항목</th><th>보유 기간</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Google LLC</td><td>소셜 로그인 인증</td><td>이름, 이메일, 프로필 사진</td><td>인증 완료 즉시</td></tr>
+          <tr><td>네이버(주)</td><td>소셜 로그인 인증</td><td>이름, 이메일, 프로필 사진</td><td>인증 완료 즉시</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="article">
+    <div class="article-title"><span class="article-num">제 5 조</span> 개인정보 처리 위탁</div>
+    <div class="article-body">
+      <p>협회는 원활한 개인정보 업무처리를 위하여 다음과 같이 개인정보 처리업무를 위탁하고 있습니다.</p>
+      <table>
+        <thead>
+          <tr><th>수탁자</th><th>위탁 업무</th><th>보유 및 이용 기간</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>결제 대행사 (PG사)</td><td>수강료 결제 처리 및 환불</td><td>거래 종료 후 5년</td></tr>
+          <tr><td>문자/이메일 발송 서비스</td><td>수강 안내, 공지사항, 이벤트 알림 발송</td><td>위탁 계약 종료 시까지</td></tr>
+        </tbody>
+      </table>
+      <p>협회는 위탁계약 체결 시 「개인정보 보호법」 제26조에 따라 위탁업무 수행 목적 외 개인정보 처리금지, 기술적·관리적 보호조치, 재위탁 제한, 수탁자에 대한 관리·감독, 손해배상 등 책임에 관한 사항을 계약서 등 문서에 명시하고 있습니다.</p>
+    </div>
+  </div>
+
+  <div class="article">
+    <div class="article-title"><span class="article-num">제 6 조</span> 이용자 및 법정대리인의 권리·의무</div>
+    <div class="article-body">
+      <p>이용자 및 법정대리인은 협회에 대해 언제든지 다음 각 호의 개인정보 보호 관련 권리를 행사할 수 있습니다.</p>
+      <ol>
+        <li>개인정보 <span class="hl">열람 요구</span></li>
+        <li>오류 등이 있을 경우 <span class="hl">정정 요구</span></li>
+        <li>개인정보 <span class="hl">삭제 요구</span></li>
+        <li>개인정보 처리 <span class="hl">정지 요구</span></li>
+      </ol>
+      <p>위에 따른 권리 행사는 협회에 대해 「개인정보 보호법」 시행령 제41조 제1항에 따라 서면, 전자우편, 모사전송(FAX) 등을 통하여 하실 수 있으며, 협회는 이에 대해 지체 없이 조치하겠습니다.</p>
+      <div class="notice-box">
+        <strong>📌 권리 행사 방법:</strong> 마이페이지 → 내 정보 수정 메뉴에서 직접 수정·삭제하거나, 아래 개인정보 보호책임자에게 연락하시기 바랍니다.
+      </div>
+    </div>
+  </div>
+
+  <div class="article">
+    <div class="article-title"><span class="article-num">제 7 조</span> 쿠키(Cookie) 운영 및 거부</div>
+    <div class="article-body">
+      <p>협회는 이용자에게 개별적인 맞춤 서비스를 제공하기 위해 이용 정보를 저장하고 수시로 불러오는 '쿠키(cookie)'를 사용합니다.</p>
+      <p>쿠키는 웹사이트를 운영하는 데 이용되는 서버가 이용자의 컴퓨터 브라우저에게 보내는 소량의 정보이며 이용자 컴퓨터의 하드디스크에 저장되기도 합니다.</p>
+      <ul>
+        <li><span class="hl">쿠키의 사용 목적:</span> 이용자가 방문한 각 서비스와 웹 사이트들에 대한 방문 및 이용 형태, 보안 접속 여부 등을 파악하여 이용자에게 최적화된 정보 제공을 위해 사용됩니다.</li>
+        <li><span class="hl">쿠키 설치·운영 및 거부:</span> 웹브라우저 상단의 도구 > 인터넷 옵션 > 개인정보 메뉴의 옵션 설정을 통해 쿠키 저장을 거부할 수 있습니다.</li>
+      </ul>
+      <div class="notice-box">
+        <strong>⚠️ 주의:</strong> 쿠키 저장을 거부할 경우 맞춤형 서비스 이용에 어려움이 발생할 수 있습니다.
+      </div>
+    </div>
+  </div>
+
+  <div class="article">
+    <div class="article-title"><span class="article-num">제 8 조</span> 개인정보의 파기 절차 및 방법</div>
+    <div class="article-body">
+      <p>협회는 개인정보 보유 기간의 경과, 처리 목적 달성 등 개인정보가 불필요하게 되었을 때에는 지체없이 해당 개인정보를 파기합니다.</p>
+      <ul>
+        <li><span class="hl">전자적 파일 형태:</span> 복구 및 재생되지 않도록 기술적 방법으로 영구삭제</li>
+        <li><span class="hl">종이 문서 형태:</span> 분쇄기로 분쇄하거나 소각하여 처리</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="article">
+    <div class="article-title"><span class="article-num">제 9 조</span> 개인정보 보호를 위한 기술적·관리적 대책</div>
+    <div class="article-body">
+      <p>협회는 개인정보 처리 시스템 등의 개인정보에 대한 접근권한을 최소화하고 아래와 같은 기술적·관리적 보호 조치를 시행하고 있습니다.</p>
+      <ul>
+        <li><span class="hl">비밀번호 암호화:</span> 이용자 비밀번호는 단방향 암호화(해시)하여 저장·관리됩니다.</li>
+        <li><span class="hl">해킹 등에 대비한 대책:</span> 외부 침입을 차단하기 위해 보안 프로그램을 설치하고 주기적으로 갱신·점검합니다.</li>
+        <li><span class="hl">개인정보 접근 제한:</span> 개인정보를 처리하는 담당자를 최소화하고, 비밀 유지 의무를 부과하고 있습니다.</li>
+        <li><span class="hl">HTTPS/SSL 적용:</span> 전송 중 데이터를 암호화하여 보호합니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="article">
+    <div class="article-title"><span class="article-num">제 10 조</span> 개인정보 보호책임자</div>
+    <div class="article-body">
+      <p>협회는 개인정보 처리에 관한 업무를 총괄해서 책임지고, 개인정보 처리와 관련한 이용자의 불만처리 및 피해구제 등을 위하여 아래와 같이 개인정보 보호책임자를 지정하고 있습니다.</p>
+    </div>
+    <div class="contact-card">
+      <h3>🛡️ 개인정보 보호책임자</h3>
+      <div class="contact-grid">
+        <div class="contact-item"><div class="lbl">성명</div><div class="val">박형종</div></div>
+        <div class="contact-item"><div class="lbl">직책</div><div class="val">대표 (개인정보 보호책임자)</div></div>
+        <div class="contact-item"><div class="lbl">전화번호</div><div class="val"><a href="tel:0559021356">055-902-1356</a></div></div>
+        <div class="contact-item"><div class="lbl">휴대폰</div><div class="val"><a href="tel:01045549110">010-4554-9110</a></div></div>
+        <div class="contact-item"><div class="lbl">이메일</div><div class="val"><a href="mailto:phjcom3@gmail.com">phjcom3@gmail.com</a></div></div>
+        <div class="contact-item"><div class="lbl">주소</div><div class="val">경남 김해시 선지로85 센텀큐시티아파트상가 101호</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="article">
+    <div class="article-title"><span class="article-num">제 11 조</span> 권익침해 구제 방법</div>
+    <div class="article-body">
+      <p>이용자는 아래의 기관에 대해 개인정보 침해에 대한 피해구제, 상담 등을 문의하실 수 있습니다.</p>
+      <table>
+        <thead><tr><th>기관명</th><th>연락처</th><th>홈페이지</th></tr></thead>
+        <tbody>
+          <tr><td>개인정보분쟁조정위원회</td><td>☎ (국번없이) 1833-6972</td><td>www.kopico.go.kr</td></tr>
+          <tr><td>개인정보침해신고센터</td><td>☎ (국번없이) 118</td><td>privacy.kisa.or.kr</td></tr>
+          <tr><td>대검찰청 사이버수사과</td><td>☎ (국번없이) 1301</td><td>www.spo.go.kr</td></tr>
+          <tr><td>경찰청 사이버수사국</td><td>☎ (국번없이) 182</td><td>ecrm.cyber.go.kr</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="article">
+    <div class="article-title"><span class="article-num">부 칙</span> 개인정보처리방침 변경</div>
+    <div class="article-body">
+      <p>이 개인정보처리방침은 <span class="hl">2026년 04월 15일</span>부터 적용됩니다.</p>
+      <p>이전 개인정보처리방침은 아래에서 확인하실 수 있습니다.</p>
+      <ul>
+        <li>이전 개인정보처리방침 (2023. 06. 01 ~ 2026. 04. 14) — 문의 시 제공</li>
+      </ul>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div><div class="f-logo">🎓 한국자아실현협회</div><p>자기계발·직업교육·AI 자동화 전문<br>경남 김해시 선지로85 센텀큐시티아파트상가 101호<br>☎ 055-902-1356 / 📱 010-4554-9110</p></div>
+    <div><h4>협회소개</h4><ul><li><a href="greeting.html">인사말</a></li><li><a href="history.html">설립목적&연혁</a></li><li><a href="organization.html">조직구성</a></li></ul></div>
+    <div><h4>교육과정</h4><ul><li><a href="course.html">전체 과정</a></li><li><a href="course-ai.html">AI자동화과정</a></li><li><a href="course-psy.html">심리상담과정</a></li></ul></div>
+    <div><h4>이용안내</h4><ul><li><a href="notice.html">공지사항</a></li><li><a href="login.html">로그인/회원가입</a></li><li><a href="privacy.html">개인정보처리방침</a></li><li><a href="terms.html">이용약관</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 한국자아실현협회. All rights reserved. | 대표 박형종</span>
+    <span><a href="privacy.html" class="active">개인정보처리방침</a><a href="terms.html">이용약관</a></span>
+  </div>
+</footer>
+
+<script>
+  function openMobileNav(){document.getElementById('mobileNav').classList.add('open');}
+  function closeMobileNav(){document.getElementById('mobileNav').classList.remove('open');}
+  /* 3D 섹션 호버 */
+  document.querySelectorAll('.article').forEach(a=>{
+    a.addEventListener('mouseenter',()=>{a.style.transition='transform .3s ease';a.style.transform='translateX(4px)';});
+    a.addEventListener('mouseleave',()=>{a.style.transform='';});
+  });
+  /* ✦ 3D 파스텔 도형 물리 배경 */
+  (function(){
+    'use strict';
+    const W=()=>window.innerWidth,H=()=>window.innerHeight;
+    let MX=W()/2,MY=H()/2;
+    const C=document.createElement('div');
+    C.style.cssText='position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;';
+    document.body.insertBefore(C,document.body.firstChild);
+    const PAL=[{f:'rgba(200,150,255,.14)',r:'180,110,255'},{f:'rgba(130,195,255,.14)',r:'100,170,255'},{f:'rgba(255,180,140,.14)',r:'255,140,90'},{f:'rgba(120,255,210,.14)',r:'80,220,170'},{f:'rgba(255,160,200,.14)',r:'255,110,180'},{f:'rgba(255,235,130,.14)',r:'255,200,60'},{f:'rgba(160,255,240,.14)',r:'100,240,210'},{f:'rgba(220,180,255,.14)',r:'190,130,255'}];
+    function makeFlat(type,sz,col){const el=document.createElement('div');const g1=`rgba(${col.r},.55)`,g2=`rgba(${col.r},.22)`,gs=sz*.7;const m={circle:'border-radius:50%;',ring:`border-radius:50%;border:${Math.max(3,sz*.1)}px solid rgba(${col.r},.5);background:transparent;box-shadow:0 0 ${gs*.6}px ${g1},inset 0 0 ${gs*.4}px ${g2};`,square:'border-radius:10%;',triangle:`clip-path:polygon(50% 0%,0% 100%,100% 100%);`,diamond:'clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);',hexagon:'clip-path:polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%);',star:'clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);'};if(type==='ring'){el.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;${m.ring}will-change:transform;`;return el;}el.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;background:${col.f};border:1px solid rgba(${col.r},.3);box-shadow:0 0 ${gs*.5}px ${g1},0 0 ${gs*1.1}px ${g2};will-change:transform;${m[type]||m.circle}`;return el;}
+    class P{constructor(){const t=['circle','ring','square','triangle','diamond','hexagon','star'];this.type=t[Math.floor(Math.random()*t.length)];this.sz=20+Math.random()*50;this.col=PAL[Math.floor(Math.random()*PAL.length)];this.ox=Math.random()*(W()-this.sz);this.oy=Math.random()*(H()-this.sz);this.x=this.ox;this.y=this.oy;this.vx=(Math.random()-.5)*.3;this.vy=(Math.random()-.5)*.3;this.rz=Math.random()*360;this.rx=0;this.ry=0;this.trx=0;this.try_=0;this.rs=(Math.random()-.5)*.5;this.depth=.3+Math.random()*.7;this.el=makeFlat(this.type,this.sz,this.col);this.el.style.opacity=(.15+this.depth*.3).toFixed(2);C.appendChild(this.el);}step(){const cx=this.x+this.sz/2,cy=this.y+this.sz/2,dx=MX-cx,dy=MY-cy,d=Math.sqrt(dx*dx+dy*dy)||1,R=80+this.sz*.4;if(d<R){const f=Math.pow((R-d)/R,1.7)*13;this.vx-=(dx/d)*f;this.vy-=(dy/d)*f;}this.vx+=(this.ox-this.x)*.012;this.vy+=(this.oy-this.y)*.012;this.vx*=.905;this.vy*=.905;this.x+=this.vx;this.y+=this.vy;const prox=Math.max(0,1-d/450),ang=Math.atan2(dy,dx);this.trx=-Math.sin(ang)*30*prox;this.try_=Math.cos(ang)*30*prox;this.rx+=(this.trx-this.rx)*.08;this.ry+=(this.try_-this.ry)*.08;this.rz+=this.rs;const sc=(.45+this.depth*.5).toFixed(3);this.el.style.transform=`translate3d(${this.x.toFixed(1)}px,${this.y.toFixed(1)}px,0) perspective(550px) rotateX(${this.rx.toFixed(1)}deg) rotateY(${this.ry.toFixed(1)}deg) rotateZ(${this.rz.toFixed(1)}deg) scale(${sc})`;}}
+    const ps=Array.from({length:16},()=>new P());
+    document.addEventListener('mousemove',e=>{MX=e.clientX;MY=e.clientY;},{passive:true});
+    (function loop(){ps.forEach(p=>p.step());requestAnimationFrame(loop);})();
+    window.addEventListener('resize',()=>ps.forEach(p=>{p.ox=Math.random()*(W()-p.sz);p.oy=Math.random()*(H()-p.sz);}));
+  })();
+</script>
+</body>
+</html>

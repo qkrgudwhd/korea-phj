@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>인사말 | 한국자아실현협회</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; color: #222; background: #fff; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    :root {
+      --purple-dark:  #3b1f6e;
+      --purple-main:  #6c3eb6;
+      --purple-mid:   #8b5cf6;
+      --purple-light: #ede9fe;
+      --gold:         #d4a43a;
+      --gray-bg:      #f7f5ff;
+      --text-muted:   #6b7280;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar { background: var(--purple-dark); color: rgba(255,255,255,.75); font-size: .78rem; padding: .42rem 0; }
+    .topbar .inner { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; }
+    .topbar .left { display: flex; gap: 1.5rem; align-items: center; }
+    .topbar .right { display: flex; gap: 1rem; }
+    .topbar a { color: rgba(255,255,255,.75); transition: color .2s; }
+    .topbar a:hover { color: #fff; }
+    .topbar .phone { color: var(--gold); font-weight: 700; }
+
+    /* ── HEADER ── */
+    header { position: sticky; top: 0; z-index: 1000; background: #fff; box-shadow: 0 2px 14px rgba(108,62,182,.13); }
+    .header-inner { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 1rem; }
+    .logo { display: flex; align-items: center; gap: .85rem; flex-shrink: 0; }
+    .logo-icon { width: 48px; height: 48px; background: var(--purple-main); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.25rem; font-weight: 900; }
+    .logo-text .main { font-size: 1.08rem; font-weight: 900; color: var(--purple-dark); }
+    .logo-text .sub  { font-size: .67rem; color: var(--text-muted); letter-spacing: .04em; }
+
+    .gnb { display: flex; align-items: center; perspective: 1200px; }
+    .gnb-item { position: relative; }
+    .gnb-item > a { display: flex; align-items: center; gap: .25rem; padding: .55rem 1.1rem; font-size: .88rem; font-weight: 700; color: #333; border-radius: 8px; white-space: nowrap; transition: background .2s, color .2s, transform .3s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s; transform-style: preserve-3d; position: relative; }
+    .gnb-item > a::after { content: ''; position: absolute; bottom: 2px; left: 50%; width: 0; height: 2px; background: linear-gradient(90deg, var(--purple-main), var(--purple-mid)); border-radius: 99px; transition: width .25s ease, left .25s ease; }
+    .gnb-item > a:hover, .gnb-item:hover > a { background: var(--purple-light); color: var(--purple-main); transform: translateY(-4px) rotateX(12deg); box-shadow: 0 10px 28px rgba(108, 62, 182, .22), 0 2px 6px rgba(108, 62, 182, .1); }
+    .gnb-item > a:hover::after, .gnb-item:hover > a::after { width: 60%; left: 20%; }
+    .gnb-item > a .arr { font-size: .6rem; opacity: .6; transition: transform .25s; }
+    .gnb-item:hover > a .arr { transform: rotateX(180deg) translateY(2px); }
+    .dropdown { display: none; position: absolute; top: calc(100% + 6px); left: 0; background: rgba(255, 255, 255, .97); border-radius: 16px; min-width: 210px; box-shadow: 0 24px 60px rgba(108, 62, 182, .22), 0 6px 16px rgba(108, 62, 182, .1), 0 0 0 1px rgba(108, 62, 182, .08); border: 1px solid rgba(108, 62, 182, .1); padding: .6rem 0; z-index: 200; backdrop-filter: blur(14px); transform-origin: top center; }
+    .gnb-item:hover .dropdown { display: block; animation: drop3D .32s cubic-bezier(.34, 1.15, .64, 1) forwards; }
+    @keyframes drop3D { from { opacity: 0; transform: perspective(600px) rotateX(-22deg) translateY(-12px) scale(.96); } to { opacity: 1; transform: perspective(600px) rotateX(0deg) translateY(0) scale(1); } }
+    .dropdown a { display: block; padding: .65rem 1.3rem; font-size: .84rem; color: #444; transition: background .18s, color .18s, transform .22s ease, border-left-color .18s; border-left: 3px solid transparent; position: relative; overflow: hidden; }
+    .dropdown a::before { content: ''; position: absolute; left: 0; top: 0; width: 0; height: 100%; background: linear-gradient(90deg, rgba(108, 62, 182, .07), transparent); transition: width .22s ease; }
+    .dropdown a:hover::before, .dropdown a.on::before { width: 100%; }
+    .dropdown a:hover, .dropdown a.on { background: var(--purple-light); color: var(--purple-main); transform: translateX(7px); border-left-color: var(--purple-main); }
+    .dropdown .sep { height: 1px; background: linear-gradient(90deg, transparent, #e8e0ff, transparent); margin: .35rem .8rem; }
+
+    .header-actions { display: flex; gap: .7rem; align-items: center; flex-shrink: 0; }
+    .btn-login { border: 1.5px solid var(--purple-main); color: var(--purple-main); padding: .48rem 1.1rem; border-radius: 99px; font-size: .83rem; font-weight: 700; transition: background .2s, color .2s, transform .25s cubic-bezier(.34, 1.4, .64, 1), box-shadow .25s; }
+    .btn-login:hover { background: var(--purple-main); color: #fff; transform: translateY(-3px) scale(1.04); box-shadow: 0 8px 22px rgba(108, 62, 182, .28); }
+    .btn-login:active { transform: translateY(1px) scale(.98); }
+    .btn-apply { background: linear-gradient(135deg, var(--purple-main), var(--purple-dark)); color: #fff; padding: .48rem 1.3rem; border-radius: 99px; font-size: .83rem; font-weight: 800; transition: transform .25s cubic-bezier(.34, 1.4, .64, 1), box-shadow .25s; box-shadow: 0 4px 16px rgba(108, 62, 182, .3); }
+    .btn-apply:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 10px 28px rgba(108, 62, 182, .4); }
+    .btn-apply:active { transform: translateY(1px) scale(.98); }
+    .hamburger { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+
+    /* ── MOBILE NAV ── */
+    .mobile-nav { display: none; position: fixed; inset: 0; background: var(--purple-dark); z-index: 2000; flex-direction: column; padding: 2rem 1.5rem; gap: 1rem; }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { color: #fff; font-size: 1.1rem; font-weight: 700; padding: .6rem 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .mobile-close { background: none; border: none; color: #fff; font-size: 1.6rem; cursor: pointer; align-self: flex-end; margin-bottom: 1rem; }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      background: linear-gradient(-45deg, #0d0020, #1a0a33, #3b1f6e, #5b1fa8, #1a0a33);
+      background-size: 400% 400%;
+      animation: heroGrad 14s ease infinite;
+      padding: 4rem 1.5rem;
+      text-align: center;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    @keyframes heroGrad { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+    .page-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 55% 70% at 78% 48%, rgba(212,164,58,.18) 0%, transparent 65%),
+                  radial-gradient(ellipse 30% 40% at 20% 80%, rgba(108,62,182,.2) 0%, transparent 60%);
+    }
+    .page-hero::after {
+      content: ''; position: absolute; inset: 0;
+      background-image: radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.35) 0%, transparent 100%),
+                        radial-gradient(1px 1px at 60% 20%, rgba(255,255,255,.25) 0%, transparent 100%),
+                        radial-gradient(2px 2px at 80% 60%, rgba(255,255,255,.3) 0%, transparent 100%),
+                        radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,.2) 0%, transparent 100%);
+      animation: twinkle 6s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle { from{opacity:.6} to{opacity:1} }
+    .page-hero .inner { position: relative; z-index: 1; }
+    .page-hero .badge { display: inline-block; background: var(--gold); color: #fff; font-size: .72rem; font-weight: 700; letter-spacing: .1em; padding: .28rem .85rem; border-radius: 99px; margin-bottom: .9rem; }
+    .page-hero h1 { font-size: 2.2rem; font-weight: 900; margin-bottom: .6rem; }
+    .page-hero p { font-size: 1rem; opacity: .82; }
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb { background: var(--gray-bg); border-bottom: 1px solid #e8e0ff; }
+    .breadcrumb .inner { max-width: 1200px; margin: 0 auto; padding: .7rem 1.5rem; display: flex; align-items: center; gap: .5rem; font-size: .82rem; color: var(--text-muted); }
+    .breadcrumb a { color: var(--text-muted); }
+    .breadcrumb a:hover { color: var(--purple-main); }
+    .breadcrumb .sep { opacity: .5; }
+    .breadcrumb .current { color: var(--purple-main); font-weight: 700; }
+
+    /* ── CONTENT WRAPPER ── */
+    .content-wrap { max-width: 900px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+
+    /* ── GREETING ── */
+    .greeting-card {
+      background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple-main) 100%);
+      border-radius: 24px; padding: 3rem 3.5rem;
+      color: #fff; margin-bottom: 3.5rem;
+      display: flex; gap: 2.5rem; align-items: center;
+      box-shadow: 0 12px 40px rgba(108,62,182,.25);
+    }
+    .rep-photo {
+      width: 120px; height: 120px; flex-shrink: 0;
+      background: rgba(255,255,255,.15);
+      border-radius: 50%; border: 3px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+    }
+    .rep-info .title { font-size: .8rem; opacity: .75; letter-spacing: .06em; margin-bottom: .35rem; }
+    .rep-info .name { font-size: 1.6rem; font-weight: 900; color: var(--gold); margin-bottom: .2rem; }
+    .rep-info .role { font-size: .88rem; opacity: .82; }
+
+    .greeting-body { line-height: 2; color: #444; font-size: .97rem; }
+    .greeting-body p { margin-bottom: 1.4rem; }
+    .greeting-body .hl { color: var(--purple-main); font-weight: 700; }
+    .greeting-body .quote {
+      background: var(--gray-bg); border-left: 4px solid var(--purple-main);
+      padding: 1.2rem 1.5rem; border-radius: 0 12px 12px 0;
+      font-style: italic; color: var(--purple-dark); font-size: 1.05rem;
+      font-weight: 700; margin: 2rem 0;
+    }
+    .sig { text-align: right; margin-top: 2rem; font-size: .95rem; color: #555; }
+    .sig strong { color: var(--purple-dark); font-size: 1.05rem; }
+
+    /* ── CORE VALUES ── */
+    .values-title { font-size: 1.35rem; font-weight: 900; color: var(--purple-dark); margin-bottom: 1.5rem; padding-bottom: .6rem; border-bottom: 2px solid var(--purple-light); }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 1.5rem; }
+    .value-card { background: var(--gray-bg); border-radius: 16px; padding: 1.8rem 1.4rem; text-align: center; border: 1.5px solid #e8e0ff; transition: transform .2s, box-shadow .2s; }
+    .value-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(108,62,182,.12); }
+    .value-icon { font-size: 2.2rem; margin-bottom: .8rem; }
+    .value-name { font-size: 1rem; font-weight: 900; color: var(--purple-dark); margin-bottom: .5rem; }
+    .value-desc { font-size: .83rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--purple-dark); color: rgba(255,255,255,.75); padding: 3rem 1.5rem 1.5rem; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+    .footer-brand .f-logo { font-size: 1.1rem; font-weight: 900; color: #fff; margin-bottom: .5rem; }
+    .footer-brand p { font-size: .82rem; line-height: 1.7; }
+    footer h4 { font-size: .88rem; font-weight: 800; color: #fff; margin-bottom: .8rem; }
+    footer ul li { margin-bottom: .4rem; }
+    footer ul li a { font-size: .82rem; color: rgba(255,255,255,.65); }
+    footer ul li a:hover { color: #fff; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); padding-top: 1.2rem; display: flex; justify-content: space-between; font-size: .76rem; flex-wrap: wrap; gap: .5rem; }
+
+    @media (max-width: 768px) {
+      .gnb, .header-actions .btn-apply { display: none; }
+      .hamburger { display: block; }
+      .greeting-card { flex-direction: column; padding: 2rem 1.5rem; text-align: center; }
+      .values-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .page-hero h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="closeMobileNav()">✕</button>
+  <a href="index.html">홈</a>
+  <a href="greeting.html">협회소개</a>
+  <a href="course.html">교육과정</a>
+  <a href="notice.html">공지사항</a>
+  <a href="login.html" style="color:var(--gold);">로그인</a>
+  <a href="admin.html" style="color:var(--gold);font-weight:800;">🔐 관리자</a>
+</nav>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="inner">
+    <div class="left">
+      <span>대표: 박형종</span>
+      <a href="tel:0559021356" class="phone">☎ 055-902-1356</a>
+      <a href="tel:01045549110" class="phone">📱 010-4554-9110</a>
+    </div>
+    <div class="right">
+      <a href="login.html">로그인</a>
+      <a href="login.html">회원가입</a>
+      <a href="index.html#contact">오시는 길</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">자</div>
+      <div class="logo-text">
+        <div class="main">한국자아실현협회</div>
+        <div class="sub">Korea Self-Actualization Association</div>
+      </div>
+    </a>
+    <div class="gnb">
+      <div class="gnb-item">
+        <a href="greeting.html">협회소개 <span class="arr">▼</span></a>
+        <div class="dropdown">
+          <a href="greeting.html" class="on">인사말</a>
+          <a href="history.html">설립 목적 &amp; 연혁</a>
+          <a href="organization.html">조직 구성</a>
+          <a href="index.html#contact">오시는 길</a>
+        </div>
+      </div>
+      <div class="gnb-item">
+        <a href="course.html">교육과정 <span class="arr">▼</span></a>
+        <div class="dropdown">
+          <a href="course.html">전체 과정</a>
+          <div class="sep"></div>
+          <a href="course.html">청소·방역과정</a>
+          <a href="course.html">실버과정</a>
+          <a href="course.html">심리과정</a>
+          <a href="course.html">IT과정</a>
+          <a href="course.html">AI자동화과정</a>
+        </div>
+      </div>
+      <div class="gnb-item"><a href="notice.html">공지사항</a></div>
+      <div class="gnb-item"><a href="index.html#contact">오시는 길</a><a href="admin.html" style="color:#d4a43a;font-weight:800;">🔐 관리자</a></div>
+    </div>
+    <div class="header-actions">
+      <a href="login.html" class="btn-login">로그인</a>
+      <a href="tel:0559021356" class="btn-apply">📞 수강 문의</a>
+      <button class="hamburger" onclick="openMobileNav()">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="inner">
+    <div class="badge">협회소개</div>
+    <h1>대표 인사말</h1>
+    <p>한국자아실현협회를 찾아주신 여러분을 진심으로 환영합니다</p>
+  </div>
+</section>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="inner">
+    <a href="index.html">🏠 홈</a>
+    <span class="sep">›</span>
+    <a href="greeting.html">협회소개</a>
+    <span class="sep">›</span>
+    <span class="current">인사말</span>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="content-wrap">
+
+  <!-- 대표 프로필 카드 -->
+  <div class="greeting-card">
+    <div class="rep-photo">👤</div>
+    <div class="rep-info">
+      <div class="title">KOREA SELF-ACTUALIZATION ASSOCIATION</div>
+      <div class="name">박형종</div>
+      <div class="role">한국자아실현협회 대표</div>
+    </div>
+  </div>
+
+  <!-- 인사말 본문 -->
+  <div class="greeting-body">
+    <p>
+      안녕하십니까.<br>
+      <span class="hl">한국자아실현협회 대표 박형종</span>입니다.
+    </p>
+
+    <p>
+      우리는 저마다 삶의 무한한 가능성을 품고 태어납니다. 그러나 바쁜 일상과 빠르게 변화하는 사회 속에서 자신의 진정한 가능성을 펼치지 못한 채 하루하루를 보내는 분들이 많습니다.
+      <span class="hl">한국자아실현협회</span>는 바로 그런 분들과 함께하기 위해 설립되었습니다.
+    </p>
+
+    <p>
+      우리 협회는 <span class="hl">자기계발·직업교육·AI 자동화</span> 분야의 전문 교육을 통해 개개인의 잠재력을 깨우고, 더 나은 삶과 경제적 자립을 실현할 수 있도록 최선을 다하고 있습니다.
+      25개 이상의 전문 교육 과정을 통해 취업·창업·자격증 취득까지 실질적인 성과를 함께 만들어 나가고 있습니다.
+    </p>
+
+    <div class="quote">
+      "인간은 스스로 성장하고자 하는 본능을 가지고 있습니다.<br>
+      우리는 그 성장의 여정을 함께 걷겠습니다."
+    </div>
+
+    <p>
+      특히 <span class="hl">AI 자동화 시대</span>를 맞이하여 블로그·유튜브·인스타그램·네이버·티스토리 등 다양한 플랫폼의 자동화 수익화 교육을 선도하고 있습니다.
+      시대의 변화를 두려워하지 않고 새로운 기술을 나의 것으로 만드는 교육, 그것이 바로 한국자아실현협회의 사명입니다.
+    </p>
+
+    <p>
+      경남 김해에서 시작된 작은 열정이 이제는 전국의 수강생들에게 희망과 변화의 씨앗이 되고 있습니다.
+      앞으로도 여러분 한 분 한 분의 성장과 자아실현을 위해 끊임없이 노력하고 혁신하는 협회가 되겠습니다.
+    </p>
+
+    <p>
+      여러분의 도전을 진심으로 응원합니다. 감사합니다.
+    </p>
+
+    <div class="sig">
+      2026년<br>
+      <strong>한국자아실현협회 대표 박형종 드림</strong>
+    </div>
+  </div>
+
+  <!-- 핵심 가치 -->
+  <div style="margin-top: 4rem;">
+    <div class="values-title">🌟 우리의 핵심 가치</div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">🎯</div>
+        <div class="value-name">실질적 성과</div>
+        <div class="value-desc">이론이 아닌 현장 중심 교육으로 수강 즉시 활용 가능한 실력을 키웁니다</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🤝</div>
+        <div class="value-name">함께하는 성장</div>
+        <div class="value-desc">수강생 한 분 한 분의 목표를 함께 설계하고 끝까지 동행합니다</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🚀</div>
+        <div class="value-name">미래 선도 교육</div>
+        <div class="value-desc">AI·자동화 시대에 앞서가는 최신 커리큘럼으로 경쟁력을 높입니다</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">💡</div>
+        <div class="value-name">자아실현</div>
+        <div class="value-desc">잠재된 재능과 가능성을 발견하고 스스로 빛나는 삶을 설계합니다</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">📚</div>
+        <div class="value-name">전문 자격 취득</div>
+        <div class="value-desc">국가공인 및 민간 자격증 취득을 통해 확실한 스펙을 만들어 드립니다</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">❤️</div>
+        <div class="value-name">신뢰와 책임</div>
+        <div class="value-desc">수강생과의 약속을 지키는 투명하고 신뢰할 수 있는 교육기관입니다</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="f-logo">🎓 한국자아실현협회</div>
+      <p>자기계발·직업교육·AI 자동화 전문<br>경남 김해시 선지로85<br>센텀큐시티아파트상가 101호<br>☎ 055-902-1356 / 📱 010-4554-9110</p>
+    </div>
+    <div>
+      <h4>협회소개</h4>
+      <ul>
+        <li><a href="greeting.html">인사말</a></li>
+        <li><a href="history.html">설립 목적 &amp; 연혁</a></li>
+        <li><a href="organization.html">조직 구성</a></li>
+        <li><a href="index.html#contact">오시는 길</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>교육과정</h4>
+      <ul>
+        <li><a href="course.html">전체 과정</a></li>
+        <li><a href="course.html">청소·방역과정</a></li>
+        <li><a href="course.html">AI자동화과정</a></li>
+        <li><a href="course.html">심리상담과정</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>이용안내</h4>
+      <ul>
+        <li><a href="notice.html">공지사항</a></li>
+        <li><a href="login.html">로그인</a></li>
+        <li><a href="login.html">회원가입</a></li>
+        <li><a href="mypage.html">마이페이지</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 한국자아실현협회. All rights reserved. | 대표 박형종</span>
+    <span><a href="privacy.html" style="color:rgba(255,255,255,.65);margin-right:.5rem;">개인정보처리방침</a>|<a href="terms.html" style="color:rgba(255,255,255,.65);margin-left:.5rem;">이용약관</a></span>
+  </div>
+</footer>
+
+<script>
+  function openMobileNav()  { document.getElementById('mobileNav').classList.add('open'); }
+  function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+
+  (function() {
+    const stored = sessionStorage.getItem('user');
+    if (!stored) return;
+    try {
+      const u = JSON.parse(stored);
+      const loginBtn = document.querySelector('.btn-login');
+      if (loginBtn) { loginBtn.textContent = '👤 ' + (u.name || '마이페이지'); loginBtn.href = 'mypage.html'; loginBtn.style.background = 'var(--purple-light)'; loginBtn.style.color = 'var(--purple-dark)'; }
+    } catch(e) {}
+  })();
+
+  /* ── 3D CARD TILT ── */
+  (function(){
+    document.querySelectorAll('.value-card, .purpose-card, .adv-card, .dept-box, .stat-card, .tl-year').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(600px) rotateY(${x*14}deg) rotateX(${-y*14}deg) translateZ(12px) scale(1.03)`;
+        card.style.boxShadow = `${-x*16}px ${-y*16}px 32px rgba(108,62,182,.18), 0 4px 12px rgba(108,62,182,.1)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+        card.style.boxShadow = '';
+      });
+    });
+    /* 로고 3D 호버 */
+    const logoIcon = document.querySelector('.logo-icon');
+    if (logoIcon) {
+      const logoEl = document.querySelector('.logo');
+      logoEl.addEventListener('mousemove', e => {
+        const r = logoIcon.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        logoIcon.style.transform = `perspective(300px) rotateY(${x*25}deg) rotateX(${-y*25}deg) scale(1.08)`;
+        logoIcon.style.transition = 'none';
+      });
+      logoEl.addEventListener('mouseleave', () => {
+        logoIcon.style.transform = '';
+        logoIcon.style.transition = 'transform .4s ease';
+      });
+    }
+  })();
+
+/* ✦ 3D 파스텔 도형 물리 배경 */
+(function(){
+  'use strict';
+  const W=()=>window.innerWidth,H=()=>window.innerHeight;
+  let MX=W()/2,MY=H()/2;
+  const C=document.createElement('div');
+  C.style.cssText='position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;';
+  document.body.insertBefore(C,document.body.firstChild);
+  const PAL=[
+    {f:'rgba(200,150,255,.16)',r:'180,110,255'},{f:'rgba(130,195,255,.16)',r:'100,170,255'},
+    {f:'rgba(255,180,140,.16)',r:'255,140,90'},{f:'rgba(120,255,210,.16)',r:'80,220,170'},
+    {f:'rgba(255,160,200,.16)',r:'255,110,180'},{f:'rgba(255,235,130,.16)',r:'255,200,60'},
+    {f:'rgba(160,255,240,.16)',r:'100,240,210'},{f:'rgba(220,180,255,.16)',r:'190,130,255'},
+  ];
+  function makeCube(sz,col){
+    const wrap=document.createElement('div');
+    wrap.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;transform-style:preserve-3d;will-change:transform;`;
+    const h=sz/2;
+    [`translateZ(${h}px)`,`translateZ(-${h}px) rotateY(180deg)`,`translateX(-${h}px) rotateY(-90deg)`,`translateX(${h}px) rotateY(90deg)`,`translateY(-${h}px) rotateX(90deg)`,`translateY(${h}px) rotateX(-90deg)`].forEach((tf,i)=>{
+      const f=document.createElement('div');
+      const b=[.35,.22,.28,.28,.24,.24][i];
+      f.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;background:rgba(${col.r},${b});border:1px solid rgba(${col.r},.4);box-shadow:inset 0 0 ${sz*.2}px rgba(${col.r},.3);transform:${tf};`;
+      wrap.appendChild(f);
+    });
+    wrap.style.filter=`drop-shadow(0 0 ${sz*.5}px rgba(${col.r},.5)) drop-shadow(0 0 ${sz*1.1}px rgba(${col.r},.22))`;
+    return wrap;
+  }
+  function makeFlat(type,sz,col){
+    const el=document.createElement('div');
+    const g1=`rgba(${col.r},.55)`,g2=`rgba(${col.r},.25)`,g3=`rgba(${col.r},.1)`,gs=sz*.7;
+    if(type==='ring'){el.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;border-radius:50%;border:${Math.max(3,sz*.1)}px solid rgba(${col.r},.55);box-shadow:0 0 ${gs*.6}px ${g1},0 0 ${gs*1.2}px ${g2},inset 0 0 ${gs*.4}px ${g2};will-change:transform;background:transparent;`;return el;}
+    let ex='';
+    if(type==='circle')ex='border-radius:50%;';
+    else if(type==='square')ex='border-radius:10%;';
+    else if(type==='squoval')ex='border-radius:30%;';
+    else if(type==='triangle')ex=`clip-path:polygon(50% 0%,0% 100%,100% 100%);filter:drop-shadow(0 0 ${gs*.5}px ${g1});`;
+    else if(type==='diamond')ex='clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);';
+    else if(type==='hexagon')ex='clip-path:polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%);';
+    else if(type==='star')ex='clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);';
+    else if(type==='pentagon')ex='clip-path:polygon(50% 0%,100% 38%,82% 100%,18% 100%,0% 38%);';
+    el.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;background:${col.f};border:1px solid rgba(${col.r},.38);box-shadow:0 0 ${gs*.6}px ${g1},0 0 ${gs*1.3}px ${g2},0 0 ${gs*2.5}px ${g3},inset 0 0 ${gs*.3}px rgba(255,255,255,.12);will-change:transform;${ex}`;
+    return el;
+  }
+  class P{
+    constructor(){
+      const types=['circle','ring','square','squoval','triangle','diamond','hexagon','star','pentagon','cube'];
+      this.type=types[Math.floor(Math.random()*types.length)];
+      this.sz=22+Math.random()*58;
+      this.col=PAL[Math.floor(Math.random()*PAL.length)];
+      this.ox=Math.random()*(W()-this.sz);this.oy=Math.random()*(H()-this.sz);
+      this.x=this.ox;this.y=this.oy;
+      this.vx=(Math.random()-.5)*.35;this.vy=(Math.random()-.5)*.35;
+      this.rz=Math.random()*360;this.rx=0;this.ry=0;this.trx=0;this.try_=0;
+      this.rs=(Math.random()-.5)*.55;this.depth=.3+Math.random()*.7;
+      this.el=this.type==='cube'?makeCube(this.sz,this.col):makeFlat(this.type,this.sz,this.col);
+      this.el.style.opacity=(.18+this.depth*.38).toFixed(2);
+      C.appendChild(this.el);
+    }
+    step(){
+      const cx=this.x+this.sz/2,cy=this.y+this.sz/2;
+      const dx=MX-cx,dy=MY-cy,d=Math.sqrt(dx*dx+dy*dy)||1;
+      const R=82+this.sz*.4;
+      if(d<R){const f=Math.pow((R-d)/R,1.7)*14;this.vx-=(dx/d)*f;this.vy-=(dy/d)*f;}
+      this.vx+=(this.ox-this.x)*.013;this.vy+=(this.oy-this.y)*.013;
+      this.vx*=.905;this.vy*=.905;
+      this.x+=this.vx;this.y+=this.vy;
+      const prox=Math.max(0,1-d/480),ang=Math.atan2(dy,dx);
+      this.trx=-Math.sin(ang)*34*prox;this.try_=Math.cos(ang)*34*prox;
+      this.rx+=(this.trx-this.rx)*.08;this.ry+=(this.try_-this.ry)*.08;
+      this.rz+=this.rs;
+      const sc=(.45+this.depth*.55).toFixed(3);
+      this.el.style.transform=`translate3d(${this.x.toFixed(1)}px,${this.y.toFixed(1)}px,0) perspective(550px) rotateX(${this.rx.toFixed(1)}deg) rotateY(${this.ry.toFixed(1)}deg) rotateZ(${this.rz.toFixed(1)}deg) scale(${sc})`;
+    }
+  }
+  const ps=Array.from({length:18},()=>new P());
+  document.addEventListener('mousemove',e=>{MX=e.clientX;MY=e.clientY;},{passive:true});
+  document.addEventListener('touchmove',e=>{MX=e.touches[0].clientX;MY=e.touches[0].clientY;},{passive:true});
+  (function loop(){ps.forEach(p=>p.step());requestAnimationFrame(loop);})();
+  window.addEventListener('resize',()=>ps.forEach(p=>{p.ox=Math.random()*(W()-p.sz);p.oy=Math.random()*(H()-p.sz);}));
+})();
+</script>
+</body>
+</html>

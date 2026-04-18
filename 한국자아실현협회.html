@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>한국자아실현협회 | 자기계발·직업교육 전문기관</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; color: #222; background: #fff; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    :root {
+      --purple-dark:  #3b1f6e;
+      --purple-main:  #6c3eb6;
+      --purple-mid:   #8b5cf6;
+      --purple-light: #ede9fe;
+      --gold:         #d4a43a;
+      --gray-bg:      #f7f5ff;
+      --text-muted:   #6b7280;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--purple-dark);
+      color: rgba(255,255,255,.75);
+      font-size: .78rem; padding: .4rem 0;
+    }
+    .topbar .inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem;
+    }
+    .topbar .left { display: flex; gap: 1.5rem; }
+    .topbar .right { display: flex; gap: 1rem; }
+    .topbar a { color: rgba(255,255,255,.75); transition: color .2s; }
+    .topbar a:hover { color: #fff; }
+    .topbar .phone { color: var(--gold); font-weight: 700; }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky; top: 0; z-index: 1000;
+      background: #fff;
+      box-shadow: 0 2px 12px rgba(108,62,182,.13);
+    }
+    .header-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; height: 72px;
+    }
+    .logo { display: flex; align-items: center; gap: .85rem; }
+    .logo-icon {
+      width: 48px; height: 48px; background: var(--purple-main);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.25rem; font-weight: 900; flex-shrink: 0;
+    }
+    .logo-text .main { font-size: 1.1rem; font-weight: 900; color: var(--purple-dark); }
+    .logo-text .sub  { font-size: .68rem; color: var(--text-muted); letter-spacing: .04em; }
+
+    nav { display: flex; gap: 0; }
+    nav > a {
+      display: block; padding: .5rem 1rem;
+      font-size: .88rem; font-weight: 700; color: #333;
+      border-radius: 6px; white-space: nowrap;
+      transition: background .2s, color .2s;
+    }
+    nav > a:hover { background: var(--purple-light); color: var(--purple-main); }
+
+    .header-cta {
+      background: var(--purple-main); color: #fff;
+      padding: .55rem 1.4rem; border-radius: 99px;
+      font-size: .85rem; font-weight: 800;
+      transition: background .2s; white-space: nowrap;
+    }
+    .header-cta:hover { background: var(--purple-dark); color: #fff; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; overflow: hidden;
+      min-height: 500px; background: var(--purple-dark);
+      display: flex; align-items: center;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #1a0a33 0%, #3b1f6e 40%, #6c3eb6 80%, #a78bfa 100%);
+    }
+    /* decorative circles */
+    .hero-bg::before {
+      content: ''; position: absolute;
+      width: 520px; height: 520px; border-radius: 50%;
+      background: rgba(139,92,246,.18); right: -80px; top: -120px;
+    }
+    .hero-bg::after {
+      content: ''; position: absolute;
+      width: 350px; height: 350px; border-radius: 50%;
+      background: rgba(212,164,58,.1); left: 60%; bottom: -100px;
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 1200px; margin: 0 auto; padding: 4rem 1.5rem;
+      display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center;
+    }
+    .hero-tag {
+      display: inline-block; background: var(--gold); color: #fff;
+      font-size: .75rem; font-weight: 700; letter-spacing: .08em;
+      padding: .3rem .9rem; border-radius: 99px; margin-bottom: 1.2rem;
+    }
+    .hero-inner h1 { font-size: 2.5rem; font-weight: 900; color: #fff; line-height: 1.3; margin-bottom: 1rem; }
+    .hero-inner h1 em { color: var(--gold); font-style: normal; }
+    .hero-inner p { font-size: 1rem; color: rgba(255,255,255,.85); line-height: 1.8; max-width: 540px; margin-bottom: 2rem; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-gold {
+      background: var(--gold); color: #fff; font-weight: 800;
+      padding: .8rem 2rem; border-radius: 99px; font-size: .95rem;
+      box-shadow: 0 4px 16px rgba(212,164,58,.45); transition: transform .15s, box-shadow .15s;
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(212,164,58,.55); color: #fff; }
+    .btn-white {
+      border: 2px solid rgba(255,255,255,.7); color: #fff; font-weight: 700;
+      padding: .8rem 2rem; border-radius: 99px; font-size: .95rem;
+      transition: background .2s;
+    }
+    .btn-white:hover { background: rgba(255,255,255,.15); }
+
+    /* hero info card */
+    .hero-card {
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+      border-radius: 20px; padding: 2rem 1.8rem; backdrop-filter: blur(8px);
+      color: #fff; min-width: 260px;
+    }
+    .hero-card h3 { font-size: .95rem; font-weight: 800; color: var(--gold); margin-bottom: 1.2rem; }
+    .hero-card-row { display: flex; gap: .7rem; align-items: flex-start; margin-bottom: .9rem; font-size: .85rem; line-height: 1.6; }
+    .hero-card-row .icon { font-size: 1rem; flex-shrink: 0; margin-top: .05rem; }
+    .hero-card-row strong { color: rgba(255,255,255,.6); font-size: .72rem; display: block; margin-bottom: .1rem; }
+
+    /* ── STATS ── */
+    .stats { background: var(--purple-main); padding: 1.5rem 0; }
+    .stats-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;
+      display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1rem;
+    }
+    .stat-item { text-align: center; color: #fff; }
+    .stat-num { font-size: 1.9rem; font-weight: 900; }
+    .stat-num sup { font-size: 1.1rem; }
+    .stat-label { font-size: .75rem; opacity: .8; margin-top: .3rem; }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 5rem 0; }
+    .section-inner { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .section-header { text-align: center; margin-bottom: 3rem; }
+    .section-tag {
+      display: inline-block; background: var(--purple-light); color: var(--purple-main);
+      font-size: .75rem; font-weight: 700; letter-spacing: .08em;
+      padding: .28rem .85rem; border-radius: 99px; margin-bottom: .8rem;
+    }
+    .section-header h2 { font-size: 1.9rem; font-weight: 900; color: var(--purple-dark); margin-bottom: .7rem; }
+    .section-header p { font-size: .95rem; color: var(--text-muted); line-height: 1.7; }
+    .divider { width: 48px; height: 4px; background: var(--purple-main); border-radius: 2px; margin: .9rem auto 0; }
+
+    /* ── COURSES GRID ── */
+    #courses { background: var(--gray-bg); }
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.2rem;
+    }
+    .course-card {
+      background: #fff; border-radius: 16px;
+      padding: 1.6rem 1.2rem; text-align: center;
+      box-shadow: 0 3px 14px rgba(108,62,182,.09);
+      transition: transform .25s, box-shadow .25s;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .course-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(108,62,182,.17);
+      border-color: var(--purple-mid);
+    }
+    .course-icon { font-size: 2.6rem; margin-bottom: .75rem; display: block; }
+    .course-card h3 { font-size: .9rem; font-weight: 800; color: var(--purple-dark); margin-bottom: .4rem; }
+    .course-card p { font-size: .75rem; color: var(--text-muted); line-height: 1.55; }
+    .course-badge {
+      display: inline-block; margin-top: .65rem;
+      background: var(--purple-light); color: var(--purple-main);
+      font-size: .68rem; font-weight: 700; padding: .2rem .65rem; border-radius: 99px;
+    }
+    /* AI 카드 특별 스타일 */
+    .course-card.ai-card {
+      background: linear-gradient(135deg, #1a0a33 0%, #3b1f6e 100%);
+      color: #fff;
+    }
+    .course-card.ai-card h3 { color: #fff; }
+    .course-card.ai-card p { color: rgba(255,255,255,.7); }
+    .course-card.ai-card .course-badge { background: var(--gold); color: #fff; }
+    .course-card.ai-card:hover { border-color: var(--gold); }
+
+    /* ── NOTICE / NEWS ── */
+    .news-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    .news-col h3 {
+      font-size: 1.08rem; font-weight: 800; color: var(--purple-dark);
+      padding-bottom: .8rem; border-bottom: 2.5px solid var(--purple-main);
+      margin-bottom: 1.1rem; display: flex; align-items: center; gap: .5rem;
+    }
+    .news-list li {
+      border-bottom: 1px solid #e8e3f5; padding: .8rem 0;
+      display: flex; align-items: center; gap: .7rem;
+    }
+    .news-list li a {
+      font-size: .88rem; color: #333; flex: 1;
+      line-height: 1.5; transition: color .2s;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .news-list li a:hover { color: var(--purple-main); }
+    .news-date { font-size: .75rem; color: #aaa; white-space: nowrap; }
+    .new-badge {
+      background: var(--purple-main); color: #fff;
+      font-size: .63rem; padding: .12rem .42rem; border-radius: 3px; font-weight: 700; flex-shrink: 0;
+    }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: linear-gradient(135deg, var(--purple-main), var(--purple-dark));
+      padding: 4rem 0; text-align: center;
+    }
+    .cta-band h2 { font-size: 1.9rem; font-weight: 900; color: #fff; margin-bottom: .8rem; }
+    .cta-band p { font-size: .97rem; color: rgba(255,255,255,.82); margin-bottom: 2rem; line-height: 1.7; }
+    .cta-btns { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .cta-white {
+      background: #fff; color: var(--purple-main); font-weight: 800;
+      padding: .85rem 2.2rem; border-radius: 99px; font-size: .95rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,.18); transition: box-shadow .2s;
+    }
+    .cta-white:hover { box-shadow: 0 8px 24px rgba(0,0,0,.28); color: var(--purple-dark); }
+    .cta-gold2 {
+      background: var(--gold); color: #fff; font-weight: 800;
+      padding: .85rem 2.2rem; border-radius: 99px; font-size: .95rem;
+      box-shadow: 0 4px 16px rgba(212,164,58,.4); transition: box-shadow .2s;
+    }
+    .cta-gold2:hover { box-shadow: 0 8px 24px rgba(212,164,58,.55); }
+
+    /* ── CONTACT MAP ── */
+    #contact { background: var(--gray-bg); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .contact-info { }
+    .contact-info h3 { font-size: 1.35rem; font-weight: 900; color: var(--purple-dark); margin-bottom: 1.8rem; }
+    .contact-row {
+      display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.3rem;
+    }
+    .contact-icon {
+      width: 44px; height: 44px; border-radius: 12px; background: var(--purple-light);
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+    }
+    .contact-row .label { font-size: .75rem; color: var(--text-muted); margin-bottom: .2rem; font-weight: 600; }
+    .contact-row .val { font-size: .97rem; font-weight: 700; color: #222; line-height: 1.5; }
+    .contact-row .val a { color: var(--purple-main); }
+    .contact-row .val a:hover { text-decoration: underline; }
+    .map-wrap {
+      border-radius: 16px; overflow: hidden; height: 300px;
+      background: linear-gradient(135deg, var(--purple-light), #c4b5fd);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: var(--purple-main); font-weight: 600; text-align: center;
+      line-height: 1.6; border: 2px solid #ddd6fe;
+    }
+    .map-placeholder { font-size: 3rem; display: block; margin-bottom: .5rem; }
+
+    /* ── FOOTER ── */
+    footer { background: #1a0a33; color: rgba(255,255,255,.6); padding: 3.5rem 0 1.5rem; }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;
+      display: grid; grid-template-columns: 2.2fr 1fr 1fr 1.3fr; gap: 2.5rem;
+    }
+    .footer-brand .logo-text .main { color: #fff; }
+    .footer-brand .logo-text .sub  { color: rgba(255,255,255,.45); }
+    .footer-brand p { font-size: .8rem; line-height: 1.8; margin-top: 1rem; color: rgba(255,255,255,.5); }
+    .footer-brand .f-contact { margin-top: 1.2rem; }
+    .footer-brand .f-contact a { color: var(--gold); font-weight: 700; font-size: .9rem; }
+    .footer-col h4 { font-size: .88rem; font-weight: 800; color: #fff; margin-bottom: 1rem; }
+    .footer-col li { margin-bottom: .5rem; }
+    .footer-col li a { font-size: .8rem; color: rgba(255,255,255,.52); transition: color .2s; }
+    .footer-col li a:hover { color: var(--gold); }
+    .footer-bottom {
+      max-width: 1200px; margin: 2.5rem auto 0; padding: 1.2rem 1.5rem 0;
+      border-top: 1px solid rgba(255,255,255,.1);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: .5rem;
+      font-size: .76rem; color: rgba(255,255,255,.32);
+    }
+
+    /* ── FLOATING CALL ── */
+    .float-call {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 9999;
+      background: var(--gold); color: #fff;
+      border-radius: 99px; padding: .85rem 1.6rem;
+      font-size: .9rem; font-weight: 800;
+      box-shadow: 0 6px 24px rgba(212,164,58,.5);
+      display: flex; align-items: center; gap: .5rem;
+      animation: pulse 2.5s infinite;
+    }
+    .float-call:hover { background: #b8892e; color: #fff; }
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 6px 24px rgba(212,164,58,.5); }
+      50%      { box-shadow: 0 8px 32px rgba(212,164,58,.75); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .courses-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 960px) {
+      nav { display: none; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-card { display: none; }
+      .courses-grid { grid-template-columns: repeat(3, 1fr); }
+      .news-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .hero-inner h1 { font-size: 1.9rem; }
+      .courses-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-inner { grid-template-columns: 1fr; }
+      .stats-inner { gap: .5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- FLOATING CALL BUTTON -->
+<a href="tel:0559021356" class="float-call">📞 전화 상담</a>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="inner">
+    <div class="left">
+      <span>대표: 박형종</span>
+      <a href="tel:0559021356" class="phone">☎ 055-902-1356</a>
+      <a href="tel:01045549110" class="phone">📱 010-4554-9110</a>
+    </div>
+    <div class="right">
+      <a href="login.html">로그인</a>
+      <a href="login.html">회원가입</a>
+      <a href="#contact">오시는 길</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">자</div>
+      <div class="logo-text">
+        <div class="main">한국자아실현협회</div>
+        <div class="sub">Korea Self-Actualization Association</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#about">협회소개</a>
+      <a href="#courses">교육과정</a>
+      <a href="#news">공지사항</a>
+      <a href="#contact">오시는 길</a>
+    </nav>
+    <a href="tel:0559021356" class="header-cta">📞 수강 문의</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div>
+      <span class="hero-tag">✦ 자격증 · 직업교육 · 자기계발 전문기관</span>
+      <h1>당신의 잠재력을<br/>현실로 만드는<br/><em>한국자아실현협회</em></h1>
+      <p>청소·방역부터 AI 자동화까지, 25개 전문 과정으로<br/>삶의 변화를 시작하세요. 자격증 취득부터 취업 연계까지 함께합니다.</p>
+      <div class="hero-btns">
+        <a href="#courses" class="btn-gold">과정 전체 보기</a>
+        <a href="tel:0559021356" class="btn-white">☎ 055-902-1356</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>📍 연락처 & 위치</h3>
+      <div class="hero-card-row">
+        <span class="icon">🏢</span>
+        <div>
+          <strong>주소</strong>
+          경남 김해시 선지로85<br/>센텀큐시티아파트상가 101호
+        </div>
+      </div>
+      <div class="hero-card-row">
+        <span class="icon">☎</span>
+        <div>
+          <strong>전화번호</strong>
+          <a href="tel:0559021356" style="color:var(--gold);font-weight:800;">055-902-1356</a>
+        </div>
+      </div>
+      <div class="hero-card-row">
+        <span class="icon">📱</span>
+        <div>
+          <strong>휴대전화</strong>
+          <a href="tel:01045549110" style="color:var(--gold);font-weight:800;">010-4554-9110</a>
+        </div>
+      </div>
+      <div class="hero-card-row">
+        <span class="icon">👤</span>
+        <div>
+          <strong>대표</strong>
+          박형종
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="stat-num">25<sup>개</sup></div><div class="stat-label">전문 교육 과정</div></div>
+    <div class="stat-item"><div class="stat-num">10,000<sup>+</sup></div><div class="stat-label">누적 수강생</div></div>
+    <div class="stat-item"><div class="stat-num">98<sup>%</sup></div><div class="stat-label">수강생 만족도</div></div>
+    <div class="stat-item"><div class="stat-num">100<sup>%</sup></div><div class="stat-label">자격증 취득 지원</div></div>
+    <div class="stat-item"><div class="stat-num">15<sup>년</sup></div><div class="stat-label">교육 전문 경력</div></div>
+  </div>
+</div>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">EDUCATION PROGRAMS</span>
+      <h2>전체 교육 과정</h2>
+      <p>자격증 취득부터 창업·취업까지, 다양한 분야의 전문 교육 과정을 제공합니다</p>
+      <div class="divider"></div>
+    </div>
+
+    <!-- 일반 과정 -->
+    <h3 style="font-size:1.05rem;font-weight:800;color:var(--purple-dark);margin-bottom:1.2rem;padding-left:.2rem;">
+      🎓 전문 자격·직업 교육 과정
+    </h3>
+    <div class="courses-grid" style="margin-bottom:2.5rem;">
+
+      <div class="course-card">
+        <span class="course-icon">🧹</span>
+        <h3>청소·방역과정</h3>
+        <p>전문 청소 기술 및 방역 방법 습득, 창업·취업 연계</p>
+        <span class="course-badge">자격증 취득</span>
+      </div>
+
+      <div class="course-card">
+        <span class="course-icon">🌿</span>
+        <h3>환경과정</h3>
+        <p>환경 관리, 자원순환, 친환경 실무 교육</p>
+        <span class="course-badge">전문 자격</span>
+      </div>
+
+      <div class="course-card">
+        <span class="course-icon">⛑️</span>
+        <h3>안전과정</h3>
+        <p>산업 안전, 응급처치, 안전관리 자격증 과정</p>
+        <span class="course-badge">국가 자격</span>
+      </div>
+
+      <div class="course-card">
+        <span class="course-icon">👴</span>
+        <h3>실버과정</h3>
+        <p>노인 돌봄, 요양보호, 실버케어 전문 교육</p>
+        <span class="course-badge">취업 연계</span>
+      </div>
+
+      <div class="course-card">
+        <span class="course-icon">🧠</span>
+        <h3>심리과정</h3>
+        <p>심리상담, 심리치료, 상담사 자격증 교육</p>
+        <span class="course-badge">상담사 자격</span>
+      </div>
+
+      <div class="course-card">
+        <span class="course-icon">🍽️</span>
+        <h3>식음료과정</h3>
+        <p>바리스타, 조리, 제빵, 식음료 서비스 교육</p>
+        <span class="course-badge">자격증 취득</span>
+      </div>
+
+      <div class="course-card">
+        <span class="course-icon">🛍️</span>
+        <h3>매장서비스과정</h3>
+        <p>고객 응대, 판매 기술, 매장 운영 관리 교육</p>
+        <span class="course-badge">실무 중심</span>
+      </div>
+
+      <div class="course-card">
+        <span class="course-icon">💻</span>
+        <h3>IT과정</h3>
+        <p>컴퓨터 활용, 웹·앱 개발, 디지털 역량 강화</p>
+        <span class="course-badge">자격증 취득</span>
+      </div>
+
+      <div class="course-card">
+        <span class="course-icon">👶</span>
+        <h3>아동과정</h3>
+        <p>보육교사, 아동심리, 아동 돌봄 전문 교육</p>
+        <span class="course-badge">보육 자격</span>
+      </div>
+
+      <div class="course-card">
+        <span class="course-icon">🏠</span>
+        <h3>부동산과정</h3>
+        <p>부동산 중개, 공인중개사 시험 대비 교육</p>
+        <span class="course-badge">국가 자격</span>
+      </div>
+
+      <div class="course-card">
+        <span class="course-icon">🏆</span>
+        <h3>전문가과정</h3>
+        <p>각 분야 심화 전문가 양성 집중 과정</p>
+        <span class="course-badge">전문 심화</span>
+      </div>
+
+      <div class="course-card">
+        <span class="course-icon">🏃</span>
+        <h3>운동과정</h3>
+        <p>스포츠지도사, 피트니스, 운동 처방 전문 교육</p>
+        <span class="course-badge">자격증 취득</span>
+      </div>
+
+      <div class="course-card">
+        <span class="course-icon">🌾</span>
+        <h3>동식물/농축산과정</h3>
+        <p>반려동물, 농업, 축산 분야 전문 자격 교육</p>
+        <span class="course-badge">전문 자격</span>
+      </div>
+
+      <div class="course-card">
+        <span class="course-icon">🤝</span>
+        <h3>사회복지과정</h3>
+        <p>사회복지사, 자원봉사, 복지 서비스 실무 교육</p>
+        <span class="course-badge">국가 자격</span>
+      </div>
+
+      <div class="course-card">
+        <span class="course-icon">📣</span>
+        <h3>마케팅과정</h3>
+        <p>디지털 마케팅, SNS 운영, 광고 기획 교육</p>
+        <span class="course-badge">실무 중심</span>
+      </div>
+
+      <div class="course-card">
+        <span class="course-icon">💄</span>
+        <h3>뷰티과정</h3>
+        <p>미용사, 피부관리, 네일 아트 전문 자격 교육</p>
+        <span class="course-badge">미용 자격</span>
+      </div>
+
+      <div class="course-card">
+        <span class="course-icon">📚</span>
+        <h3>공부과정</h3>
+        <p>학습법, 공부 습관, 자기주도 학습 능력 향상</p>
+        <span class="course-badge">자기계발</span>
+      </div>
+
+      <div class="course-card">
+        <span class="course-icon">💼</span>
+        <h3>취업과정</h3>
+        <p>이력서 작성, 면접 준비, 취업 전략 집중 교육</p>
+        <span class="course-badge">취업 연계</span>
+      </div>
+
+      <div class="course-card">
+        <span class="course-icon">🎨</span>
+        <h3>공예과정</h3>
+        <p>도자기, 가죽공예, 꽃꽂이 등 다양한 공예 교육</p>
+        <span class="course-badge">창업 연계</span>
+      </div>
+
+    </div>
+
+    <!-- AI 자동화 과정 -->
+    <h3 style="font-size:1.05rem;font-weight:800;color:var(--purple-dark);margin-bottom:1.2rem;padding-left:.2rem;">
+      🤖 AI 자동화 콘텐츠 과정
+    </h3>
+    <div class="courses-grid">
+
+      <div class="course-card ai-card">
+        <span class="course-icon">📝</span>
+        <h3>AI자동화블로그</h3>
+        <p>AI 도구로 블로그 자동 운영, 수익화 전략 교육</p>
+        <span class="course-badge">수익 창출</span>
+      </div>
+
+      <div class="course-card ai-card">
+        <span class="course-icon">▶️</span>
+        <h3>AI자동화유튜브</h3>
+        <p>AI를 활용한 유튜브 채널 자동화 운영 및 수익화</p>
+        <span class="course-badge">수익 창출</span>
+      </div>
+
+      <div class="course-card ai-card">
+        <span class="course-icon">📸</span>
+        <h3>AI자동화인스타</h3>
+        <p>인스타그램 콘텐츠 자동 생성 및 팔로워 성장 전략</p>
+        <span class="course-badge">SNS 성장</span>
+      </div>
+
+      <div class="course-card ai-card">
+        <span class="course-icon">🎬</span>
+        <h3>AI자동화쇼츠</h3>
+        <p>AI 기반 숏폼 영상 자동 제작 및 바이럴 전략</p>
+        <span class="course-badge">숏폼 수익</span>
+      </div>
+
+      <div class="course-card ai-card">
+        <span class="course-icon">🟢</span>
+        <h3>AI자동화네이버</h3>
+        <p>네이버 블로그·카페·스마트스토어 AI 자동화 운영</p>
+        <span class="course-badge">수익 창출</span>
+      </div>
+
+      <div class="course-card ai-card">
+        <span class="course-icon">🟠</span>
+        <h3>AI자동화티스토리</h3>
+        <p>티스토리 블로그 AI 자동 포스팅 및 애드센스 수익화</p>
+        <span class="course-badge">애드센스</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news" style="background:var(--gray-bg);">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">NOTICE & NEWS</span>
+      <h2>공지사항 & 협회 소식</h2>
+      <p>한국자아실현협회의 최신 소식을 확인하세요</p>
+      <div class="divider"></div>
+    </div>
+    <div class="news-grid">
+      <div class="news-col">
+        <h3>📢 공지사항</h3>
+        <ul class="news-list">
+          <li><a href="#">2026년 상반기 신규 과정 수강 신청 안내</a><span class="new-badge">NEW</span><span class="news-date">2026.04.10</span></li>
+          <li><a href="#">AI 자동화 블로그·유튜브 과정 신규 오픈</a><span class="new-badge">NEW</span><span class="news-date">2026.04.08</span></li>
+          <li><a href="#">청소·방역 전문가 자격증 과정 3기 모집</a><span class="news-date">2026.03.25</span></li>
+          <li><a href="#">2026 취업 연계 특별 프로그램 안내</a><span class="news-date">2026.03.15</span></li>
+          <li><a href="#">실버·요양보호사 과정 봄 학기 모집 안내</a><span class="news-date">2026.03.05</span></li>
+          <li><a href="#">수강료 지원 제도 및 국비 교육 안내</a><span class="news-date">2026.02.20</span></li>
+        </ul>
+      </div>
+      <div class="news-col">
+        <h3>📰 협회 소식</h3>
+        <ul class="news-list">
+          <li><a href="#">[인터뷰] 박형종 대표, AI 교육의 미래를 말하다</a><span class="new-badge">NEW</span><span class="news-date">2026.04.09</span></li>
+          <li><a href="#">2026 대한민국 우수 교육기관 대상 수상</a><span class="news-date">2026.04.01</span></li>
+          <li><a href="#">누적 수강생 1만 명 돌파 기념 이벤트</a><span class="news-date">2026.03.20</span></li>
+          <li><a href="#">사회복지사 과정 취업률 95% 달성 소식</a><span class="news-date">2026.03.10</span></li>
+          <li><a href="#">경남 김해시 우수 직업교육기관 선정</a><span class="news-date">2026.02.28</span></li>
+          <li><a href="#">AI 자동화 수익화 과정 수강생 성공 사례 모음</a><span class="news-date">2026.02.15</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div style="max-width:1200px;margin:0 auto;padding:0 1.5rem;">
+    <h2>지금 바로 문의하세요!</h2>
+    <p>궁금한 과정, 수강료, 일정 등 무엇이든 편하게 물어보세요.<br/>대표 박형종이 직접 상담해 드립니다.</p>
+    <div class="cta-btns">
+      <a href="tel:0559021356" class="cta-white">☎ 055-902-1356</a>
+      <a href="tel:01045549110" class="cta-gold2">📱 010-4554-9110</a>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">CONTACT</span>
+      <h2>오시는 길 & 연락처</h2>
+      <p>방문 상담도 환영합니다</p>
+      <div class="divider"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>한국자아실현협회</h3>
+
+        <div class="contact-row">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="label">주소</div>
+            <div class="val">경남 김해시 선지로85<br/>센텀큐시티아파트상가 101호</div>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <div class="contact-icon">☎</div>
+          <div>
+            <div class="label">전화번호</div>
+            <div class="val"><a href="tel:0559021356">055-902-1356</a></div>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <div class="contact-icon">📱</div>
+          <div>
+            <div class="label">휴대전화</div>
+            <div class="val"><a href="tel:01045549110">010-4554-9110</a></div>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <div class="contact-icon">👤</div>
+          <div>
+            <div class="label">대표</div>
+            <div class="val">박형종</div>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="label">운영시간</div>
+            <div class="val">평일 09:00 ~ 18:00<br/><span style="font-size:.82rem;color:var(--text-muted);">주말·공휴일 휴무 (사전 예약 가능)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-wrap">
+        <div>
+          <span class="map-placeholder">📍</span>
+          <div><strong>경남 김해시 선지로85</strong><br/>센텀큐시티아파트상가 101호<br/><br/>
+          <span style="font-size:.85rem;color:var(--purple-main);">☎ 055-902-1356으로 문의하시면<br/>자세한 약도를 안내해 드립니다.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-icon" style="background:var(--purple-mid);width:40px;height:40px;font-size:1.1rem;">자</div>
+        <div class="logo-text">
+          <div class="main">한국자아실현협회</div>
+          <div class="sub">Korea Self-Actualization Association</div>
+        </div>
+      </div>
+      <p>
+        경남 김해시 선지로85 센텀큐시티아파트상가 101호<br/>
+        대표: 박형종<br/>
+        TEL: 055-902-1356 &nbsp;|&nbsp; HP: 010-4554-9110
+      </p>
+      <div class="f-contact">
+        <a href="tel:0559021356">☎ 055-902-1356</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>전문 과정</h4>
+      <ul>
+        <li><a href="#">청소·방역과정</a></li>
+        <li><a href="#">환경과정</a></li>
+        <li><a href="#">안전과정</a></li>
+        <li><a href="#">실버과정</a></li>
+        <li><a href="#">심리과정</a></li>
+        <li><a href="#">식음료과정</a></li>
+        <li><a href="#">매장서비스과정</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>직업 과정</h4>
+      <ul>
+        <li><a href="#">IT과정</a></li>
+        <li><a href="#">아동과정</a></li>
+        <li><a href="#">부동산과정</a></li>
+        <li><a href="#">운동과정</a></li>
+        <li><a href="#">사회복지과정</a></li>
+        <li><a href="#">뷰티과정</a></li>
+        <li><a href="#">취업과정</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>AI 자동화</h4>
+      <ul>
+        <li><a href="#">AI자동화블로그</a></li>
+        <li><a href="#">AI자동화유튜브</a></li>
+        <li><a href="#">AI자동화인스타</a></li>
+        <li><a href="#">AI자동화쇼츠</a></li>
+        <li><a href="#">AI자동화네이버</a></li>
+        <li><a href="#">AI자동화티스토리</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 한국자아실현협회. All rights reserved. | 대표 박형종</span>
+    <span>개인정보처리방침 &nbsp;|&nbsp; 이용약관 &nbsp;|&nbsp; 경남 김해시 선지로85 센텀큐시티아파트상가 101호</span>
+  </div>
+</footer>
+
+</body>
+</html>
